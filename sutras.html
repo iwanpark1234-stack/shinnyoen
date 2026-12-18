@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>불교 11대 경전 정독 아카이브 — 신뇨엔 불교 평생교육원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       국립중앙박물관 & 교토 선(禪) 아카이브 디자인 시스템
+       ===================================================================== */
+    :root {
+      --bg: #F6F2EA;
+      --card: #FDFBF7;
+      --panel: #EFE9DE;
+      --subtle: #E6DDD0;
+      --burgundy: #5B1A1C;
+      --burgundy-soft: #F6EAEA;
+      --forest: #1B3A2F;
+      --forest-soft: #E8F0EC;
+      --gold: #B58E43;
+      --gold-soft: #FAF2E1;
+      --ink: #1E1B18;
+      --ink2: #4A433C;
+      --muted: #786F65;
+      --border: #DDD3C3;
+      --border-strong: #C9BBA5;
+      --shadow: 0 2px 14px rgba(30, 27, 24, 0.06);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E4DDD0;
+      color: var(--ink);
+      line-height: 1.78;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    /* 전체 쉘 */
+    .shell {
+      min-height: 100vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(30, 27, 24, 0.12);
+      position: relative;
+      padding-bottom: 78px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 242, 234, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px 10px;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.75;
+    }
+    .h-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(30,27,24,.2)); }
+    .brand-t { font-size: 1.02rem; font-weight: 700; color: var(--burgundy); line-height: 1.25; }
+    .brand-s { font-size: 0.7rem; color: var(--muted); }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #FDFBF7;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(181, 142, 67, 0.5);
+      flex-shrink: 0;
+      transition: opacity 0.15s;
+    }
+    .btn-home:hover { opacity: 0.9; }
+
+    /* 유틸리티 바 */
+    .util-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .util-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .cbtn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink2);
+      transition: 0.15s;
+    }
+    .cbtn.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 600; }
+    .cbtn.burg.active { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; }
+
+    /* 진도율 배지 */
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--ink2);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .prog-bar {
+      width: 64px;
+      height: 6px;
+      background: var(--subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--burgundy));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* 경전 내 키워드 검색 */
+    .s-wrap { position: relative; }
+    .s-inp {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 0.82rem;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+    .s-inp:focus { border-color: var(--burgundy); box-shadow: 0 0 0 2px rgba(91,26,28,.12); }
+    .s-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--muted); pointer-events: none; }
+    .s-clr { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.8rem; padding: 2px 6px; display: none; }
+    .s-res {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0; right: 0;
+      z-index: 80;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      box-shadow: 0 12px 28px rgba(30,27,24,.18);
+      max-height: 320px;
+      overflow-y: auto;
+      display: none;
+    }
+    .s-res.open { display: block; }
+    .s-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .s-item:hover { background: var(--panel); }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--gold-soft);
+      color: #8A6520;
+      border: 1px solid rgba(181,142,67,.35);
+      flex-shrink: 0;
+    }
+
+    /* TTS 상태 바 */
+    .tts-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--forest);
+      color: #FDFBF7;
+      padding: 8px 16px;
+      font-size: 0.8rem;
+    }
+    .tts-bar.active { display: flex; }
+
+    /* 워크스페이스 (PC 사이드바 + 우측 본문 / 모바일 그리드 + 본문) */
+    .workspace { display: flex; min-height: calc(100vh - 150px); }
+    .sidebar {
+      display: none;
+      width: 268px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border-strong);
+      padding: 16px 12px;
+      position: sticky;
+      top: 146px;
+      height: calc(100vh - 146px);
+      overflow-y: auto;
+    }
+    .side-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8F6B24;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 10px;
+    }
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: var(--r-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-align: left;
+      margin-bottom: 4px;
+      transition: 0.15s;
+    }
+    .side-btn:hover { background: var(--subtle); }
+    .side-btn.active { background: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+    .done-dot { font-size: 0.78rem; flex-shrink: 0; }
+
+    /* 모바일 상단 11대 경전 선택 그리드 */
+    .mob-grid-wrap {
+      padding: 12px 12px 4px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .mob-grid-title {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mob-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .m-chip {
+      padding: 7px 5px;
+      border-radius: var(--r-sm);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .m-chip.active {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: #FDFBF7;
+      font-weight: 700;
+    }
+
+    /* 메인 본문 영역 */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 14px 28px;
+    }
+
+    /* 경전 히어로 배너 */
+    .hero {
+      background: linear-gradient(135deg, #270F11 0%, #5B1A1C 60%, #361214 100%);
+      color: #F6F2EA;
+      border-radius: var(--r-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(181, 142, 67, 0.65);
+      box-shadow: 0 4px 16px rgba(30, 27, 24, 0.14);
+    }
+    .hero-eyebrow {
+      font-size: 0.74rem;
+      color: #F5E6C4;
+      letter-spacing: 0.04em;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hero h1 { font-size: 1.32rem; font-weight: 700; margin-bottom: 4px; line-height: 1.35; }
+    .hero-sub { font-size: 0.82rem; color: rgba(246, 242, 234, 0.88); margin-bottom: 12px; }
+    .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+    .hero-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(253, 251, 247, 0.14);
+      border: 1px solid rgba(245, 230, 196, 0.45);
+      color: #FDFBF7;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .hero-btn:hover { background: rgba(253, 251, 247, 0.24); }
+
+    /* 공통 카드 */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px 16px;
+      margin-bottom: 15px;
+      box-shadow: var(--shadow);
+    }
+    .c-burg { border-top: 3px solid var(--burgundy); }
+    .c-gold { border-top: 3px solid var(--gold); }
+    .c-forest { border-top: 3px solid var(--forest); }
+    .eyebrow { font-size: 0.73rem; font-weight: 700; color: #8F6B24; margin-bottom: 5px; letter-spacing: 0.03em; }
+    .ey-b { color: var(--burgundy); }
+    .ey-f { color: var(--forest); }
+
+    /* 품(品) 정독 아코디언 카드 */
+    .sec-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      margin-bottom: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .sec-head {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      border-bottom: 1px solid transparent;
+      transition: background 0.15s;
+    }
+    .sec-card.open .sec-head {
+      border-bottom-color: var(--border);
+      background: #F4EFE5;
+    }
+    .sec-head:hover { background: var(--subtle); }
+    .sec-title { font-size: 1rem; font-weight: 700; color: var(--burgundy); line-height: 1.4; }
+    .sec-toggle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-shrink: 0;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .sec-body { display: none; padding: 16px; }
+    .sec-card.open .sec-body { display: block; }
+
+    /* 한문 원문 & 독음 박스 */
+    .hanja-box {
+      background: #FCF9F3;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--burgundy);
+      border-radius: var(--r-sm);
+      padding: 14px 15px;
+      margin-bottom: 13px;
+    }
+    .hanja-txt {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.85;
+      margin-bottom: 7px;
+      letter-spacing: 0.02em;
+    }
+    .kor-read {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.75;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    /* 풀이 · 비유 · 심층 해설 박스 */
+    .story-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 13px 14px;
+      margin-bottom: 11px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      line-height: 1.82;
+    }
+    .deep-box {
+      background: var(--forest-soft);
+      border: 1px solid rgba(27, 58, 47, 0.25);
+      border-left: 4px solid var(--forest);
+      border-radius: var(--r-sm);
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--ink2);
+      line-height: 1.8;
+    }
+
+    /* 버튼 스타일 */
+    .btn-p {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: var(--r-sm);
+      background: var(--burgundy);
+      color: #FDFBF7;
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+    .btn-o {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: var(--r-sm);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .btn-o:hover { border-color: var(--burgundy); color: var(--burgundy); }
+
+    /* 정독 완료 체크 카드 */
+    .done-card {
+      background: var(--gold-soft);
+      border: 1px solid rgba(181, 142, 67, 0.55);
+      border-radius: var(--r-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .btn-done {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--card);
+      border: 2px solid var(--forest);
+      color: var(--forest);
+      transition: 0.2s;
+    }
+    .btn-done.checked {
+      background: var(--forest);
+      color: #FDFBF7;
+    }
+
+    /* 모바일 하단 이전/다음 경전 고정 바 */
+    .mob-bnav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1280px;
+      z-index: 55;
+      background: rgba(253, 251, 247, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-strong);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bnav-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: var(--r-sm);
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .bnav-btn.primary { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; }
+    .bnav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E1B18;
+      color: #F6F2EA;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    /* 반응형 PC (900px 이상) */
+    @media (min-width: 900px) {
+      .shell { padding-bottom: 24px; }
+      .sidebar { display: block; }
+      .mob-grid-wrap { display: none; }
+      .mob-bnav { display: none; }
+      .main { padding: 26px 36px 40px; }
+      .hero { padding: 26px 28px; }
+      .hero h1 { font-size: 1.52rem; }
+      .pc-pager {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-strong);
+      }
+    }
+    @media (max-width: 899px) {
+      .pc-pager { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- 상단 헤더 -->
+    <header class="header">
+      <div class="h-top">
+        <div class="brand">
+          <div class="brand-logo" id="logo-slot"></div>
+          <div style="min-width:0;">
+            <div class="brand-t serif">불교 11대 경전 정독 아카이브</div>
+            <div class="brand-s">신뇨엔 불교 평생교육원 · 주요 품(品) 원문·비유·심층 해설</div>
+          </div>
+        </div>
+        <a href="index.html" class="btn-home" onclick="return goHome(event)">← 메인 평생교육원</a>
+      </div>
+
+      <div class="util-bar">
+        <div class="util-btns">
+          <button id="b-font" class="cbtn" onclick="cycleFont()">글자 보통</button>
+          <button id="b-exp" class="cbtn active" onclick="toggleExpandAll()">전체 펼치기 중</button>
+          <button id="b-tts" class="cbtn burg" onclick="togglePageTTS()">🔊 현재 경전 낭독</button>
+        </div>
+        <div class="prog-wrap" title="정독 완료 진도율">
+          <span id="prog-txt">정독 0 / 11</span>
+          <div class="prog-bar"><div id="prog-fill" class="prog-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="s-wrap">
+        <span class="s-ico">🔍</span>
+        <input id="g-search" class="s-inp" type="text" placeholder="11대 경전 내 키워드 검색 (예: 설산동자, 화택, 천녀산화, 일체유심조, 독화살, 삼밀가지)" oninput="onSearch(this.value)" />
+        <button id="s-clr" class="s-clr" onclick="clearSearch()">✕</button>
+        <div id="s-res" class="s-res"></div>
+      </div>
+    </header>
+
+    <div id="tts-bar" class="tts-bar">
+      <span>🔊 경전 원문과 해설을 차분하게 낭독하고 있습니다...</span>
+      <button onclick="stopTTS()" style="background:rgba(255,255,255,.22); color:#fff; padding:3px 10px; border-radius:999px; font-size:.74rem;">정지</button>
+    </div>
+
+    <!-- 모바일 상단 11대 경전 선택 그리드 -->
+    <div class="mob-grid-wrap">
+      <div class="mob-grid-title">
+        <span>📜 11대 경전 선택 (터치하여 정독)</span>
+        <span id="mob-cur-idx" style="color:var(--muted); font-weight:500;">1 / 11</span>
+      </div>
+      <div class="mob-grid" id="mob-grid"></div>
+    </div>
+
+    <div class="workspace">
+      <!-- PC 좌측 고정 11대 경전 목차 -->
+      <aside class="sidebar" id="sidebar"></aside>
+      <!-- 우측 정독 본문 -->
+      <main class="main" id="app"></main>
+    </div>
+
+    <!-- 모바일 하단 이전/다음 경전 이동 바 -->
+    <nav class="mob-bnav" id="mob-bnav"></nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. 신뇨엔 황금 8살 법륜 SVG 로고
+       ===================================================================== */
+    const LOGO_SVG = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C2"/><stop offset="50%" stop-color="#C89E4A"/><stop offset="100%" stop-color="#87601B"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#270F11" stroke="url(#gR)" stroke-width="2.6"/><g fill="url(#gR)"><polygon points="60,5 65,18 60,22 55,18"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(45 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(90 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(135 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(180 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(225 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(270 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(315 60 60)"/></g><g stroke="url(#gR)" stroke-width="3.6"><line x1="60" y1="22" x2="60" y2="98"/><line x1="22" y1="60" x2="98" y2="60"/><line x1="33" y1="33" x2="87" y2="87"/><line x1="87" y1="33" x2="33" y2="87"/></g><circle cx="60" cy="60" r="37" fill="none" stroke="url(#gR)" stroke-width="7"/><circle cx="60" cy="60" r="10" fill="url(#gR)"/><circle cx="60" cy="60" r="4" fill="#FFF8D6"/></svg>`;
+
+    /* =====================================================================
+       2. 불교 11대 경전 심층 정독 데이터 (압축·생략 없음)
+       ===================================================================== */
+    const SUTRAS = [
+      /* 1. 대반열반경 */
+      {
+        id: 'nirvana',
+        short: '1. 대반열반경',
+        title: '1. 대반열반경 (大般涅槃經)',
+        meta: '북본 40권 13품 · 신뇨엔 근본 경전 · 석가모니 부처님 최후의 유훈',
+        overview: '『대반열반경』은 석가모니 부처님께서 80세의 연세로 인도 쿠시나가라 사라쌍수(沙羅雙樹) 아래에서 열반에 드시기 직전, 하루 밤낮 동안 설하신 최후의 유훈이자 대승불교 사상의 정점을 이루는 경전입니다. 담무참(曇無讖)이 한역한 북본 40권 13품이 가장 널리 읽히며, 신뇨엔(真如苑)의 근본 소의경전입니다. 초기 불교가 세상의 덧없음(무상·고·무아)을 통해 집착을 내려놓게 했다면, 대반열반경은 그 너머에 존재하는 영원한 깨달음의 진리(상락아정)와 모든 생명이 본래 부처의 씨앗을 지니고 있다는 "일체중생 실유불성"을 장엄하게 선포합니다. 나아가 가장 큰 잘못을 저지른 사람조차 회개하면 성불할 수 있다는 무한한 자비로 인류에게 절대적 희망을 열어주었습니다.',
+        sections: [
+          {
+            title: '[서품 · 순타품] 대장장이 춘다의 마지막 공양과 자등명 법등명',
+            hanja: '自燈明 法燈明 勿他歸依 供養最後 功德無量',
+            read: '자등명 법등명 물타귀의 공양최후 공덕무량',
+            story: '부처님께서 열반을 예고하시자 쿠시나가라의 수많은 왕과 신들, 제자들이 슬픔에 잠겨 모여들었습니다. 이때 가난한 대장장이의 아들 순타(춘다)가 정성을 다해 부처님께 생애 마지막 공양을 올렸습니다. 부처님께서는 "내가 성도하기 전 수자타가 올린 우유죽 공양과, 지금 열반에 들기 전 순타가 올린 이 마지막 공양은 그 공덕이 똑같이 가장 크다"며 순타를 깊이 찬탄하셨습니다. 그리고 부처님이 떠나신 뒤 누구를 의지해야 하느냐고 울먹이는 아난과 제자들에게 "자기 자신을 등불로 삼고(자등명), 진리의 가르침을 등불로 삼으라(법등명). 다른 어떤 것에도 의지하지 말라"고 유훈을 남기셨습니다.',
+            deep: '순타의 공양은 물질의 크기가 아니라 지극한 정성과 이타의 마음이 곧 최고의 보시임을 가르쳐 줍니다. 또한 자등명 법등명은 외부의 권위나 맹목적 기복에 매달리지 말고, 내 안의 깨어 있는 양심과 부처님의 법을 기준으로 스스로 당당하게 살아가라는 현대적 자립 수행의 선언입니다.'
+          },
+          {
+            title: '[수명품 · 금강신품] 여래상주(如來常住)와 상락아정(常樂我淨)',
+            hanja: '如來之身 是金剛身 非雜食身 涅槃者 卽是常樂我淨',
+            read: '여래지신 시금강신 비잡식신 열반자 즉시상락아정',
+            story: '제자들이 "부처님께서 육신을 버리고 사라지시면 세상은 어둠에 잠길 것입니다"라고 애통해하자, 부처님께서는 장엄하게 말씀하셨습니다. "나의 육신은 인연 따라 사라지는 방편의 몸일 뿐, 진리의 몸(법신)은 다이아몬드(금강)처럼 단단하여 결코 무너지거나 사라지지 않고 영원히 너희 곁에 머문다(여래상주)." 이어서 열반은 아무것도 없는 차가운 죽음이 아니라, 영원함(常), 참된 기쁨(樂), 흔들리지 않는 참나(我), 티 없이 맑은 청정함(淨)이라는 네 가지 덕목(상락아정)이 충만한 생명의 완성임을 밝히셨습니다.',
+            deep: '삶의 유한함과 죽음에 대한 두려움에 시달리는 현대인에게, 진리의 생명과 자비의 에너지는 육신의 한계를 넘어 영원히 이어진다는 깊은 위로를 줍니다. 상락아정은 세속적 쾌락이 아니라 집착을 내려놓았을 때 비로소 열리는 내면의 흔들리지 않는 평화를 뜻합니다.'
+          },
+          {
+            title: '[성행품] 설산동자(雪山童子)의 반 게송 이야기',
+            hanja: '諸行無常 是生滅法 生滅滅已 寂滅爲樂',
+            read: '제행무상 시생멸법 생멸멸이 적멸위락',
+            story: '부처님께서 전생에 히말라야 설산에서 수행하던 설산동자 시절의 이야기입니다. 어느 날 흉측한 나찰(제석천의 화신)이 나타나 "모든 현상은 덧없어 생겨나고 사라지는 법이다(제행무상 시생멸법)"라는 반쪽 게송을 읊었습니다. 깊은 감동을 받은 설산동자가 나머지 반쪽을 들려달라고 간청하자, 나찰은 "배가 고프니 네 몸을 내게 바치면 알려주겠다"고 했습니다. 설산동자는 진리를 위해서라면 목숨도 아깝지 않다며 약속했고, 나찰로부터 "생겨나고 사라지는 번뇌마저 다 소멸하면 그 고요함이 곧 최상의 기쁨이다(생멸멸이 적멸위락)"라는 나머지 구절을 들었습니다. 동자는 바위와 나무에 이 게송을 새긴 뒤 약속대로 높은 나무에서 몸을 던졌고, 제석천이 본래 모습으로 돌아와 동자를 공중에서 받아 찬탄했습니다.',
+            deep: '이 이야기는 단순히 목숨을 버리라는 뜻이 아니라, 진리를 향한 간절한 구도심과 자기를 비우는 용기를 상징합니다. 변화하는 현실(생멸)에 일희일비하지 않고 그 본질을 꿰뚫어 볼 때, 비로소 세상 어떤 풍파에도 흔들리지 않는 고요한 기쁨(적멸위락)을 얻게 됩니다.'
+          },
+          {
+            title: '[사자후보살품] 일체중생 실유불성(一切衆生 悉有佛性)',
+            hanja: '一切衆生 悉有佛性 如來常住 無有變易',
+            read: '일체중생 실유불성 여래상주 무유변역',
+            story: '부처님께서는 사자후보살에게 모든 생명의 존엄성을 선언하십니다. "어리석은 사람이나 지혜로운 사람이나, 가난한 이나 부유한 이나, 심지어 말 못 하는 미물에게까지 모든 중생에게는 본래 부처가 될 성품(불성)이 갖추어져 있다." 이어서 가난한 여인의 집 땅속에 묻힌 황금 보물 창고와, 장님들이 코끼리를 만지는 비유(맹인모상)를 들어 말씀하십니다. 보물이 발밑에 있는데도 몰라서 가난하게 살듯, 우리도 내 안의 불성을 보지 못해 괴로워할 뿐, 진리의 눈을 뜨면 누구나 그 보물을 꺼내 쓸 수 있습니다.',
+            deep: '인류 역사상 가장 위대한 평등 선언입니다. 스스로를 "나는 부족해", "나는 늦었어"라고 깎아내리는 자책감을 멈추게 하며, 동시에 나와 다른 의견이나 성격을 가진 타인 안에도 부처의 씨앗이 있음을 존중하게 만드는 따뜻한 인간관의 토대입니다.'
+          },
+          {
+            title: '[가섭보살품] 일천제(一闡提) 성불과 신뇨엔 접심의 연결',
+            hanja: '一闡提輩 亦復有佛性 若能懺悔 必得成佛',
+            read: '일천제배 역부유불성 약능참회 필득성불',
+            story: '당시 불교계에는 선한 뿌리가 완전히 끊어진 극악한 사람(일천제)은 영원히 성불할 수 없다는 통념이 있었습니다. 그러나 부처님께서는 가섭보살에게 "일천제라 하더라도 본래의 불성까지 사라진 것은 아니다. 그들이 자신의 어리석음을 깊이 뉘우치고(참회) 선한 인연을 만나 마음을 돌이키면 반드시 성불할 수 있다"고 확언하셨습니다. 어떤 생명도 결코 포기하지 않는 부처님의 끝없는 자비가 대반열반경의 결론입니다.',
+            deep: '이 가르침은 신뇨엔의 핵심 수행인 접심(接心)과 직결됩니다. 완벽한 사람만 수행하는 것이 아니라, 누구나 실수하고 흔들리는 평범한 존재이기에 매일 마음의 거울(접심)에 자신을 비추어 참회하고 고쳐 나가는 과정 그 자체가 곧 불성을 꽃피우는 성불의 길입니다.'
+          }
+        ],
+        practice: '오늘 하루, 나 자신에게 "내 안에도 부처의 씨앗이 있다"고 격려하고, 불편했던 가족이나 이웃을 대할 때도 그 안의 선한 본성을 믿으며 따뜻한 말 한마디를 먼저 건네어 보십시오.',
+        mantra: '나막 사만다 붓다남 바크 (우주에 두루 계신 대반열반의 부처님께 귀의합니다)'
+      },
+
+      /* 2. 유마경 */
+      {
+        id: 'vimala',
+        short: '2. 유마경',
+        title: '2. 유마경 (維摩經 · 유마힐소설경)',
+        meta: '총 14품 · 구마라집 한역 · 재가불교 최고의 철학 희곡',
+        overview: '『유마경』은 인도 바이샬리 성에 살던 부유한 재가 거사 유마힐(維摩詰)을 주인공으로 펼쳐지는 대승불교 최고의 문학이자 철학 희곡입니다. 총 14품으로 이루어져 있으며, 출가하여 산속에 머무는 승려들보다 오히려 시장 한복판에서 가족과 사업, 사회생활을 영위하면서도 번뇌에 물들지 않는 재가 보살의 위대함을 통쾌하고 유머러스하게 그려냅니다. "마음이 맑아지면 지금 여기가 곧 부처님의 나라"라는 심정즉불토정과, "중생이 아프므로 나도 아프다"는 동체대비, 그리고 말의 한계를 뛰어넘은 "우레 같은 침묵"은 오늘날 일상 속에서 수행하는 모든 재가 불자들의 영원한 지침서입니다.',
+        sections: [
+          {
+            title: '[제1 불국품] 마음이 청정하면 곧 불국토 (심정즉불토정)',
+            hanja: '欲淨佛土 當淨其心 隨其心淨 則佛土淨',
+            read: '욕정불토 당정기심 수기심정 즉불토정',
+            story: '사리불이 부처님 곁에서 속으로 의아해했습니다. "부처님의 마음은 청정하신데, 왜 우리가 사는 이 땅은 자갈과 가시밭, 언덕과 구덩이로 가득한 더러운 세상일까요?" 마음을 읽으신 부처님께서 엄지발가락으로 땅을 지그시 누르시자, 순식간에 온 세상이 칠보로 장엄된 눈부신 정토로 변해 보였습니다. 부처님께서 말씀하셨습니다. "사리불아, 해와 달이 어두운 것이 아니라 눈을 감은 사람에게 어둡게 보일 뿐이다. 나의 불국토는 원래 이토록 청정하지만, 너의 마음에 높고 낮음과 분별이 있기에 세상이 험하게 보이는 것이다. 마음이 맑아지면 곧 이 땅이 부처님의 나라다."',
+            deep: '환경과 남 탓을 하며 "어디 딴 세상에 가면 행복해질까" 헤매는 우리에게 정곡을 찌르는 가르침입니다. 정토는 죽어서 가는 먼 곳이 아니라, 지금 내 마음의 미움과 욕심을 씻어낼 때 바로 내 가정과 일터에 열리는 평화의 공간입니다.'
+          },
+          {
+            title: '[제3 제자품] 10대 제자들이 유마 거사 문병을 거절한 생생한 대담',
+            hanja: '不必是坐 爲宴坐也 夫宴坐者 不於三界 現身意 是爲宴坐',
+            read: '불필시좌 위연좌야 부연좌자 불어삼계 현신의 시위연좌',
+            story: '유마 거사가 중생을 가르치기 위해 일부러 병이 들어 누워 있자, 부처님께서 사리불·목건련·대가섭 등 10대 제자에게 차례로 문병을 다녀오라고 권하셨습니다. 그러나 놀랍게도 열 명의 제자 모두가 한사코 사양했습니다. 사리불은 "제가 숲속 나무 아래서 조용히 좌선하고 있을 때 유마 거사가 다가와 \'가만히 앉아만 있는 게 좌선이 아니라, 번뇌가 들끓는 세상 속에서 마음을 흔들리지 않게 지키는 것이 진짜 좌선\'이라고 일침을 놓았습니다"라며 고개를 저었습니다. 대가섭은 "가난한 집만 골라 탁발하다가 \'차별하는 마음으로 보시를 받으면 평등한 자비가 아니다\'라고 혼난 적이 있습니다"라며 손사래를 쳤습니다. 출가 수행자들의 형식주의를 깨뜨린 유마 거사의 지혜 앞에 누구도 선뜻 나서지 못했습니다.',
+            deep: '수행은 절이나 산속의 고요한 자리에서만 하는 특별한 의식이 아닙니다. 가족과 부대끼고 직장에서 스트레스를 받는 바로 그 현장 속에서 평정심과 자비를 잃지 않는 것이야말로 가장 높은 경지의 참선임을 유쾌하게 보여줍니다.'
+          },
+          {
+            title: '[제5 문수사리문질품] "중생이 아프므로 나도 아프다"',
+            hanja: '從癡有愛 則我病生 以一切衆生病 是故我病 若一切衆生病滅 則我病滅',
+            read: '종치유애 즉아병생 이일체중생병 시고아병 약일체중생병멸 즉아병멸',
+            story: '마침내 지혜의 상징 문수보살이 수많은 대중을 이끌고 유마 거사의 병문안을 갔습니다. 텅 빈 방에 홀로 누워 있던 유마 거사에게 문수보살이 "거사님, 이 병은 도대체 어디서 왔으며 언제쯤 나으실 것입니까?"라고 묻자, 유마 거사는 불교사상 가장 감동적인 대답을 남겼습니다. "세상의 모든 중생이 어리석음과 욕심으로 고통받으며 앓고 있기 때문에 나 또한 아픈 것입니다. 마치 부모가 외아들이 아프면 자신도 함께 앓다가 아이가 나아야 비로소 병이 낫는 것과 같습니다. 모든 중생의 병이 다 나아야 나의 병도 나을 것입니다."',
+            deep: '불교 자비의 정점인 동체대비(同體大悲)입니다. 나 혼자만 건강하고 편안하면 그만이라는 이기심을 넘어, 이웃의 아픔을 내 아픔처럼 공감하고 함께 치유하려는 보살의 따뜻한 심장을 보여줍니다.'
+          },
+          {
+            title: '[제6 불사의품] 사방 한 길(방장실)에 3만 2천 사자좌가 들어간 기적',
+            hanja: '唯置一床 疾臥其上 時維摩詰 卽現神通 借三萬二千師子之座 高廣嚴淨 來入維摩詰室',
+            read: '유치일상 질와기상 시유마힐 즉현신통 차삼만이천사자지좌 고광엄정 래입유마힐실',
+            story: '문수보살을 따라온 수만 명의 보살과 제자들이 유마 거사의 방에 들어서자, 방은 가로세로 겨우 한 길(약 3m, 방장실) 남짓한 좁은 공간에 침상 하나만 놓여 있었습니다. 사리불이 속으로 "이 좁은 방에 이 많은 대중이 도대체 어디에 앉는단 말인가?" 걱정했습니다. 그러자 유마 거사가 신통력을 펼쳐 머나먼 수미등왕 세계에서 높이가 8만 4천 유순이나 되는 거대한 사자좌 3만 2천 개를 가져와 좁은 방에 배치했는데, 방이 넓어진 것도 아니고 의자가 줄어든 것도 아닌데 모든 대중이 조금도 비좁지 않고 넉넉하게 앉았습니다.',
+            deep: '크고 작음, 좁고 넓음은 모두 우리 마음의 분별과 집착이 만든 한계일 뿐입니다. 욕심으로 가득 찬 마음은 궁궐도 좁게 느껴지지만, 집착을 비운 넉넉한 마음에는 온 우주와 모든 이웃이 걸림 없이 편안히 담깁니다.'
+          },
+          {
+            title: '[제7 관중생품] 천녀산화(天女散花) — 사리불 옷에만 꽃잎이 붙은 이유',
+            hanja: '此花無所分別 仁者自生分別想耳 結習未盡 故花著身 結習盡者 花不著也',
+            read: '차화무소분별 인자자생분별상이 결습미진 고화착신 결습진자 화불착야',
+            story: '유마 거사의 설법에 감동한 천녀가 나타나 대중 위로 아름다운 하늘 꽃을 흩뿌렸습니다. 신기하게도 큰 보살들의 몸에 닿은 꽃잎은 모두 바닥으로 스르르 떨어졌는데, 유독 지혜 제일이라는 사리불의 옷에만 꽃잎이 딱 달라붙어 아무리 털어내려 해도 떨어지지 않았습니다. 당황한 사리불에게 천녀가 미소 지으며 말했습니다. "장로님, 이 꽃은 원래 아무런 분별이 없습니다. 장로님 마음속에 \'출가 승려는 화려한 꽃을 달면 계율에 어긋난다\'는 분별과 집착의 습기(결습)가 남아 있기에 꽃이 달라붙는 것입니다. 분별이 다한 보살들에게는 꽃이 붙지 않습니다."',
+            deep: '우리를 괴롭히는 것은 바깥의 사건 자체가 아니라 "이건 절대 안 돼", "저 사람은 틀렸어"라고 딱지를 붙이는 내 안의 고정관념입니다. 마음을 부드럽게 열어 분별을 놓아버릴 때 비로소 진정한 자유가 찾아옵니다.'
+          },
+          {
+            title: '[제9 입불이법문품] 32보살의 논변을 끝낸 유마 거사의 "우레 같은 침묵"',
+            hanja: '時維摩詰 默然無言 文殊師利 歎曰 善哉善哉 乃至無有文字語言 是眞入不二法門',
+            read: '시유마힐 묵연무언 문수사리 탄왈 선재선재 내지무유문자어언 시진입불이법문',
+            story: '유마 거사가 모인 보살들에게 "나와 남, 선과 악, 삶과 죽음이 둘이 아닌 진리(불이법문)에 어떻게 들어가는지 각자 말씀해 보십시오"라고 청했습니다. 32명의 대보살이 저마다 훌륭한 철학적 해답을 내놓았고, 마지막으로 문수보살이 "모든 것에 말도 없고 설명도 없으며, 문자와 언어를 떠나는 것이 불이법문입니다"라고 말한 뒤 유마 거사에게 답을 청했습니다. 그러자 유마 거사는 아무 말 없이 그저 고요히 침묵했습니다. 그 침묵을 본 문수보살이 크게 감탄하며 외쳤습니다. "훌륭하십니다! 문자와 언어조차 완전히 끊어진 이것이야말로 참된 불이법문입니다!" 훗날 사람들은 이를 "우레 같은 침묵(유마일묵)"이라 불렀습니다.',
+            deep: '아무리 화려한 말로 진리를 설명해도 말은 결국 손가락에 불과합니다. 논쟁과 변명을 멈추고 고요히 마음을 비워 진리를 온몸으로 살아내는 침묵의 실천이야말로 천 마디 말보다 울림이 큰 깨달음입니다.'
+          }
+        ],
+        practice: '특별한 절에 가지 않더라도 오늘 내가 머무는 집과 일터를 "나의 방장실 도량"으로 여기며, 분별과 잔소리를 줄이고 가족의 아픔에 조용히 귀 기울여 보십시오.',
+        mantra: '옴 비말라키르티 훔 (티 없이 맑은 재가 보살의 지혜를 발현합니다)'
+      },
+
+      /* 3. 반야심경 */
+      {
+        id: 'heart',
+        short: '3. 반야심경',
+        title: '3. 반야심경 (般若心經 · 260자 전문)',
+        meta: '260자 전문 완전 정독 · 당나라 현장 삼장 한역 · 600권 대반야경의 정수',
+        overview: '『마하반야바라밀다심경』은 무려 600권에 달하는 방대한 『대반야바라밀다경』의 핵심 사상을 단 260자(제목 제외 본문)에 응축한 불교 최고의 보석입니다. 한국·중국·일본의 모든 사찰과 재가 불자들이 매일 아침저녁으로 독송하며, 세상의 모든 현상이 고정된 실체 없이 인연 따라 끊임없이 변한다는 공(空)의 지혜를 통해 두려움과 집착에서 완전히 벗어나는 길을 제시합니다. 아래 8단락 전체 정독을 통해 260자 전문의 한 글자 한 글자를 음미해 보시기 바랍니다.',
+        sections: [
+          {
+            title: '[제목 및 제1단락] 관자재보살과 오온개공 (照見五蘊皆空)',
+            hanja: '摩訶般若波羅蜜多心經 觀自在菩薩 行深般若波羅蜜多時 照見五蘊皆空 度一切苦厄',
+            read: '마하반야바라밀다심경 관자재보살 행심반야바라밀다시 조견오온개공 도일체고액',
+            story: '크고 위대한 지혜로 깨달음의 저 언덕에 이르는 핵심 경전입니다. 관자재보살(관세음보살)께서 깊은 반야의 지혜를 실천하실 때, 우리 존재를 이루는 다섯 가지 요소인 오온(몸[色]·느낌[受]·생각[想]·의지[行]·인식[識])이 모두 고정된 실체가 없이 텅 비어 있음(공)을 환히 비추어 보시고, 세상의 온갖 괴로움과 재앙을 단숨에 건너셨습니다.',
+            deep: '괴로움의 뿌리는 "이 몸이 영원한 나다", "내 기분과 생각이 절대적이다"라고 움켜쥐는 착각에서 옵니다. 오온이 구름처럼 모였다 흩어지는 것임을 밝게 비추어 볼 때(조견), 괴로움의 파도를 가볍게 건널 수 있습니다.'
+          },
+          {
+            title: '[제2단락] 색즉시공 공즉시색 (色卽是空 空卽是色)',
+            hanja: '舍利子 色不異空 空不異色 色卽是空 空卽是色 受想行識 亦復如是',
+            read: '사리자 색불이공 공불이색 색즉시공 공즉시색 수상행식 역부여시',
+            story: '관자재보살이 지혜 제일 사리불을 불러 말씀하십니다. "사리자여, 눈에 보이는 물질과 현상(색)이 공과 다르지 않고, 공이 또한 현상과 다르지 않으니, 현상이 곧 공이요 공이 곧 현상이다. 느낌(수)·생각(상)·의지(행)·인식(식)도 또한 이와 똑같다."',
+            deep: '공(空)은 아무것도 없는 허무가 아닙니다. 물이 얼음이 되기도 하고 수증기가 되기도 하듯, 고정된 본질이 비어 있기에(공) 오히려 수많은 인연 따라 다채로운 생명과 현상(색)으로 피어날 수 있다는 역동적인 진리입니다.'
+          },
+          {
+            title: '[제3단락] 제법공상과 불생불멸 (不生不滅 不垢不淨 不增不減)',
+            hanja: '舍利子 是諸法空相 不生不滅 不垢不淨 不增不減',
+            read: '사리자 시제법공상 불생불멸 불구부정 부증불감',
+            story: '사리자여, 모든 현상의 공한 본성은 본래 생겨나지도 않고 사라지지도 않으며(불생불멸), 더럽지도 않고 깨끗하지도 않으며(불구부정), 늘어나지도 않고 줄어들지도 않는다(부증불감).',
+            deep: '바다 표면에는 파도가 치며 생겼다가 사라지지만 바닷물 자체는 늘지도 줄지도 않습니다. 인생의 성공과 실패, 칭찬과 비난에 흔들리지 않는 본래 마음의 평온을 일깨워 주는 구절입니다.'
+          },
+          {
+            title: '[제4단락] 육근·육경·십팔계의 공함',
+            hanja: '是故 空中無色 無受想行識 無眼耳鼻舌身意 無色聲香味觸法 無眼界 乃至 無意識界',
+            read: '시고 공중무색 무수상행식 무안이비설신의 무색성향미촉법 무안계 내지 무의식계',
+            story: '그러므로 공의 진리 가운데에는 고정된 오온도 없고, 눈·귀·코·혀·몸·뜻의 여섯 감각기관(육근)도 없으며, 빛·소리·냄새·맛·촉감·법의 여섯 대상(육경)도 없고, 눈의 세계에서 의식의 세계까지(십팔계) 어느 하나 고정불변하는 실체는 없다.',
+            deep: '우리가 눈으로 보고 귀로 들으며 "좋다, 싫다"고 매달리는 감각의 세계가 절대적인 것이 아님을 비워냄으로써, 감각적 욕망과 편견의 감옥에서 마음을 해방시킵니다.'
+          },
+          {
+            title: '[제5단락] 12연기와 사성제의 초월 (無智亦無得)',
+            hanja: '無無明 亦無無明盡 乃至 無老死 亦無老死盡 無苦集滅道 無智亦無得',
+            read: '무무명 역무무명진 내지 무로사 역무로사진 무고집멸도 무지역무득',
+            story: '어리석음(무명)도 없고 어리석음이 다함도 없으며, 늙고 죽음(노사)도 없고 늙고 죽음이 다함도 없으며, 괴로움·원인·소멸·길(고집멸도 사성제)도 없고, 깨달음의 지혜라 할 것도 없으며 따로 얻을 바도 없다.',
+            deep: '초기 불교의 가르침조차 "이것을 얻어야지" 하고 집착하는 순간 또 다른 굴레가 됩니다. 강을 건넌 뒤에는 뗏목마저 내려놓듯, 깨달음에 대한 욕심까지 완전히 내려놓을 때 참된 자유가 완성됩니다.'
+          },
+          {
+            title: '[제6단락] 무가애·무공포와 구경열반 (心無罣礙 無有恐怖)',
+            hanja: '以無所得故 菩提薩埵 依般若波羅蜜多故 心無罣礙 無罣礙故 無有恐怖 遠離顚倒夢想 究竟涅槃',
+            read: '이무소득고 보리살타 의반야바라밀다고 심무가애 무가애고 무유공포 원리전도몽상 구경열반',
+            story: '따로 움켜쥐어 얻을 바가 없기 때문에, 보살은 반야바라밀다의 지혜에 의지하여 마음에 아무런 걸림이 없다(심무가애). 마음에 걸림이 없으므로 어떤 두려움도 없으며(무유공포), 뒤바뀐 헛된 꿈과 망상을 멀리 떠나 궁극의 평화(구경열반)에 이른다.',
+            deep: '반야심경에서 가장 많은 이들에게 위로를 주는 구절입니다. 노후, 질병, 인간관계의 불안은 모두 마음에 무언가가 걸려 있기 때문입니다. 내려놓는 순간 걸림이 사라지고, 걸림이 사라지면 두려움도 눈 녹듯 사라집니다.'
+          },
+          {
+            title: '[제7단락] 삼세제불의 깨달음과 반야의 찬탄',
+            hanja: '三世諸佛 依般若波羅蜜多故 得阿耨多羅三藐三菩提 故知 般若波羅蜜多 是大神呪 是大明呪 是無上呪 是無等等呪 能除一切苦 眞實不虛',
+            read: '삼세제불 의반야바라밀다고 득아뇩다라삼먁삼보리 고지 반야바라밀다 시대신주 시대명주 시무상주 시무등등주 능제일체고 진실불허',
+            story: '과거·현재·미래의 모든 부처님께서도 이 반야바라밀다에 의지하여 위없는 바른 깨달음(아뇩다라삼먁삼보리)을 얻으셨다. 그러므로 반야바라밀다는 가장 신비로운 주문(대신주)이요, 가장 밝은 주문(대명주)이요, 위없는 주문(무상주)이요, 비길 데 없는 주문(무등등주)으로서 능히 모든 괴로움을 없애고 진실하여 조금도 헛되지 않음을 알라.',
+            deep: '지혜의 가르침이 단순한 이론을 넘어, 우리의 어두운 마음을 밝히고 모든 고통을 치유하는 가장 강력한 실천적 힘임을 선포합니다.'
+          },
+          {
+            title: '[제8단락] 반야심경 진언 (揭諦揭諦 波羅揭諦)',
+            hanja: '故說般若波羅蜜多呪 卽說呪曰 揭諦揭諦 波羅揭諦 波羅僧揭諦 菩提薩婆訶',
+            read: '고설반야바라밀다주 즉설주왈 아제아제 바라아제 바라승아제 모지사바하',
+            story: '그러므로 반야바라밀다의 진언을 설하노니, 곧 이렇게 외우느니라. "가자 가자, 저 언덕으로 가자, 모두 함께 저 언덕으로 건너가 깨달음을 이루자, 아아 거룩하여라!"',
+            deep: '나 혼자만 건너가는 것이 아니라 "바라승아제(모두 함께 건너가자)"라고 외치는 대승 보살의 합창입니다. 마음이 흔들릴 때 이 진언을 천천히 세 번만 읊조려도 호흡이 깊어지고 평온이 돌아옵니다.'
+          }
+        ],
+        practice: '불안하거나 화가 치밀어 오를 때 "심무가애 무유공포(걸림이 없으면 두려움도 없다)"를 속으로 세 번 되뇌며, 지금 움켜쥐고 있는 걱정을 구름처럼 흘려보내십시오.',
+        mantra: '아제 아제 바라아제 바라승아제 모지 사바하 (모두 함께 깨달음의 저 언덕으로 건너가소서)'
+      },
+
+      /* 4. 법화경 */
+      {
+        id: 'lotus',
+        short: '4. 법화경',
+        title: '4. 법화경 (法華經 · 묘법연화경)',
+        meta: '총 7권 28품 · 구마라집 한역 · 모든 가르침을 하나로 통합한 경전의 왕',
+        overview: '『묘법연화경(법화경)』은 "진흙탕 속에서도 맑고 향기롭게 피어나는 연꽃 같은 오묘한 가르침"이라는 뜻을 지닌 대승불교 최고의 대표 경전입니다. 총 28품으로 이루어져 있으며, 부처님께서 중생의 수준에 따라 나누어 설하신 여러 가르침(성문·연각·보살의 삼승)이 사실은 모두가 부처가 되는 단 하나의 위대한 길(일불승)로 이끌기 위한 자비로운 방편이었음을 선언합니다. 화택의 비유, 장자궁자의 비유, 명의의 비유 등 한 편의 드라마 같은 비유와 상불경보살·관세음보살의 지극한 자비행이 담겨 있어 동아시아 불교 문화에 가장 깊은 영향을 미쳤습니다.',
+        sections: [
+          {
+            title: '[제2 방편품] 회삼귀일(會三歸一)과 제법실상(諸法實相)',
+            hanja: '十方佛土中 唯有一乘法 無二亦無三 除佛方便說',
+            read: '시방불토중 유유일승법 무이역무삼 제불방편설',
+            story: '부처님께서 사리불에게 "온 우주 부처님 나라에는 오직 모두가 부처가 되는 하나의 진리(일불승)만 있을 뿐, 둘도 없고 셋도 없다. 그동안 성문·연각·보살의 세 길로 나누어 말한 것은 중생의 눈높이에 맞춘 자비로운 방편이었을 뿐이다"라고 선포하십니다. 그리고 모든 현상의 참모습(제법실상)은 오직 부처님과 부처님만이 온전히 아실 만큼 깊고 오묘하지만, 지극한 믿음으로 들어가면 누구나 그 깨달음에 도달할 수 있음을 밝히십니다.',
+            deep: '종파나 수행법의 차이를 두고 서로 배척하는 편협함을 깨뜨립니다. 산 정상에 오르는 등산로가 여러 갈래이듯 모든 바른 가르침은 결국 "모두 함께 평화와 깨달음으로 나아간다"는 하나의 목표로 만납니다.'
+          },
+          {
+            title: '[제3 비유품] 화택(火宅)의 비유 — 불타는 집에서 아이들을 구한 아버지',
+            hanja: '三界無安 猶如火宅 衆苦充滿 甚可怖畏',
+            read: '삼계무안 유여화택 중고충만 심가포외',
+            story: '어느 부자의 낡은 대저택에 큰불이 났습니다. 그런데 집 안에서 놀이에 빠진 어린 아들들은 불이 난 줄도 모르고 나올 생각을 하지 않습니다. 아버지가 "불이야! 빨리 나와!" 소리쳐도 아이들은 듣지 않습니다. 지혜로운 아버지는 아이들이 평소에 갖고 싶어 하던 것을 떠올리며 외쳤습니다. "얘들아, 대문 밖에 너희가 좋아하는 양 수레, 사슴 수레, 소 수레가 기다리고 있단다! 빨리 나오너라!" 그 말에 아이들이 기뻐하며 불타는 집 밖으로 뛰쳐나왔고, 아버지는 아이들에게 약속했던 것보다 훨씬 더 크고 화려한 흰 소 수레(대백우거)를 똑같이 선물해 주었습니다.',
+            deep: '불타는 집(화택)은 탐욕·분노·어리석음에 휩싸인 우리 세속의 삶입니다. 아버지(부처님)가 아이들의 눈높이에 맞춰 세 수레(방편)로 불러낸 뒤 결국 가장 위대한 일불승(큰 흰 소 수레)을 안겨주시는 지극한 부모 마음을 보여줍니다.'
+          },
+          {
+            title: '[제4 신해품] 장자궁자(長者窮子)의 비유 — 부잣집 아들임을 잊은 나그네',
+            hanja: '爾時窮子 遊諸聚落 經歷國邑 遂到其父 所止之城',
+            read: '이시궁자 유제취락 경력국읍 수도기부 소지지성',
+            story: '어릴 때 집을 나가 수십 년간 거지처럼 떠돌던 아들이 우연히 큰 부자가 된 친아버지의 저택 앞에 이르렀습니다. 아버지는 단번에 아들을 알아보고 불러들였지만, 아들은 너무 화려한 저택에 겁을 먹고 "나를 잡아가려나 보다" 하며 도망쳐 버렸습니다. 아버지는 하인을 보내 아들에게 허름한 옷을 입히고 똥을 치우는 가장 낮은 일부터 시키며 서서히 마음을 열게 했습니다. 20년 동안 아들이 스스로 자신감을 되찾고 집안 살림을 맡을 만큼 성숙해지자, 마침내 아버지는 친척들을 모아놓고 "이 사람이 바로 내 친아들이며, 이 모든 재산의 주인이다"라고 선언했습니다.',
+            deep: '우리 모두가 원래 부처님의 귀한 아들(불성의 주인)인데도, 스스로를 보잘것없는 존재로 여기며 방황합니다. 부처님은 우리를 억지로 다그치지 않으시고, 우리가 스스로 존엄함을 깨달을 때까지 묵묵히 곁에서 기다려 주십니다.'
+          },
+          {
+            title: '[제16 여래수량품] 구원실성(久遠實成)과 명의(名醫)의 비유',
+            hanja: '每自作是念 以何令衆生 得入無上道 速成就佛身',
+            read: '매자작시념 이하령중생 득입무상도 속성취불신',
+            story: '부처님께서는 "나는 인도 부다가야에서 처음 깨달은 것이 아니라, 아득히 먼 구원겁 전부터 이미 깨달아 영원히 이 세상에 머물며 중생을 이끌고 있다(구원실성)"고 밝히십니다. 이어서 뛰어난 의사(명의)가 먼 길을 떠난 사이 아이들이 독약을 먹고 정신을 잃은 비유를 드십니다. 아버지가 좋은 약을 지어 주어도 정신이 흐린 아이들이 약을 먹지 않자, 아버지는 먼 나라로 떠나 "아버지가 돌아가셨다"는 소식을 전하게 합니다. 그 슬픔에 정신이 번쩍 든 아이들이 비로소 아버지가 남긴 약을 먹고 병이 다 나았을 때, 아버지가 건강한 모습으로 다시 돌아왔습니다.',
+            deep: '부처님께서 열반(죽음)의 모습을 보이시는 것조차, 안일함에 빠진 우리가 스스로 간절함을 일으켜 수행의 약을 먹도록 이끌기 위한 깊은 자비의 방편임을 일깨워 줍니다.'
+          },
+          {
+            title: '[제20 상불경보살품] 만나는 모든 이에게 절한 상불경보살',
+            hanja: '我深敬汝等 不敢輕慢 所以者何 汝等皆行菩薩道 當得作佛',
+            read: '아심경여등 불감경만 소이자하 여등개행보살도 당득작불',
+            story: '옛적에 상불경(常不輕·결코 남을 가벼이 여기지 않음)이라는 보살이 있었습니다. 그는 경전을 외우는 대신, 길에서 만나는 모든 사람에게 합장하고 깊이 절하며 외쳤습니다. "나는 당신들을 깊이 공경하며 감히 가벼이 여기지 않습니다. 당신들은 모두 보살도를 행하여 마땅히 부처가 될 분들이기 때문입니다!" 화가 난 사람들이 돌을 던지고 몽둥이로 때려도, 그는 멀찍이 피해서 다시 합장하며 똑같은 축복의 말을 건넸습니다. 평생 이 한 가지 수행을 놓지 않은 상불경보살이 바로 전생의 석가모니 부처님이셨습니다.',
+            deep: '남을 비난하고 무시하기 쉬운 현대 사회에서, 상대가 어떤 모습이든 "저분도 부처가 될 귀한 분"으로 존중하는 상불경보살의 인사는 인간관계를 기적처럼 바꾸는 최고의 생활 수행입니다.'
+          },
+          {
+            title: '[제25 관세음보살보문품] 세상의 고통 소리를 듣는 33응신',
+            hanja: '若有無量百千萬億衆生 受諸苦惱 聞是觀世音菩薩 一心稱名 觀世音菩薩 卽時觀其音聲 皆得解脫',
+            read: '약유무량백천만억중생 수제고뇌 문시관세음보살 일심칭명 관세음보살 즉시관기음성 개득해탈',
+            story: '무진의보살이 "어찌하여 관세음보살이라 부릅니까?" 묻자 부처님께서 답하십니다. "한량없는 중생이 온갖 고통을 받을 때, 한마음으로 관세음보살의 이름을 부르면 보살이 즉시 그 고통의 소리를 살펴보고 모두 벗어나게 해주기 때문이다." 관세음보살은 부처님의 모습, 스님의 모습, 때로는 평범한 부모나 어린아이의 모습 등 33가지 모습(33응신)으로 어디에나 나타나 두려움을 없애주는 시무외자(施無畏者)이십니다.',
+            deep: '관세음보살은 저 멀리 불단 위에만 계신 분이 아닙니다. 어려움에 처한 이웃의 신음 소리를 외면하지 않고 따뜻한 손길을 내미는 바로 그 순간, 우리 자신이 곧 관세음보살의 손과 눈이 됩니다.'
+          }
+        ],
+        practice: '오늘 하루 만나는 가족, 점원, 이웃을 바라볼 때 상불경보살처럼 마음속으로 "당신은 참으로 귀한 부처님입니다"라고 인사하며 먼저 미소 지어 보십시오.',
+        mantra: '나무 묘법연화경 · 나무 관세음보살 (연꽃처럼 맑은 진리와 관세음보살의 자비에 귀의합니다)'
+      },
+
+      /* 5. 금강경 */
+      {
+        id: 'diamond',
+        short: '5. 금강경',
+        title: '5. 금강경 (金剛經 · 금강반야바라밀경)',
+        meta: '총 32분 · 구마라집 한역 · 한국 조계종 소의경전 · 아상(我相)을 깨뜨리는 지혜',
+        overview: '『금강반야바라밀경』은 세상에서 가장 단단한 보석인 다이아몬드(금강)처럼 어떤 번뇌와 착각도 단숨에 깨뜨리는 반야의 지혜를 설한 경전입니다. 석가모니 부처님께서 기원정사에서 발우를 들고 탁발을 다녀오신 뒤 발을 씻고 자리에 앉으시는 지극히 평범한 일상 장면으로 시작하여, 수보리 존자와 문답을 나누며 총 32분에 걸쳐 전개됩니다. 선행을 베풀되 베풀었다는 생색조차 남기지 않는 무주상보시(無住相布施)와, "어느 곳에도 집착 없이 마음을 내라"는 응무소주 이생기심(應無所住 而生其心)은 선불교 육조 혜능 대사를 단번에 깨닫게 한 위대한 가르침입니다.',
+        sections: [
+          {
+            title: '[제3분 대승정종분] 제도하되 제도했다는 상(相)을 내지 마라',
+            hanja: '如是滅度 無量無數無邊衆生 實無衆生 得滅度者 何以故 須菩提 若菩薩 有我相 人相 衆生相 壽者相 卽非菩薩',
+            read: '여시멸도 무량무수무변중생 실무중생 득멸도자 하이고 수보리 약보살 유아상 인상 중생상 수자상 즉비보살',
+            story: '수보리가 "보살은 어떻게 마음을 머물게 하고 어떻게 마음을 다스려야 합니까?"라고 묻자 부처님께서 답하십니다. "알에서 태어난 생명, 태에서 태어난 생명 등 온 세상의 한량없는 중생을 모두 열반의 평화로 이끌되, \'내가 저들을 구제했다\'는 생각조차 남기지 말라. 만약 보살에게 나라는 고집(아상), 남과 가르는 마음(인상), 중생이라는 분별(중생상), 오래 살겠다는 집착(수자상)이 있다면 그는 참된 보살이 아니다."',
+            deep: '누군가를 돕고 나서 "내가 이렇게까지 해줬는데 왜 고마워하지 않지?"라며 서운해지는 것이 바로 아상(我相)입니다. 생색과 대가를 바라는 마음을 비울 때, 보시는 비로소 나를 괴롭히지 않는 순수한 기쁨이 됩니다.'
+          },
+          {
+            title: '[제5분 여리실견분] 모든 형상이 허망함을 보면 곧 여래를 보리라',
+            hanja: '凡所有相 皆是虛妄 若見諸相非相 卽見如來',
+            read: '범소유상 개시허망 약견제상비상 즉견여래',
+            story: '부처님께서 수보리에게 "몸의 32가지 훌륭한 모습(형상)으로 부처님을 알아볼 수 있겠느냐?" 물으시니 수보리가 "아닙니다, 형상은 참된 부처님이 아닙니다"라고 답했습니다. 이에 부처님께서 금강경의 핵심 명언을 들려주십니다. "무릇 눈에 보이는 모든 형상은 인연 따라 변하는 허망한 것이다. 만약 모든 형상이 고정된 실체가 아님을 꿰뚫어 본다면, 바로 그 자리에서 참된 부처님(여래)을 보게 되리라."',
+            deep: '외모, 재산, 직위, 타인의 평판 같은 겉모습(상)에 속아 일희일비하지 말라는 일침입니다. 껍데기에 매달리지 않고 그 이면의 진실한 마음을 바라볼 때 비로소 삶의 본질이 보입니다.'
+          },
+          {
+            title: '[제10분 장엄정토분] 응무소주 이생기심 (應無所住 而生其心)',
+            hanja: '不應住色生心 不應住聲香味觸法生心 應無所住 而生其心',
+            read: '불응주색생심 불응주성향미촉법생심 응무소주 이생기심',
+            story: '부처님께서는 "보살은 눈에 보이는 빛깔에 머물러 마음을 내지 말고, 소리·냄새·맛·촉감·생각에도 머물러 마음을 내지 말며, 마땅히 어느 곳에도 집착하여 머무는 바 없이 맑고 자비로운 마음을 일으켜야 한다(응무소주 이생기심)"고 설하셨습니다. 훗날 땔감을 팔던 가난한 나무꾼 혜능(육조 대사)이 거리에서 누군가 이 구절을 외우는 소리를 듣고 그 자리에서 크게 깨달아 선불교의 위대한 스승이 되었습니다.',
+            deep: '과거의 상처에 머물러 원망하지도 말고, 미래의 불안에 머물러 떨지도 말며, 지금 이 순간 어떤 편견도 없이 맑고 따뜻한 마음을 내라는 뜻입니다. 물이 고이지 않고 흘러야 썩지 않듯, 마음도 머무르지 않을 때 가장 맑습니다.'
+          },
+          {
+            title: '[제14분 이상적멸분] 인욕선인의 일화와 사상(四相) 타파',
+            hanja: '如我昔爲歌利王 割截身體 我於爾時 無我相 無人相 無衆生相 無壽者相',
+            read: '여아석위가리왕 할절신체 아어이시 무아상 무인상 무중생상 무수자상',
+            story: '부처님께서 전생에 숲속에서 인욕(참음)을 닦던 인욕선인 시절의 이야기를 들려주십니다. 포악한 가리왕이 사냥을 왔다가 시녀들이 선인의 설법을 듣는 것에 질투하여 칼로 선인의 귀와 코, 팔다리를 베어냈습니다. 그러나 선인은 조금도 분노하거나 원망하지 않았습니다. 부처님께서 말씀하셨습니다. "만약 그때 내 마음에 \'나(아상)\'와 \'저 포악한 왕(인상)\'이라는 집착이 조금이라도 있었다면 반드시 분노와 원한을 품었을 것이다. 그러나 사상을 떠났기에 오히려 내가 성불하면 저 왕을 가장 먼저 구제하겠다고 서원했다."',
+            deep: '참는다는 것은 억지로 화를 속으로 삭이는 것이 아닙니다. "나를 무시했다"는 자존심(아상)의 껍질이 녹아내릴 때, 비로소 상대를 미워하지 않고 연민으로 바라보는 진정한 인욕이 저절로 이루어집니다.'
+          },
+          {
+            title: '[제32분 응화비진분] 일체유위법 여몽환포영 (一切有爲法 如夢幻泡影)',
+            hanja: '一切有爲法 如夢幻泡影 如露亦如電 應作如是觀',
+            read: '일체유위법 여몽환포영 여로역여전 응작여시관',
+            story: '금강경의 대미를 장식하는 유명한 사구게(네 줄 게송)입니다. "인연으로 만들어진 세상의 모든 현상(일체유위법)은 마치 하룻밤 꿈(몽) 같고, 마술사의 환영(환) 같고, 물 위의 거품(포) 같고, 빛에 따른 그림자(영) 같으며, 아침 이슬(로) 같고 번갯불(전) 같으니, 마땅히 이와 같이 바라보아라." 이 설법을 들은 수보리와 온 세상의 대중이 크게 기뻐하며 가르침을 받들어 행했습니다.',
+            deep: '인생이 허무하다는 뜻이 아니라, 꿈과 물거품처럼 빠르게 지나가는 소중한 삶이기에 사소한 원망과 욕심에 목숨 걸지 말고, 가볍고 자유롭게 사랑하며 살아가라는 지혜의 노래입니다.'
+          }
+        ],
+        practice: '오늘 누군가에게 작은 친절을 베풀었다면 "내가 해줬다"는 기억을 물거품처럼 털어내고, 서운한 일이 생겨도 "꿈과 이슬처럼 지나갈 일"이라 가볍게 미소 지어 보십시오.',
+        mantra: '나모 바가바테 프라즈냐 파라미타예 (금강처럼 단단한 반야의 지혜에 귀의합니다)'
+      },
+
+      /* 6. 화엄경 */
+      {
+        id: 'avatamsaka',
+        short: '6. 화엄경',
+        title: '6. 화엄경 (華嚴經 · 대방광불화엄경)',
+        meta: '총 80권 39품 · 실차난타 한역 · 우주적 조화와 인드라망의 대교향곡',
+        overview: '『대방광불화엄경』은 석가모니 부처님께서 보리수 아래에서 위없는 깨달음을 이루신 직후, 그 장엄하고 눈부신 깨달음의 세계를 아무런 가감 없이 그대로 펼쳐 보이신 80권의 거대한 경전입니다. 하나의 작은 티끌 속에 온 우주가 담겨 있고(일즉일체), 모든 존재가 제석천 궁전의 보석 그물(인드라망)처럼 서로를 비추며 조화를 이룬다는 원융무애(圓融無礙)의 세계관을 노래합니다. "모든 것은 마음이 지어낸다(일체유심조)"는 진리와, 53명의 스승을 찾아 떠나는 선재동자의 구법 여행, 보현보살의 10대 행원은 한국 불교와 동아시아 철학의 심장부를 이룹니다.',
+        sections: [
+          {
+            title: '[야마천궁게찬품] 일체유심조 (一切唯心造)',
+            hanja: '若人欲了知 三世一切佛 應觀法界性 一切唯心造',
+            read: '약인욕료지 삼세일체불 응관법계성 일체유심조',
+            story: '각림보살이 야마천궁에서 읊은 유명한 게송입니다. "만약 누군가 과거·현재·미래의 모든 부처님을 분명히 알고자 한다면, 온 우주의 본성이 오직 마음이 지어낸 것임을 관찰하라(일체유심조)." 신라의 원효 대사가 당나라 유학길에 어두운 무덤 속에서 해골에 고인 물을 달게 마신 뒤, 다음 날 아침 해골을 보고 구역질을 하며 "어젯밤엔 달콤했는데 오늘 아침엔 더러운 것이 모두 내 마음이 지어낸 것이구나!" 하고 단번에 깨달은 바로 그 구절입니다.',
+            deep: '똑같은 비가 내려도 누군가는 우울해하고 누군가는 농작물이 자란다고 기뻐합니다. 세상을 천국으로 만드는 것도, 지옥으로 만드는 것도 바깥 상황이 아니라 지금 이 순간 나의 마음가짐입니다.'
+          },
+          {
+            title: '[십지품] 보살의 10단계 수행과 인드라망(중중무진 연기)',
+            hanja: '一卽一切 一切卽一 重重無盡 事事無礙',
+            read: '일즉일체 일체즉일 중중무진 사사무애',
+            story: '화엄경은 보살이 부처가 되기까지 밟아가는 열 가지 성장 단계(십지)를 첫 번째 환희지(나눔의 기쁨)에서 마지막 법운지(진리의 비를 내림)까지 체계적으로 밝힙니다. 그리고 이 우주는 마치 제석천 궁전에 쳐진 거대한 보석 그물(인드라망)과 같아서, 그물 코마다 박힌 투명한 보석 하나하나가 다른 모든 보석의 빛을 무한히 반사하며 서로를 살리고 있음을 보여줍니다.',
+            deep: '나는 결코 홀로 존재하는 외로운 섬이 아닙니다. 내가 오늘 지은 작은 미소와 친절 하나가 인드라망의 빛처럼 가족과 이웃, 나아가 온 세상으로 끝없이 번져 나간다는 아름다운 연대 의식을 심어줍니다.'
+          },
+          {
+            title: '[입법계품] 선재동자의 53선지식 구법 순례',
+            hanja: '善男子 汝已發阿耨多羅三藐三菩提心 應求善知識 勿生疲懈',
+            read: '선남자 여이발아뇩다라삼먁삼보리심 응구선지식 물생피해',
+            story: '문수보살의 가르침을 받고 깨달음을 발원한 소년 선재동자가 "어떻게 보살행을 닦아야 합니까?"를 묻기 위해 남쪽으로 구법 여행을 떠납니다. 놀랍게도 그가 만난 53명의 스승(선지식)은 고승이나 보살만이 아니었습니다. 의사, 뱃사공, 향수 파는 상인, 어린 소녀, 심지어 가난한 여인과 외도까지 각자의 자리에서 최선을 다해 살아가는 평범한 이웃들이 모두 선재동자의 스승이 되어주었습니다. 마침내 53번째 보현보살을 만나 위대한 행원을 완성합니다.',
+            deep: '진리의 스승은 높은 강단 위에만 있는 것이 아닙니다. 겸손하고 열린 마음으로 바라보면 오늘 길에서 마주치는 모든 이웃과 삶의 크고 작은 사건들이 나를 깨우치는 소중한 선지식입니다.'
+          },
+          {
+            title: '[보현행원품] 보현보살의 10대 행원',
+            hanja: '一者禮敬諸佛 二者稱讚如來 三者廣修供養 四者懺悔業障 五者隨喜功德 ... 十者普皆廻向',
+            read: '일자예경제불 이자칭찬여래 삼자광수공양 사자참회업장 오자수희공덕 ... 십자보개회향',
+            story: '화엄경의 결론인 보현행원품에서 보현보살은 깨달음을 삶에서 실천하는 열 가지 서원(10대 행원)을 제시합니다. ① 모든 부처님께 예경하기 ② 부처님의 덕을 칭찬하기 ③ 널리 공양(나눔)하기 ④ 지난 허물을 참회하기 ⑤ 남의 선행을 함께 기뻐하기(수희공덕) ⑥ 진리의 수레바퀴를 굴려달라 청하기 ⑦ 부처님께서 세상에 오래 머무시길 청하기 ⑧ 항상 부처님을 따라 배우기 ⑨ 중생의 뜻에 맞춰 섬기기(항순중생) ⑩ 내가 쌓은 모든 공덕을 온 세상에 회향하기.',
+            deep: '특히 다섯 번째 "남이 잘되는 것을 질투하지 않고 진심으로 함께 기뻐하는 수희공덕"과 아홉 번째 "이웃의 눈높이에 맞춰 섬기는 항순중생"은 우리 일상을 가장 따뜻하게 바꾸는 실천 덕목입니다.'
+          }
+        ],
+        practice: '오늘 하루 누군가 좋은 일이 생겼을 때 질투 대신 진심으로 박수 쳐주며(수희공덕), 내 마음의 빛이 인드라망처럼 퍼져 나가길 발원해 보십시오.',
+        mantra: '옴 아모가 바이로차나 마하무드라 마니 파드마 즈바라 프라바르타야 훔 (우주를 비추는 광명진언)'
+      },
+
+      /* 7. 법구경 */
+      {
+        id: 'dhammapada',
+        short: '7. 법구경',
+        title: '7. 법구경 (法句經 · 담마파다)',
+        meta: '총 26품 423게송 · 초기 불교의 보석 · 부처님 육성 잠언집',
+        overview: '『법구경(팔리어 담마파다)』은 "진리의 말씀"이라는 뜻으로, 석가모니 부처님께서 45년 동안 제자들과 평범한 시민들에게 들려주신 423개의 짧고 명쾌한 시구(게송)를 26개 주제로 엮은 경전입니다. 어려운 철학 용어 대신 수레바퀴, 물고기, 연꽃, 거울 같은 친근한 비유를 사용하여 마음을 다스리고 화를 잠재우며 진정한 행복에 이르는 길을 알려줍니다. 불교를 처음 접하는 입문자부터 평생을 수행한 어르신까지 머리맡에 두고 매일 한 구절씩 읽기 가장 좋은 인생의 지침서입니다.',
+        sections: [
+          {
+            title: '[제1 쌍요품] 마음이 모든 것의 근본, 원한은 사랑으로 풀린다',
+            hanja: '諸法意先導 意主意造作 恨不以恨止 唯慈能止恨',
+            read: '제법의선도 의주의조작 한불이한지 유자능지한',
+            story: '법구경의 첫머리는 이렇게 시작합니다. "모든 것은 마음이 앞서고 마음이 주인이 되어 만들어진다. 오염된 마음으로 말하고 행동하면 괴로움이 그를 따르나니, 마치 수레바퀴가 소의 발자국을 따르듯 한다. 반대로 맑은 마음으로 말하고 행동하면 행복이 그림자처럼 그를 따른다." 이어서 유명한 평화의 선언이 나옵니다. "이 세상에서 원한은 원한으로 결코 풀리지 않는다. 오직 자비와 사랑(무진)만이 원한을 잠재울 수 있으니, 이것이 영원한 진리다."',
+            deep: '누군가 나를 미워할 때 똑같이 미움으로 갚으면 불에 기름을 붓는 꼴이 되어 둘 다 타버립니다. 미움의 고리를 끊어내는 가장 용기 있는 힘은 먼저 부드러운 마음을 내는 자비입니다.'
+          },
+          {
+            title: '[제2 불방일품] 깨어 있음은 불사의 길, 방일은 죽음의 길',
+            hanja: '不放逸是甘露道 放逸是死道 不放逸者不死 放逸者如尸',
+            read: '불방일시감로도 방일시사도 불방일자불사 방일자여시',
+            story: '부처님께서는 "게으르지 않고 늘 깨어 있음(불방일)은 영원한 생명에 이르는 감로의 길이요, 마음을 놓아버리고 방일함은 죽음의 길이다. 깨어 있는 이는 결코 죽지 않으나 방일한 이는 살아 있어도 이미 죽은 것과 같다"고 일깨우십니다. 이어서 "지혜로운 이가 깨어 있음의 높은 누각에 올라가면, 마치 산 정상에 서서 아래를 내려다보듯 근심에 휩싸인 어리석은 세상을 평온히 바라본다"고 격려하십니다.',
+            deep: '불방일은 잠을 안 자고 무리하라는 뜻이 아닙니다. 지금 내가 무슨 말을 하고 어떤 마음으로 살아가고 있는지 알아차리며, 하루하루를 소중하고 정성스럽게 살아가는 태도를 말합니다.'
+          },
+          {
+            title: '[제3 심품] 물 밖의 물고기처럼 요동치는 마음을 다스리라',
+            hanja: '輕動難護心 智者能調直 如箭師直箭',
+            read: '경동난호심 지자능조직 여전사직전',
+            story: '부처님께서는 우리의 마음을 아주 생생하게 비유하십니다. "물에서 건져 올려 마른 땅에 던져진 물고기가 펄떡이며 날뛰듯, 우리의 마음도 온갖 욕망과 걱정에 흔들리며 지키기 어렵다. 그러나 지혜로운 이는 화살 만드는 장인이 굽은 화살을 반듯하게 펴듯, 요동치는 마음을 고요히 길들여 다스린다. 잘 다스려진 마음은 어머니나 아버지가 주는 것보다 더 큰 행복을 가져다준다."',
+            deep: '아무리 좋은 집과 재산이 있어도 마음이 요동치면 한순간도 편할 수 없습니다. 남을 탓하기 전에 펄떡이는 내 마음의 물고기를 호흡으로 차분히 달래는 것이 가장 큰 복입니다.'
+          },
+          {
+            title: '[제12 자기품] 자기 자신이야말로 자신의 주인',
+            hanja: '自爲自歸依 更誰爲歸依 若人善調己 難得得歸依',
+            read: '자위자귀의 갱수위귀의 약인선조기 난득득귀의',
+            story: '부처님께서는 스스로 서는 당당함을 강조하십니다. "자기 자신이야말로 자기 자신의 주인이요 의지처이다. 그 밖에 누가 나의 의지처가 될 수 있겠는가? 스스로 자신을 잘 길들인 사람은 세상에 얻기 힘든 가장 든든한 의지처를 얻은 것이다." 또한 "남의 허물과 게으름을 살피지 말고, 오직 내가 무엇을 했고 무엇을 하지 않았는지 먼저 살피라"고 당부하십니다.',
+            deep: '행복의 열쇠를 남의 손에 맡겨두면 늘 서운하고 불안합니다. 내 삶의 주인은 나 자신임을 자각하고, 남의 단점 대신 나의 작은 실천을 챙길 때 비로소 흔들리지 않는 자존감이 생깁니다.'
+          },
+          {
+            title: '[제15 안락품] 미워하는 이들 속에서 미움 없이 살아가는 행복',
+            hanja: '無怨於怨中 我等甚安樂 諸人懷怨恨 我等無怨住',
+            read: '무원어원중 아등심안락 제인회원한 아등무원주',
+            story: '부처님께서는 참된 행복(안락)의 노래를 들려주십니다. "참으로 행복하구나! 미워하는 사람들 속에서 미움 없이 살아가는 우리들은. 남들이 모두 원한을 품을 때 우리는 원한 없이 살아가네. 참으로 행복하구나! 욕심에 병든 사람들 속에서 병들지 않고 살아가는 우리들은. 건강은 최고의 이익이요, 만족할 줄 앎(지족)은 최고의 재산이며, 믿음직한 벗은 최고의 친척이요, 열반은 최상의 행복이다."',
+            deep: '더 많이 가져야 행복해지는 것이 아니라, 지금 가진 것에 감사하고 만족할 줄 아는 마음(지족)과 남을 미워하지 않는 가벼운 마음이 이미 최상의 부자임을 일깨워 줍니다.'
+          }
+        ],
+        practice: '화가 올라오거나 누군가 미워질 때, "원한은 원한으로 풀리지 않고 오직 사랑으로 풀린다"는 법구경 첫 구절을 떠올리며 숨을 깊게 내쉬어 보십시오.',
+        mantra: '사베 사타 수키타 혼투 (세상의 모든 생명이 평안하고 행복하기를 기원합니다)'
+      },
+
+      /* 8. 아함경 */
+      {
+        id: 'agama',
+        short: '8. 아함경',
+        title: '8. 아함경 (阿含經 · 초기 니까야)',
+        meta: '장·중·잡·증일아함 · 부처님 육성에 가장 가까운 초기 불교 근본 경전',
+        overview: '『아함경(팔리어 니까야)』은 석가모니 부처님께서 열반하신 직후 제자들이 모여 부처님께서 직접 설하신 말씀을 그대로 암송하여 정리한 초기 불교의 근본 경전군입니다. 신비로운 기적이나 화려한 수식어 대신, 인간이 왜 괴로워하는지(사성제), 어떻게 살아야 균형 잡힌 평화를 얻는지(중도와 팔정도), 그리고 세상의 모든 존재가 어떻게 서로 연결되어 있는지(연기법)를 가장 명쾌하고 합리적인 언어로 들려줍니다. 모든 대승불교와 밀교의 단단한 뿌리가 바로 이 아함경에 있습니다.',
+        sections: [
+          {
+            title: '[초전법륜경] 중도(中道) · 사성제(四聖諦) · 팔정도(八正道)',
+            hanja: '離此二邊 如來悟中道 苦集滅道 四聖諦 八正道',
+            read: '이차이변 여래오중도 고집멸도 사성제 팔정도',
+            story: '깨달음을 얻으신 부처님께서 사르나트 녹야원에서 다섯 비구에게 처음으로 설하신 역사적인 첫 법문입니다. 부처님께서는 "감각적 쾌락에 빠지는 것도, 몸을 학대하는 극단적 고행도 모두 어리석은 양극단이다. 여래는 이 양극단을 떠난 중도(中道)를 깨달았다"고 선언하셨습니다. 이어서 인생의 괴로움을 직시하고(고), 그 원인이 집착과 갈애임을 알며(집), 집착을 놓으면 괴로움이 사라지고(멸), 그 실천 길이 바로 바른 견해·생각·말·행동·생계·노력·알아차림·집중의 팔정도(도)임을 밝히셨습니다.',
+            deep: '불교는 고통을 피하거나 운명으로 체념하는 종교가 아니라, 의사가 병을 진단하고 처방하듯 괴로움의 원인을 정확히 찾아내어 바른 생활 습관(팔정도)으로 치유하는 지혜의 과학입니다.'
+          },
+          {
+            title: '[무아상경] 오온(五蘊)이 고정된 "나"가 아님을 깨닫는 통찰',
+            hanja: '色無常 受想行識無常 無常卽是苦 苦卽是非我',
+            read: '색무상 수상행식무상 무상즉시고 고즉시비아',
+            story: '부처님께서 다섯 비구에게 물으셨습니다. "비구들이여, 만약 이 육신(색)이 진정 영원한 \'나\'라면, 내가 원하는 대로 늙지도 아프지도 않아야 하지 않겠는가? 그러나 육신은 내 뜻대로 되지 않고 끊임없이 변하며 늙고 병든다. 느낌·생각·의지·인식(수상행식) 또한 마찬가지다. 그러므로 이 다섯 요소는 영원한 \'내 것\'도 아니요, \'나\'도 아니며, \'나의 자아\'도 아니다." 이 말씀을 깊이 통찰한 다섯 비구는 집착을 완전히 내려놓고 모두 아라한(깨달은 성자)이 되었습니다.',
+            deep: '우리가 늙고 병드는 것을 지나치게 서러워하는 이유는 변하는 육신과 감정을 영원한 "나"로 착각하기 때문입니다. 변화는 자연의 당연한 흐름임을 받아들일 때 마음은 한결 편안해집니다.'
+          },
+          {
+            title: '[전유경 · 독화살의 비유] 논쟁보다 당장 고통의 화살을 뽑아라',
+            hanja: '譬如有人 爲毒箭所中 急拔毒箭 莫問誰射',
+            read: '비여유인 위독전소중 급발독전 막문수사',
+            story: '말룽키야풋타라는 제자가 부처님께 따져 물었습니다. "세상은 영원합니까, 유한합니까? 죽은 뒤에는 어떻게 됩니까? 이걸 명쾌히 답해주지 않으시면 수행을 그만두겠습니다." 부처님께서 차분히 비유를 드셨습니다. "어떤 사람이 독화살을 맞아 죽어가고 있는데, 의사가 화살을 뽑으려 하자 \'잠깐! 이 화살을 쏜 사람이 누구인지, 키는 얼마인지, 활은 무슨 나무로 만들었는지 알기 전에는 절대 화살을 뽑지 마시오!\'라고 고집부린다면 어떻게 되겠느냐? 그 사람은 답을 듣기도 전에 독이 퍼져 죽고 말 것이다. 나는 쓸모없는 논쟁이 아니라, 지금 당장 너희의 괴로움이라는 독화살을 뽑는 법을 가르칠 뿐이다."',
+            deep: '불교가 얼마나 현실적이고 실천적인 가르침인지 보여주는 명쾌한 비유입니다. 알 수 없는 미래나 철학적 논쟁에 에너지를 쏟기보다, 지금 내 마음을 아프게 하는 분노와 집착의 화살부터 뽑는 것이 먼저입니다.'
+          },
+          {
+            title: '[자비경 · 메따숫따] 어머니가 외아들을 목숨 바쳐 지키듯',
+            hanja: '如母護獨子 以命護其子 如是於一切 應修無量慈',
+            read: '여모호독자 이명호기자 여시어일체 응수무량자',
+            story: '숲속에서 두려움에 떨던 수행자들에게 부처님께서 가르쳐 주신 자애(메따) 수행의 노래입니다. "어머니가 자신의 유일한 외아들을 목숨 바쳐 지키듯이, 그와 같이 세상의 모든 생명을 향해 끝없는 자애의 마음을 일으켜라. 위로나 아래로나 사방으로, 원한도 없고 적의도 없이 온 세상을 향해 한량없는 자비의 마음을 펼쳐라. 서 있을 때나 걸을 때나 앉아 있을 때나 누워 있을 때나 깨어 있는 동안 이 자애의 마음을 굳게 지켜라."',
+            deep: '두려움을 없애는 가장 좋은 방법은 벽을 쌓는 것이 아니라 자애를 보내는 것입니다. 나 자신부터 시작해 가족, 이웃, 심지어 나를 힘들게 하는 사람에게까지 "부디 평안하고 행복하세요"라고 빌어줄 때 내 마음의 두려움이 먼저 사라집니다.'
+          }
+        ],
+        practice: '오늘 밤 잠자리에 들기 전, "나도 평안하기를, 내 가족도 평안하기를, 세상의 모든 생명이 평안하기를" 자비경의 마음으로 조용히 축복하며 하루를 마무리해 보십시오.',
+        mantra: '나모 탓사 바가바토 아라하토 삼마삼붓닷사 (거룩하시고 온전히 깨달으신 세존께 귀의합니다)'
+      },
+
+      /* 9. 아미타경 */
+      {
+        id: 'amitabha',
+        short: '9. 아미타경',
+        title: '9. 아미타경 (阿彌陀經 · 불설아미타경)',
+        meta: '정토삼부경 핵심 · 구마라집 한역 · 한량없는 빛과 생명의 극락정토',
+        overview: '『불설아미타경』은 누구의 질문도 없이 부처님께서 스스로 자비심을 일으켜 사리불에게 설하신 특별한 경전(무문자설)입니다. 이곳에서 서쪽으로 십만억 부처님 나라를 지나면 있는 극락정토와, 그곳에서 설법하시는 아미타불(한량없는 빛[무량광]과 한량없는 생명[무량수])의 장엄한 세계를 아름답게 묘사합니다. 어려운 교학이나 힘든 고행을 하기 어려운 어르신과 평범한 서민도 지극한 한마음으로 "나무아미타불"을 부르면 누구나 평안한 정토에 이를 수 있다는 가장 따뜻하고 자비로운 구원의 복음입니다.',
+        sections: [
+          {
+            title: '[극락정토 장엄] 서방 십만억 불토 너머의 칠보 연못',
+            hanja: '從是西方 過十萬億佛土 有世界 名曰極樂 其土有佛 號阿彌陀 今現在說法',
+            read: '종시서방 과십만억불토 유세계 명왈극락 기토유불 호아미타 금현재설법',
+            story: '부처님께서 사리불에게 들려주십니다. "이곳에서 서쪽으로 십만억 부처님 나라를 지나면 \'극락(極樂)\'이라 이름하는 세계가 있다. 그 나라에는 아미타불께서 지금 현재 설법하고 계신다. 어찌하여 극락이라 부르는가? 그 나라의 중생들은 온갖 괴로움이 전혀 없고 오직 맑은 즐거움만 누리기 때문이다. 그곳에는 금·은·유리·산호 등 일곱 가지 보배로 이루어진 연못이 있고, 연못에는 여덟 가지 공덕을 지닌 맑은 물이 가득하며, 수레바퀴만 한 청색·황색·적색·백색 연꽃들이 미묘한 향기를 피워 올린다."',
+            deep: '극락세계의 아름다운 묘사는 단순한 환상이 아니라, 탐욕과 다툼이 없는 청정한 마음의 세계를 누구나 쉽게 그려볼 수 있도록 베푼 부처님의 따뜻한 배려입니다.'
+          },
+          {
+            title: '[공명조와 법음] 새들의 지저귐과 바람 소리마저 진리의 법문으로',
+            hanja: '彼國常有 種種奇妙 雜色之鳥 晝夜六時 出和雅音 其音演暢 五根五力 七菩提分 八聖道分',
+            read: '피국상유 종종기묘 잡색지조 주야육시 출화아음 기음연창 오근오력 칠보리분 팔성도분',
+            story: '극락세계에는 백학, 공작, 앵무새, 가릉빈가, 공명조(머리가 둘이지만 몸이 하나인 새) 같은 아름다운 새들이 밤낮으로 화목하고 우아한 소리로 노래합니다. 그런데 놀랍게도 그 새들의 노랫소리와 보배 나무 사이를 스치는 맑은 바람 소리가 모두 깨달음으로 이끄는 부처님의 법문(오근·오력·칠보리분·팔정도)으로 들려, 그 소리를 듣는 이들은 저절로 부처님과 진리와 승가를 생각하게 됩니다.',
+            deep: '마음이 맑아지면 일상 속 바람 소리, 새소리, 흐르는 물소리까지도 모두 나를 깨우치는 부처님의 설법으로 들린다는 아름다운 상징입니다. 특히 공명조는 나와 남이 한 몸으로 연결되어 있음을 일깨워 줍니다.'
+          },
+          {
+            title: '[일심불란 염불] 하루에서 이레까지 한마음으로 아미타불을 부름',
+            hanja: '聞說阿彌陀佛 執持名號 若一日 若二日 乃至七日 一心不亂',
+            read: '문설아미타불 집지명호 약일일 약이일 내지칠일 일심불란',
+            story: '부처님께서 극락정토에 이르는 가장 쉽고 확실한 길을 알려주십니다. "선남자 선여인이 아미타불에 대한 가르침을 듣고 그 이름을 굳게 지니고 불러, 하루나 이틀, 나아가 이레(7일) 동안 한마음으로 흐트러지지 않으면(일심불란), 그 사람이 생을 마칠 때 아미타불과 수많은 성현들이 그 앞에 나타나시어 마음이 뒤바뀌지 않고 곧바로 극락정토에 태어나게 되리라."',
+            deep: '복잡한 잡념과 걱정에 시달릴 때, 호흡에 맞춰 천천히 "나무아미타불" 한 마디에 마음을 모으는 것만으로도 산란한 마음이 고요히 가라앉는 깊은 명상 효과를 얻을 수 있습니다.'
+          },
+          {
+            title: '[육방 제불의 증명] 동서남북 상하 모든 부처님의 보증',
+            hanja: '如我今者 讚歎阿彌陀佛 不可思議功德之利 東方亦有 ... 如是等恒河沙數諸佛 各於其國 出廣長舌相 說誠實言',
+            read: '여아금자 찬탄아미타불 불가사의공덕지리 동방역유 ... 여시등항하사수제불 각어기국 출광장설상 설성실언',
+            story: '부처님께서는 "이토록 쉽고 놀라운 가르침을 중생들이 믿기 어려워할까 염려되노라" 하시며, 동쪽·남쪽·서쪽·북쪽·아래·위(육방)의 온 우주에 계신 갠지스강 모래알 수만큼 많은 부처님들께서 모두 "석가모니 부처님의 이 말씀은 진실하여 조금도 거짓이 없으니 믿고 따르라"고 한목소리로 증명하고 계심을 밝히셨습니다.',
+            deep: '삶의 마지막 순간이나 가장 외롭고 두려운 순간에도, 온 우주의 부처님과 자비의 빛이 결코 나를 홀로 두지 않고 따뜻하게 맞이해 주신다는 절대적인 안심(安心)의 가르침입니다.'
+          }
+        ],
+        practice: '밤에 잠이 오지 않거나 걱정이 꼬리를 물 때, 생각을 멈추려 애쓰지 말고 숨을 내쉬며 천천히 "나무아미타불"을 열 번만 속으로 불러 보십시오.',
+        mantra: '나무 아미타불 · 옴 아미리타 테제 하라 훔 (한량없는 빛과 생명의 아미타불께 귀의합니다)'
+      },
+
+      /* 10. 대일경 */
+      {
+        id: 'mahavairocana',
+        short: '10. 대일경',
+        title: '10. 대일경 (大日經 · 대일여래성불신변가지경)',
+        meta: '총 7권 36품 · 선무외 삼장 한역 · 밀교(진언종) 근본 경전 · 태장계 만다라',
+        overview: '『대일경』은 『금강정경』과 함께 정통 밀교(진언종)의 양대 근본 경전을 이루며, 태장계 만다라의 철학적 토대가 되는 경전입니다. 우주 그 자체의 진리이자 빛이신 법신 대일여래(비로자나불)께서 비밀의 주인 금강살타에게 깨달음의 본질을 직접 설하시는 형식을 취합니다. "자기 자신의 마음을 있는 그대로 아는 것이 곧 깨달음(여실지자심)"이라 선언하고, 몸(수인)·입(진언)·마음(관상)의 삼밀 수행을 통해 죽은 뒤가 아니라 지금 이 몸 그대로 부처가 되는 즉신성불(卽身成佛)의 길을 열어 보입니다.',
+        sections: [
+          {
+            title: '[주심품 · 삼구법문] 보리심위인 · 대비위근 · 방편위구경',
+            hanja: '云何菩提 謂如實知自心 菩提心爲因 大悲爲根本 方便爲究竟',
+            read: '운하보리 위여실지자심 보리심위인 대비위근본 방편위구경',
+            story: '금강살타가 "도대체 깨달음(보리)이란 무엇입니까?"라고 묻자, 대일여래께서 밀교 최고의 명구인 삼구법문으로 답하십니다. "깨달음이란 자기 자신의 본래 마음을 꾸밈없이 있는 그대로 바르게 아는 것이다(여실지자심). 그리고 그 길은 깨달음을 구하는 마음(보리심)을 씨앗으로 삼고, 크나큰 자비(대비)를 뿌리로 삼으며, 이웃을 돕는 지혜로운 실천(방편)을 궁극의 열매로 삼느니라."',
+            deep: '밀교가 결코 신비주의나 주술이 아님을 분명히 보여줍니다. 내 마음을 정직하게 바라보고, 자비를 뿌리 삼아, 일상에서 이웃에게 실질적인 도움을 주는 실천(방편)이 곧 밀교의 완성입니다.'
+          },
+          {
+            title: '[입만다라구연진언품] 태장계 만다라 — 자비의 자궁에서 자라는 깨달음',
+            hanja: '曼茶羅者 具足諸佛功德 猶如母胎 養育衆生佛性',
+            read: '만다라자 구족제불공덕 유여모태 양육중생불성',
+            story: '대일여래께서는 말과 글로 다 담을 수 없는 우주의 진리를 한눈에 직관할 수 있도록 기하학적 그림과 불보살의 배치인 "태장계 만다라"로 펼쳐 보이십니다. 한가운데 붉은 여덟 잎 연꽃(중대팔엽원) 중심에 대일여래가 계시고, 그 주위로 관세음보살·문수보살·부동명왕 등 수많은 불보살이 겹겹이 둘러싸고 있습니다. 마치 어머니의 뱃속(태장)에서 아기가 자라듯, 대일여래의 자비 속에서 모든 중생의 불성이 자라남을 상징합니다.',
+            deep: '만다라는 저 바깥 우주에만 있는 그림이 아니라, 바로 우리 자신의 마음속에 지혜(문수), 자비(관음), 용기(부동명왕)가 모두 조화롭게 자리 잡고 있음을 보여주는 마음의 지도입니다.'
+          },
+          {
+            title: '[삼밀가지(三密加持)] 몸 · 입 · 마음을 부처님과 하나로 맞추다',
+            hanja: '手結印契 口誦眞言 意住三摩地 三密相應 卽身成佛',
+            read: '수결인계 구송진언 의주삼마지 삼밀상응 즉신성불',
+            story: '대일경은 머리로만 이해하는 불교를 넘어 온몸으로 체득하는 "삼밀가지(三密加持)" 수행을 제시합니다. 손으로는 부처님의 서원을 담은 수인(신밀)을 맺고, 입으로는 진리의 소리인 진언(구밀)을 외우며, 마음으로는 부처님의 자비와 지혜를 관상(의밀)합니다. 이때 부처님의 자비 에너지(가·加)와 수행자의 간절한 마음(지·持)이 마치 맑은 물에 달빛이 비치듯 하나로 합쳐져, 지금 이 몸 그대로 깨달음을 이룹니다(즉신성불).',
+            deep: '생각(마음)과 말(입)과 행동(몸)이 따로 놀 때 삶이 괴롭습니다. 하루 중 단 1분이라도 바른 자세로 합장하고(몸), 감사의 말을 읊조리며(입), 평온을 떠올릴 때(마음) 그 순간이 바로 부처님과 하나 되는 시간입니다.'
+          },
+          {
+            title: '[백자생품] "아(阿)"자 한 글자에 담긴 우주의 근원',
+            hanja: '阿字本不生 一切法本不生',
+            read: '아자본불생 일체법본불생',
+            story: '대일경은 산스크리트어(범어)의 첫 글자이자 모든 소리의 근원인 "아(阿·A)"자 한 글자를 깊이 관상하는 아자관(阿字觀)을 가르칩니다. 입을 열면 가장 먼저 자연스럽게 나오는 소리인 "아"자는 본래 생겨남도 사라짐도 없는 우주의 근원 생명(본불생)을 상징합니다. 둥근 보름달 속에 연꽃과 "아"자가 빛나는 모습을 고요히 바라보며 나와 우주가 본래 하나임을 체득합니다.',
+            deep: '복잡한 생각의 숲에서 길을 잃었을 때, 가장 단순하고 근원적인 호흡과 소리 하나로 돌아오면 마음의 본래 고요함을 되찾을 수 있다는 밀교 명상의 정수입니다.'
+          }
+        ],
+        practice: '아침에 일어나 거울 앞에서 바르게 합장하고(몸), "오늘도 감사합니다"라고 소리 내어 말하며(입), 가족과 이웃의 평안을 떠올리는(마음) 1분 삼밀 수행을 실천해 보십시오.',
+        mantra: '옴 아비라 훔 캄 (우주의 다섯 원소와 대일여래의 지혜가 하나로 합쳐집니다)'
+      },
+
+      /* 11. 천수경 */
+      {
+        id: 'chonsu',
+        short: '11. 천수경',
+        title: '11. 천수경 (千手經 · 천수천안관자재보살광대원만무애대비심대다라니경)',
+        meta: '한국 불교 모든 의식의 시작 · 관세음보살 대자비심과 참회·서원의 경전',
+        overview: '『천수경』은 천 개의 손과 천 개의 눈으로 온 세상의 고통을 살피고 구제하시는 관세음보살님의 대자대비를 담은 경전으로, 한국 사찰의 아침저녁 예불과 모든 법회에서 가장 먼저 독송됩니다. 거칠고 상처 주는 말의 허물을 씻는 정구업진언으로 시작해, 관세음보살의 자비 에너지가 응축된 84구 신묘장구대다라니(대비주), 지난 잘못을 맑게 뉘우치는 십악참회, 그리고 모든 중생을 건지겠다는 보살의 사홍서원으로 이어지는 완벽한 수행 의식 구조를 갖추고 있습니다.',
+        sections: [
+          {
+            title: '[정구업진언 · 개경게] 입의 업을 씻고 진리의 문을 여는 서원',
+            hanja: '修理修理 摩訶修理 修理 娑婆訶 / 無上甚深微妙法 百千萬劫難遭遇 我今見聞得受持 願解如來眞實義',
+            read: '수리수리 마하수리 수수리 사바하 / 무상심심미묘법 백천만겁난조우 아금견문득수지 원해여래진실의',
+            story: '천수경은 부처님 말씀을 읽기 전에 먼저 입으로 지은 허물을 씻어내는 정구업진언("수리수리 마하수리 수수리 사바하")으로 문을 엽니다. 이어서 진리의 문을 여는 개경게를 읊습니다. "위없고 깊고 오묘한 부처님의 가르침은 백천만 겁의 세월 동안에도 만나기 어렵거늘, 내가 이제 보고 듣고 받아 지니게 되었으니, 원하옵건대 여래의 참된 뜻을 온전히 깨닫게 하소서."',
+            deep: '우리가 짓는 업 중 가장 많고 깊은 상처를 남기는 것이 바로 "말(구업)"입니다. 하루를 시작할 때 먼저 내 입의 말을 맑게 정화하겠다는 다짐이야말로 가장 실용적인 수행의 첫걸음입니다.'
+          },
+          {
+            title: '[신묘장구대다라니] 관세음보살의 84구 대자비 진언',
+            hanja: '나모라 다나다라 야야 나막알야 바로기제 새바라야 ... 옴 싯뎨도 만다라 바다야 사바하',
+            read: '나모라 다나다라 야야 나막알야 바로기제 새바라야 ... 옴 싯뎨도 만다라 바다야 사바하',
+            story: '천수경의 심장부인 신묘장구대다라니(대비주)는 관세음보살께서 "이 진언을 지극한 마음으로 외우는 이는 온갖 두려움과 병고, 재앙에서 벗어나고 지혜와 자비가 활짝 피어나게 하소서"라고 서원하신 84구절의 산스크리트어 찬탄 진언입니다. 뜻풀이로는 삼보(불·법·승)와 관세음보살께 귀의하며, 세상의 모든 어둠과 탐욕·분노·어리석음을 씻어내고 자비의 빛으로 가득 채워달라는 간절한 기도입니다.',
+            deep: '뜻을 하나하나 따지지 않고 리듬에 맞춰 정성껏 독송하다 보면, 잡념이 끊어지고 호흡이 깊어지며 마음 깊은 곳에서 따뜻한 안도감과 용기가 차오릅니다.'
+          },
+          {
+            title: '[참회게 · 십악참회] 과거의 잘못을 뉘우치고 마음을 맑히는 의식',
+            hanja: '我昔所造諸惡業 皆由無始貪瞋癡 從身語意之所生 一切我今皆懺悔',
+            read: '아석소조제악업 개유무시탐진치 종신어의지소생 일체아금개참회',
+            story: '천수경은 자신의 허물을 정직하게 돌아보는 참회게로 이어집니다. "내가 옛적부터 지은 모든 악업은 다 시작 없는 옛적부터 쌓인 탐욕(탐)·분노(진)·어리석음(치)에서 비롯되어, 몸과 입과 뜻으로 생겨난 것이니, 이제 그 모든 것을 진심으로 참회합니다." 이어서 살생·도둑질·사음(몸 3가지), 거짓말·이간질·욕설·발림말(입 4가지), 탐욕·분노·어리석음(뜻 3가지)의 열 가지 악(십악)을 하나씩 짚어내며 다시는 반복하지 않겠다고 다짐합니다.',
+            deep: '참회는 자신을 미워하며 죄책감에 빠지는 것이 아닙니다. 얼룩진 옷을 맑은 물에 빨아 새 옷처럼 입듯, 과거의 실수를 솔직히 인정하고 오늘부터 새롭게 살아가겠다는 맑은 다짐입니다.'
+          },
+          {
+            title: '[사홍서원] 보살의 네 가지 위대한 서원',
+            hanja: '衆生無邊誓願度 煩惱無盡誓願斷 法門無量誓願學 佛道無上誓願成',
+            read: '중생무변서원도 번뇌무진서원단 법문무량서원학 불도무상서원성',
+            story: '천수경과 모든 불교 법회의 마지막을 장엄하게 마무리하는 보살의 네 가지 큰 서원입니다. ① 가없는 모든 중생을 다 건지오리다(중생무변서원도) ② 끝없는 번뇌를 다 끊으오리다(번뇌무진서원단) ③ 한량없는 진리의 가르침을 다 배우오리다(법문무량서원학) ④ 위없는 부처님의 깨달음을 반드시 이루오리다(불도무상서원성).',
+            deep: '나만의 안락을 구하는 기복을 넘어, 모든 생명의 행복을 함께 빌고 평생 배우며 성장하겠다는 대승불교의 가장 고귀한 인생 선언입니다.'
+          }
+        ],
+        practice: '누군가에게 날카로운 말이 목구멍까지 올라올 때, "수리수리 마하수리"를 속으로 한 번 읊조리며 따뜻한 말로 바꾸어 건네어 보십시오.',
+        mantra: '옴 마니 반메 훔 · 수리수리 마하수리 수수리 사바하 (관세음보살의 자비로 입과 마음을 정화합니다)'
+      }
+    ];
+
+    /* =====================================================================
+       3. 상태 관리 (기본값: 전체 펼쳐서 바로 정독)
+       ===================================================================== */
+    const ST = {
+      idx: 0,
+      expandAll: true,
+      openMap: {}, // key: "sutraIdx_secIdx" -> boolean
+      fontIdx: 0,
+      doneIds: []
+    };
+
+    function loadDone() {
+      try {
+        const raw = localStorage.getItem('shinnyo_sutras_done');
+        ST.doneIds = raw ? JSON.parse(raw) : [];
+      } catch { ST.doneIds = []; }
+    }
+    function saveDone() {
+      try { localStorage.setItem('shinnyo_sutras_done', JSON.stringify(ST.doneIds)); } catch {}
+    }
+
+    function isOpen(sIdx, secIdx) {
+      const k = sIdx + '_' + secIdx;
+      return k in ST.openMap ? ST.openMap[k] : ST.expandAll;
+    }
+
+    function toggleSec(sIdx, secIdx) {
+      const k = sIdx + '_' + secIdx;
+      ST.openMap[k] = !isOpen(sIdx, secIdx);
+      renderMain();
+    }
+
+    function toggleExpandAll() {
+      ST.expandAll = !ST.expandAll;
+      ST.openMap = {};
+      const btn = document.getElementById('b-exp');
+      btn.textContent = ST.expandAll ? '전체 펼치기 중' : '목차만 보기 중';
+      btn.classList.toggle('active', ST.expandAll);
+      renderMain();
+    }
+
+    function selectSutra(i) {
+      if (i < 0 || i >= SUTRAS.length) return;
+      ST.idx = i;
+      stopTTS();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDone(id) {
+      const pos = ST.doneIds.indexOf(id);
+      if (pos >= 0) {
+        ST.doneIds.splice(pos, 1);
+        toast('정독 완료 체크가 해제되었습니다.');
+      } else {
+        ST.doneIds.push(id);
+        toast('훌륭합니다! 이 경전의 정독을 완료하셨습니다. 🪷');
+      }
+      saveDone();
+      renderAll();
+    }
+
+    function goHome(e) {
+      // 단독 미리보기 환경(iframe/blob/about)일 경우 안내 토스트 표시
+      if (location.protocol === 'about:' || location.protocol === 'blob:' || location.href.includes('usercontent')) {
+        e.preventDefault();
+        toast('Netlify 등에 메인 앱(index.html)과 같은 폴더에 올리면 메인 평생교육원으로 바로 이동합니다.');
+        return false;
+      }
+      return true;
+    }
+
+    function cycleFont() {
+      const scales = [1, 1.13, 1.26];
+      const labels = ['글자 보통', '글자 크게', '글자 아주 크게'];
+      ST.fontIdx = (ST.fontIdx + 1) % 3;
+      document.documentElement.style.setProperty('--scale', scales[ST.fontIdx]);
+      document.getElementById('b-font').textContent = labels[ST.fontIdx];
+    }
+
+    /* =====================================================================
+       4. TTS 음성 낭독 기능
+       ===================================================================== */
+    function speak(txt) {
+      if (!('speechSynthesis' in window)) {
+        toast('이 브라우저는 음성 낭독을 지원하지 않습니다.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      u.onstart = () => {
+        document.getElementById('tts-bar').classList.add('active');
+        document.getElementById('b-tts').classList.add('active');
+      };
+      u.onend = u.onerror = () => {
+        document.getElementById('tts-bar').classList.remove('active');
+        document.getElementById('b-tts').classList.remove('active');
+      };
+      window.speechSynthesis.speak(u);
+    }
+
+    function stopTTS() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('tts-bar').classList.remove('active');
+      document.getElementById('b-tts').classList.remove('active');
+    }
+
+    function togglePageTTS() {
+      if (document.getElementById('tts-bar').classList.contains('active')) {
+        stopTTS();
+        return;
+      }
+      const s = SUTRAS[ST.idx];
+      const fullTxt = s.title + '. ' + s.overview + ' ' + s.sections.map(sec => sec.title + '. ' + sec.read + '. ' + sec.story).join(' ');
+      speak(fullTxt.slice(0, 2000));
+    }
+
+    function speakSec(sIdx, secIdx) {
+      const sec = SUTRAS[sIdx].sections[secIdx];
+      speak(sec.title + '. 한글 독음. ' + sec.read + '. ' + sec.story + ' 현대적 해설. ' + sec.deep);
+    }
+
+    function speakMantra(sIdx) {
+      speak(SUTRAS[sIdx].mantra);
+    }
+
+    /* =====================================================================
+       5. 경전 내 통합 키워드 검색
+       ===================================================================== */
+    const SEARCH_IDX = [];
+    function buildSearch() {
+      SUTRAS.forEach((s, si) => {
+        SEARCH_IDX.push({ tag: s.short, title: s.title + ' — 개관', text: (s.title + s.meta + s.overview + s.practice).toLowerCase(), si, secIdx: -1 });
+        s.sections.forEach((sec, sci) => {
+          SEARCH_IDX.push({
+            tag: s.short,
+            title: sec.title,
+            text: (sec.title + sec.hanja + sec.read + sec.story + sec.deep).toLowerCase(),
+            si,
+            secIdx: sci
+          });
+        });
+      });
+    }
+
+    function onSearch(val) {
+      const q = val.trim().toLowerCase();
+      const box = document.getElementById('s-res');
+      document.getElementById('s-clr').style.display = q ? 'block' : 'none';
+      if (!q) { box.classList.remove('open'); return; }
+      const hits = SEARCH_IDX.filter(x => x.text.includes(q)).slice(0, 14);
+      box.innerHTML = hits.length
+        ? hits.map(h => `<button class="s-item" onclick="jumpSearch(${h.si}, ${h.secIdx})"><span class="tag">${h.tag}</span><span>${h.title}</span></button>`).join('')
+        : `<div style="padding:13px; font-size:.82rem; color:var(--muted);">일치하는 경전 구절이 없습니다.</div>`;
+      box.classList.add('open');
+    }
+
+    function jumpSearch(si, secIdx) {
+      clearSearch();
+      ST.idx = si;
+      if (secIdx >= 0) ST.openMap[si + '_' + secIdx] = true;
+      renderAll();
+      setTimeout(() => {
+        const el = secIdx >= 0 ? document.getElementById('sec-' + si + '-' + secIdx) : null;
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 60);
+    }
+
+    function clearSearch() {
+      document.getElementById('g-search').value = '';
+      document.getElementById('s-clr').style.display = 'none';
+      document.getElementById('s-res').classList.remove('open');
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* =====================================================================
+       6. 렌더링
+       ===================================================================== */
+    function renderProgress() {
+      const cnt = ST.doneIds.length;
+      document.getElementById('prog-txt').textContent = `정독 ${cnt} / ${SUTRAS.length}`;
+      document.getElementById('prog-fill').style.width = Math.round((cnt / SUTRAS.length) * 100) + '%';
+    }
+
+    function renderNavs() {
+      // PC 사이드바
+      document.getElementById('sidebar').innerHTML =
+        `<div class="side-title">📜 불교 11대 경전 목차</div>` +
+        SUTRAS.map((s, i) => {
+          const done = ST.doneIds.includes(s.id);
+          return `<button class="side-btn ${ST.idx === i ? 'active' : ''}" onclick="selectSutra(${i})">
+            <span>${s.short}</span>
+            <span class="done-dot">${done ? '✅' : ''}</span>
+          </button>`;
+        }).join('');
+
+      // 모바일 상단 3열 그리드
+      document.getElementById('mob-cur-idx').textContent = `${ST.idx + 1} / ${SUTRAS.length}`;
+      document.getElementById('mob-grid').innerHTML = SUTRAS.map((s, i) => {
+        const done = ST.doneIds.includes(s.id);
+        return `<button class="m-chip ${ST.idx === i ? 'active' : ''}" onclick="selectSutra(${i})">${done ? '✓ ' : ''}${s.short}</button>`;
+      }).join('');
+
+      // 모바일 하단 이전/다음 바
+      const prev = ST.idx > 0 ? SUTRAS[ST.idx - 1] : null;
+      const next = ST.idx < SUTRAS.length - 1 ? SUTRAS[ST.idx + 1] : null;
+      document.getElementById('mob-bnav').innerHTML = `
+        <button class="bnav-btn" ${prev ? `onclick="selectSutra(${ST.idx - 1})"` : 'disabled'}>← ${prev ? prev.short : '처음'}</button>
+        <button class="bnav-btn primary" ${next ? `onclick="selectSutra(${ST.idx + 1})"` : 'disabled'}>${next ? next.short : '마지막'} →</button>
+      `;
+    }
+
+    function renderMain() {
+      const s = SUTRAS[ST.idx];
+      const done = ST.doneIds.includes(s.id);
+      const prev = ST.idx > 0 ? SUTRAS[ST.idx - 1] : null;
+      const next = ST.idx < SUTRAS.length - 1 ? SUTRAS[ST.idx + 1] : null;
+
+      document.getElementById('app').innerHTML = `
+        <!-- 경전 히어로 배너 -->
+        <div class="hero">
+          <div class="hero-eyebrow">
+            <span>📜 11대 경전 정독 아카이브 (${ST.idx + 1} / ${SUTRAS.length})</span>
+            <span>${done ? '✅ 정독 완료' : '📖 정독 진행 중'}</span>
+          </div>
+          <h1 class="serif">${s.title}</h1>
+          <div class="hero-sub">${s.meta}</div>
+          <div class="hero-actions">
+            <button class="hero-btn" onclick="togglePageTTS()">🔊 이 경전 음성으로 듣기</button>
+            <button class="hero-btn" onclick="speakMantra(${ST.idx})">🔔 대표 진언 듣기</button>
+          </div>
+        </div>
+
+        <!-- ① 경전 개관 -->
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">① 경전 개관 · 성립 배경과 불교사적 의미</div>
+          <p style="font-size:.9rem; color:var(--ink); line-height:1.85;">${s.overview}</p>
+        </div>
+
+        <!-- ② 핵심 주요 품(品) 심층 정독 -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:18px 2px 10px;">
+          <div class="eyebrow ey-f" style="margin:0; font-size:.82rem;">② 핵심 주요 품(品) · 장절 심층 정독 (${s.sections.length}편)</div>
+          <span style="font-size:.73rem; color:var(--muted);">제목을 눌러 접거나 펼칠 수 있습니다</span>
+        </div>
+
+        ${s.sections.map((sec, sci) => {
+          const open = isOpen(ST.idx, sci);
+          return `
+            <article id="sec-${ST.idx}-${sci}" class="sec-card ${open ? 'open' : ''}">
+              <button class="sec-head" onclick="toggleSec(${ST.idx}, ${sci})">
+                <span class="sec-title serif">${sec.title}</span>
+                <span class="sec-toggle">${open ? '접기 ▲' : '펼치기 ▼'}</span>
+              </button>
+              <div class="sec-body">
+                <div class="hanja-box">
+                  <div class="eyebrow ey-b" style="margin-bottom:4px;">한문 원문 · 한글 독음</div>
+                  <div class="hanja-txt serif">${sec.hanja}</div>
+                  <div class="kor-read">${sec.read}</div>
+                </div>
+
+                <div class="story-box">
+                  <div class="eyebrow" style="margin-bottom:4px;">쉬운 풀이 · 비유와 이야기</div>
+                  <div>${sec.story}</div>
+                </div>
+
+                <div class="deep-box">
+                  <div class="eyebrow ey-f" style="margin-bottom:4px;">현대적 심층 해설</div>
+                  <div>${sec.deep}</div>
+                </div>
+
+                <div style="display:flex; justify-content:flex-end;">
+                  <button class="btn-o" onclick="speakSec(${ST.idx}, ${sci})">🔊 이 품 음성 듣기</button>
+                </div>
+              </div>
+            </article>`;
+        }).join('')}
+
+        <!-- ③ 일상 수행 적용 및 대표 진언 -->
+        <div class="card c-gold">
+          <div class="eyebrow">③ 일상 수행 적용 & 대표 진언 · 게송</div>
+          <p style="font-size:.88rem; color:var(--ink); margin-bottom:12px; line-height:1.8;"><strong>🌿 오늘의 실천:</strong> ${s.practice}</p>
+          <div style="background:var(--panel); border:1px solid var(--border-strong); border-radius:8px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+            <div>
+              <div style="font-size:.72rem; color:var(--muted); margin-bottom:2px;">대표 진언 · 게송</div>
+              <div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.94rem;">${s.mantra}</div>
+            </div>
+            <button class="btn-p" onclick="speakMantra(${ST.idx})">🔊 진언 듣기</button>
+          </div>
+        </div>
+
+        <!-- ④ 정독 완료 체크 -->
+        <div class="done-card">
+          <div>
+            <div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.96rem;">${s.short} 정독을 마치셨나요?</div>
+            <div style="font-size:.78rem; color:var(--ink2);">완료 체크를 누르면 상단 정독 진도율에 자동 저장됩니다.</div>
+          </div>
+          <button class="btn-done ${done ? 'checked' : ''}" onclick="toggleDone('${s.id}')">
+            ${done ? '✅ 정독 완료됨 (해제)' : '☐ 이 경전 정독 완료 체크'}
+          </button>
+        </div>
+
+        <!-- PC용 이전/다음 경전 이동 -->
+        <div class="pc-pager">
+          ${prev ? `<button class="btn-o" onclick="selectSutra(${ST.idx - 1})">← 이전 경전: ${prev.short}</button>` : `<span></span>`}
+          ${next ? `<button class="btn-p" onclick="selectSutra(${ST.idx + 1})">다음 경전: ${next.short} →</button>` : `<span></span>`}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderNavs();
+      renderMain();
+    }
+
+    window.onload = () => {
+      document.getElementById('logo-slot').innerHTML = LOGO_SVG;
+      loadDone();
+      buildSearch();
+      renderAll();
+    };
+  </script>
+</body>
+</html>

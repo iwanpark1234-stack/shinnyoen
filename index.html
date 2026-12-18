@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>신뇨엔 불교 평생교육원 — 디지털 백과사전 & AI 부처님</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       국립중앙박물관 & 교토 선(禪) 아카이브 디자인 시스템
+       ===================================================================== */
+    :root {
+      --bg: #F6F2EA;
+      --card: #FDFBF7;
+      --panel: #EFE9DE;
+      --subtle: #E6DDD0;
+      --burgundy: #5B1A1C;
+      --burgundy-soft: #F6EAEA;
+      --forest: #1B3A2F;
+      --forest-soft: #E8F0EC;
+      --gold: #B58E43;
+      --gold-soft: #FAF2E1;
+      --ink: #1E1B18;
+      --ink2: #4A433C;
+      --muted: #786F65;
+      --border: #DDD3C3;
+      --border-strong: #C9BBA5;
+      --shadow: 0 2px 12px rgba(30,27,24,.06);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E4DDD0;
+      color: var(--ink);
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* 레이아웃 쉘 */
+    .shell { min-height: 100vh; background: var(--bg); margin: 0 auto; position: relative; transition: max-width .2s; }
+    body.mode-mobile .shell { max-width: 480px; box-shadow: 0 0 40px rgba(30,27,24,.14); padding-bottom: 78px; }
+    body.mode-pc .shell { max-width: 1260px; box-shadow: 0 0 40px rgba(30,27,24,.1); padding-bottom: 32px; }
+
+    /* 상단 헤더 */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(246,242,234,.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px 9px;
+    }
+    .header::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .75;
+    }
+    .h-row1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+    .brand-logo { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(30,27,24,.2)); }
+    .brand-t { font-size: .98rem; font-weight: 700; color: var(--burgundy); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-s { font-size: .68rem; color: var(--muted); }
+    .h-ctrls { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cbtn {
+      padding: 4px 10px; border-radius: 999px; font-size: .73rem; font-weight: 500;
+      background: var(--card); border: 1px solid var(--border-strong); color: var(--ink2); transition: .15s;
+    }
+    .cbtn.active { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; }
+    .cbtn.forest.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; }
+    .ibtn {
+      width: 30px; height: 30px; border-radius: var(--r-sm); border: 1px solid var(--border-strong);
+      background: var(--card); display: inline-flex; align-items: center; justify-content: center; font-size: .76rem;
+    }
+    .ibtn:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* 통합 검색 */
+    .s-wrap { position: relative; }
+    .s-inp {
+      width: 100%; padding: 7px 30px 7px 32px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--card); font-size: .8rem; color: var(--ink); outline: none; font-family: inherit;
+    }
+    .s-inp:focus { border-color: var(--burgundy); box-shadow: 0 0 0 2px rgba(91,26,28,.12); }
+    .s-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: .8rem; color: var(--muted); pointer-events: none; }
+    .s-clr { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: .78rem; padding: 2px 6px; display: none; }
+    .s-res {
+      position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 80;
+      background: var(--card); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+      box-shadow: 0 10px 26px rgba(30,27,24,.16); max-height: 300px; overflow-y: auto; display: none;
+    }
+    .s-res.open { display: block; }
+    .s-item {
+      width: 100%; text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; font-size: .81rem;
+    }
+    .s-item:hover { background: var(--panel); }
+    .tag { font-size: .67rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--gold-soft); color: #8A6520; border: 1px solid rgba(181,142,67,.3); flex-shrink: 0; }
+
+    .tts-bar { display: none; align-items: center; justify-content: space-between; background: var(--forest); color: #FDFBF7; padding: 7px 14px; font-size: .78rem; }
+    .tts-bar.active { display: flex; }
+
+    /* 워크스페이스 & PC 사이드바 */
+    .workspace { display: flex; min-height: calc(100vh - 130px); }
+    .sidebar {
+      width: 238px; flex-shrink: 0; background: var(--panel); border-right: 1px solid var(--border-strong);
+      padding: 16px 10px; position: sticky; top: 130px; height: calc(100vh - 130px); overflow-y: auto;
+    }
+    body.mode-mobile .sidebar { display: none !important; }
+    body.mode-pc .sidebar { display: block; }
+    .side-btn {
+      width: 100%; display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+      border-radius: var(--r-sm); font-size: .85rem; font-weight: 500; color: var(--ink2); text-align: left; margin-bottom: 5px;
+    }
+    .side-btn:hover { background: var(--subtle); }
+    .side-btn.active { background: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+    .main { flex: 1; min-width: 0; padding: 14px 13px; }
+    body.mode-pc .main { padding: 24px 30px; }
+
+    /* 모바일 하단 고정 5탭바 */
+    .bnav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; z-index: 60;
+      height: 64px; background: rgba(253,251,247,.97); backdrop-filter: blur(10px); border-top: 1px solid var(--border-strong);
+      display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 4px; gap: 3px;
+    }
+    body.mode-pc .bnav { display: none !important; }
+    .btab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 5px 2px; border-radius: var(--r-sm); color: var(--ink2); font-size: .68rem; font-weight: 500; white-space: nowrap;
+    }
+    .btab.active { color: var(--burgundy); background: var(--burgundy-soft); font-weight: 700; }
+    .btab-ico { font-size: 1.05rem; line-height: 1; }
+
+    /* 공통 컴포넌트 */
+    .banner {
+      background: linear-gradient(135deg, #270F11 0%, #5B1A1C 62%, #361214 100%);
+      color: #F6F2EA; border-radius: var(--r-lg); padding: 18px 16px; margin-bottom: 13px;
+      border: 1px solid rgba(181,142,67,.6); box-shadow: 0 4px 14px rgba(30,27,24,.12);
+    }
+    .banner h1 { font-size: 1.16rem; font-weight: 700; margin: 4px 0 5px; line-height: 1.35; }
+    .banner p { font-size: .8rem; color: rgba(246,242,234,.88); }
+
+    /* 3단원 전용 sutras.html 대형 연동 배너 */
+    .archive-banner {
+      background: linear-gradient(135deg, #431214 0%, #6B1F22 55%, #3B1214 100%);
+      color: #FDFBF7;
+      border: 2px solid var(--gold);
+      border-radius: var(--r-lg);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(91, 26, 28, 0.22);
+    }
+    .archive-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 12px 16px; margin-top: 11px;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, #DFB968 0%, #B58E43 100%);
+      color: #270F11; font-size: .92rem; font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,.22);
+      transition: transform .15s, filter .15s;
+    }
+    .archive-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .subtabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 13px; }
+    body.mode-pc .subtabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .stab {
+      padding: 8px 10px; border-radius: var(--r-sm); background: var(--card);
+      border: 1px solid var(--border-strong); color: var(--ink2); font-size: .79rem; font-weight: 500; text-align: center;
+    }
+    .stab.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 700; }
+
+    .sum-box {
+      background: var(--gold-soft); border: 1px solid rgba(181,142,67,.45); border-left: 4px solid var(--gold);
+      border-radius: var(--r-md); padding: 11px 13px; margin-bottom: 13px; font-size: .83rem;
+    }
+    body.summary-mode .detail-only { display: none !important; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md);
+      padding: 16px 15px; margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .c-burg { border-top: 3px solid var(--burgundy); }
+    .c-gold { border-top: 3px solid var(--gold); }
+    .c-forest { border-top: 3px solid var(--forest); }
+    .eyebrow { font-size: .71rem; font-weight: 700; color: #8F6B24; margin-bottom: 4px; letter-spacing: .03em; }
+    .ey-b { color: var(--burgundy); }
+    .ey-f { color: var(--forest); }
+    .gold-hr { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); opacity: .55; margin: 12px 0; }
+
+    .g2 { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    .g3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    body.mode-pc .g2 { grid-template-columns: repeat(2, 1fr); }
+    body.mode-pc .g3 { grid-template-columns: repeat(3, 1fr); }
+
+    .box { background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; margin-bottom: 10px; }
+    .hanja { background: #FCF9F3; border: 1px solid var(--border-strong); border-radius: var(--r-sm); padding: 11px 13px; font-size: .88rem; line-height: 1.8; }
+
+    .btn-p {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 12px; border-radius: var(--r-sm); background: var(--burgundy); color: #FDFBF7; font-size: .77rem; font-weight: 600;
+    }
+    .btn-o {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 10px; border-radius: var(--r-sm); background: var(--card);
+      border: 1px solid var(--border-strong); color: var(--ink); font-size: .76rem; font-weight: 500;
+    }
+    .btn-o:hover { border-color: var(--burgundy); color: var(--burgundy); }
+    .chip {
+      padding: 5px 9px; border-radius: 6px; background: var(--card);
+      border: 1px solid var(--border-strong); font-size: .76rem; font-weight: 500; color: var(--ink2);
+    }
+    .chip.active { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+
+    /* 표(PC) / 카드(모바일) */
+    .pc-tbl { display: none; overflow-x: auto; }
+    .mob-tbl { display: block; }
+    body.mode-pc .pc-tbl { display: block; }
+    body.mode-pc .mob-tbl { display: none; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    table.tbl th { background: var(--forest); color: #FDFBF7; padding: 9px; text-align: left; }
+    table.tbl td { padding: 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.tbl tr:nth-child(even) td { background: var(--bg); }
+
+    /* 도판 카드 */
+    .photo-box {
+      position: relative; width: 100%; height: 158px; border-radius: var(--r-sm); overflow: hidden; margin-bottom: 9px;
+      background: linear-gradient(135deg, #2A1617 0%, #1B3A2F 100%); border: 1px solid rgba(181,142,67,.5);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; text-align: center; padding: 12px;
+    }
+    .photo-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .p-badge {
+      position: absolute; top: 7px; left: 7px; z-index: 2; background: rgba(30,27,24,.88); color: #F5E6C4;
+      font-size: .67rem; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(181,142,67,.55);
+    }
+    .p-zoom {
+      position: absolute; bottom: 7px; right: 7px; z-index: 2; background: rgba(91,26,28,.9); color: #FDFBF7;
+      font-size: .66rem; padding: 2px 7px; border-radius: 4px;
+    }
+
+    /* AI 채팅 */
+    .chat-box {
+      background: #FCF9F3; border: 1px solid var(--border-strong); border-radius: var(--r-md);
+      padding: 12px; max-height: 390px; overflow-y: auto; margin-bottom: 9px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .cmsg { max-width: 92%; padding: 10px 13px; border-radius: 12px; font-size: .84rem; line-height: 1.68; white-space: pre-wrap; }
+    .cmsg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--gold); }
+    .cmsg.user { align-self: flex-end; background: var(--burgundy); color: #FDFBF7; }
+    .c-row { display: flex; gap: 6px; }
+    .c-inp { flex: 1; padding: 8px 11px; border-radius: var(--r-sm); border: 1px solid var(--border-strong); font-family: inherit; font-size: .83rem; outline: none; background: var(--card); }
+
+    /* 모달 · SVG · 토스트 */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 100; background: rgba(30,27,24,.75); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 15px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card { background: var(--card); border-radius: var(--r-lg); max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 18px; border: 1px solid var(--gold); }
+    .svg-box { background: #FCF9F3; border: 1px solid var(--border-strong); border-radius: var(--r-md); padding: 10px 5px; margin-bottom: 11px; text-align: center; overflow-x: auto; }
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .82; }
+    .pager { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 13px; border-top: 1px solid var(--border-strong); }
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #1E1B18; color: #F6F2EA;
+      padding: 8px 15px; border-radius: 999px; font-size: .79rem; z-index: 120; opacity: 0; pointer-events: none; transition: opacity .25s; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body class="mode-mobile">
+  <div class="shell">
+    <!-- 상단 헤더 -->
+    <header class="header">
+      <div class="h-row1">
+        <div class="brand" onclick="nav('c1','intro')">
+          <div class="brand-logo" id="logo-slot"></div>
+          <div style="min-width:0;">
+            <div class="brand-t serif">신뇨엔 불교 평생교육원</div>
+            <div class="brand-s">디지털 백과사전 · 경전 정독 연동 · 세계 성지 & AI 부처님</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:4px; flex-shrink:0;">
+          <button id="b-back" class="ibtn" onclick="goBack()" title="뒤로" disabled>◀</button>
+          <button id="b-fwd" class="ibtn" onclick="goFwd()" title="앞으로" disabled>▶</button>
+        </div>
+      </div>
+      <div class="h-ctrls">
+        <button id="b-mode" class="cbtn" onclick="toggleMode()">PC 보기</button>
+        <button id="b-sum" class="cbtn forest" onclick="toggleSum()">상세 보기</button>
+        <button id="b-font" class="cbtn" onclick="cycleFont()">글자 보통</button>
+        <button id="b-tts" class="cbtn" onclick="togglePageTTS()">음성 듣기</button>
+      </div>
+      <div class="s-wrap">
+        <span class="s-ico">🔍</span>
+        <input id="g-search" class="s-inp" type="text" placeholder="통합 검색 (예: 반야심경, 대반열반경, 룸비니, 다이고지, 부동명왕, 접심)" oninput="onSearch(this.value)" />
+        <button id="s-clr" class="s-clr" onclick="clearSearch()">✕</button>
+        <div id="s-res" class="s-res"></div>
+      </div>
+    </header>
+
+    <div id="tts-bar" class="tts-bar">
+      <span>🔊 현재 화면을 차분하게 낭독하고 있습니다...</span>
+      <button onclick="stopTTS()" style="background:rgba(255,255,255,.22); color:#fff; padding:2px 9px; border-radius:999px; font-size:.73rem;">정지</button>
+    </div>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="main" id="app"></main>
+    </div>
+
+    <nav class="bnav" id="bnav"></nav>
+  </div>
+
+  <!-- 확대 라이트박스 모달 -->
+  <div id="lb-modal" class="modal-bg" onclick="if(event.target===this) closeLB();">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+        <span id="lb-cat" class="eyebrow" style="margin:0;"></span>
+        <button class="btn-o" onclick="closeLB()">닫기</button>
+      </div>
+      <div id="lb-media" style="background:#1E1B18; border-radius:10px; overflow:hidden; margin-bottom:11px; min-height:175px; display:flex; align-items:center; justify-content:center; padding:12px; color:#F5E6C4; text-align:center;"></div>
+      <h3 id="lb-title" class="serif" style="color:var(--burgundy); font-size:1.06rem; margin-bottom:5px;"></h3>
+      <p id="lb-desc" style="font-size:.85rem; color:var(--ink2); line-height:1.72; margin-bottom:11px; white-space:pre-line;"></p>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-p" onclick="speak(document.getElementById('lb-title').textContent + '. ' + document.getElementById('lb-desc').textContent)">🔊 해설 듣기</button>
+        <a id="lb-google" href="#" target="_blank" rel="noopener" class="btn-o">구글 실물 사진·지도 보기 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. 신뇨엔 황금 8살 법륜 SVG 로고
+       ===================================================================== */
+    const LOGO_SVG = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C2"/><stop offset="50%" stop-color="#C89E4A"/><stop offset="100%" stop-color="#87601B"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#270F11" stroke="url(#gR)" stroke-width="2.6"/><g fill="url(#gR)"><polygon points="60,5 65,18 60,22 55,18"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(45 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(90 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(135 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(180 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(225 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(270 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(315 60 60)"/></g><g stroke="url(#gR)" stroke-width="3.6"><line x1="60" y1="22" x2="60" y2="98"/><line x1="22" y1="60" x2="98" y2="60"/><line x1="33" y1="33" x2="87" y2="87"/><line x1="87" y1="33" x2="33" y2="87"/></g><circle cx="60" cy="60" r="37" fill="none" stroke="url(#gR)" stroke-width="7"/><circle cx="60" cy="60" r="10" fill="url(#gR)"/><circle cx="60" cy="60" r="4" fill="#FFF8D6"/></svg>`;
+
+    /* =====================================================================
+       2. 5대 대단원 정의
+       ===================================================================== */
+    const CHAPTERS = [
+      { id:'c1', ico:'🪷', short:'1.신뇨엔', title:'1단원 · 신뇨엔 (真如苑)', desc:'대반열반경과 진언종 다이고파 법맥을 현대 재가불교로 꽃피운 신뇨엔 소개, 4대 접심, 역사, 현장 법회 가이드, 1분 설명서', summary:'신뇨엔은 석가모니 부처님 최후의 가르침인 대반열반경을 근본으로 삼고, 3대 실천(환희·보시·봉사)과 접심 수행을 통해 일상에서 불성을 깨우는 현대 재가불교입니다.', subs:[{id:'intro',label:'소개 · 3대 강점'},{id:'sesshin',label:'4대 접심(接心)'},{id:'history',label:'연표 · 역사'},{id:'media',label:'현장 영상·법회 가이드'},{id:'script',label:'1분 설명서 (복사)'}] },
+      { id:'c2', ico:'🌿', short:'2.계보·밀교', title:'2단원 · 계보 · 밀교 · 수행법', desc:'인터랙티브 일본 불교 계보도 & 신뇨엔의 위치 도식, 진언종·수험도(야마부시), 호마·사이토고마, 9대 종파 수행법 비교표', summary:'인도 불교에서 당밀, 일본 진언종 다이고파와 수험도를 거쳐 현대 재가밀교 신뇨엔으로 이어진 정통 법맥을 도식과 9대 종파 비교표로 파악합니다.', subs:[{id:'tree',label:'계보도 · 위치 도식'},{id:'shingon',label:'진언종 · 수험도'},{id:'goma',label:'호마 · 사이토고마'},{id:'sects',label:'9대 종파 수행법'}] },
+      { id:'c3', ico:'📜', short:'3.경전', title:'3단원 · 경전 안내 & 정독실 연동', desc:'전용 11대 경전 정독 아카이브(sutras.html) 즉시 연동, 11대 경전 빠른 안내, 대반열반경 13품·유마경 핵심, 11대 진언 음성관', summary:'상단의 전용 정독실 버튼을 통해 11대 경전 주요 품 54편을 책처럼 정독하고, 이 화면에서 각 경전의 핵심 요약과 진언 음성을 빠르게 확인합니다.', subs:[{id:'quick11',label:'11대 경전 빠른 안내'},{id:'nirv_vim',label:'대반열반경·유마경 핵심'},{id:'mantra11',label:'11대 진언 음성관'}] },
+      { id:'c4', ico:'🏛️', short:'4.도감·성지', title:'4단원 · 세계 불교 성지 & 도감', desc:'세계 불교 성지·명찰 18선(국가별 필터), 흑청색 부동명왕(5개국), 20종 수인 도감, 불상 8종·승복 6종, 유물 8종', summary:'인도·네팔·한국·일본·동남아·중국·티베트의 불교 성지 18곳과 부동명왕·수인·불상·승복·유물을 실물 사진·지도 링크 및 내 폰 사진 등록으로 감상합니다.', subs:[{id:'sites',label:'세계 성지·명찰 18선'},{id:'fudo',label:'흑청색 부동명왕'},{id:'mudra',label:'20종 수인 도감'},{id:'statue',label:'불상 8종 · 승복 6종'},{id:'relic',label:'불교 유물 8종'}] },
+      { id:'c5', ico:'✨', short:'5.상식·AI', title:'5단원 · 상식 · 세계 철학 · AI 부처님', desc:'불교사·8대 철학·10대 제자, 반야심경 vs 양자역학 & 축의 시대, AI 부처님 대화, 용어 해설 사전(32선)·복습 퀴즈(10문항)', summary:'불교사·철학·양자역학·축의 시대 비교와 AI 부처님 상담, 32개 용어 사전, 10문항 복습 퀴즈로 불교 평생 학습을 완성합니다.', subs:[{id:'basics',label:'불교사·철학·10제자'},{id:'quantum',label:'양자역학·축의 시대'},{id:'ai',label:'AI 부처님 대화'},{id:'dict_quiz',label:'용어 사전 · 퀴즈'}] }
+    ];
+
+    /* =====================================================================
+       3. 1단원 & 2단원 데이터
+       ===================================================================== */
+    const SESSHIN_4 = [
+      { n:'1. 유상접심 (有相接心)', s:'마음의 거울을 마주하는 기본 접심', m:'영능자(마음의 거울 역할)와 마주 앉아 부처님의 지혜를 통해 현재 자신의 마음 습관, 집착, 놓치고 있던 이타행의 과제를 구체적인 말씀으로 비추어 보는 접심입니다.', p:'도량에서 합장·독경으로 마음을 가라앉힌 뒤 영능자와 1대1로 마주 앉아 짧은 조언을 듣고 감사히 되새깁니다.', a:'들은 말씀을 그날의 가족·직장 관계에서 작은 친절이나 말투 변화로 바로 실천합니다.' },
+      { n:'2. 무상접심 (無相接心)', s:'일상 전체가 수행이 되는 생활 접심', m:'도량에서 영능자를 마주하지 않을 때도, 일상 속 모든 만남과 사건을 부처님의 거울로 삼아 스스로 마음을 비추어 보는 수행입니다.', p:'별도 형식 없이 출근길, 설거지, 대화 속에서 "지금 내 마음이 화나거나 이기적이지 않은가?"를 스스로 살핍니다.', a:'불편한 상대를 만났을 때 "저분이 내 인내심을 키워주는 거울이구나" 하고 미소로 응대합니다.' },
+      { n:'3. 향상접심 (向上接心)', s:'영적 단계와 수행의 깊이를 점검하는 접심', m:'일정 기간 3대 실천(환희·보시·봉사)과 수행을 꾸준히 이어온 신도가 자신의 영적 성장과 다음 단계의 과제를 점검받는 접심입니다.', p:'지금까지의 수행을 돌아보고 감사의 마음을 올린 뒤, 더 깊은 자비와 포용을 향한 가르침을 받습니다.', a:'나만의 평안을 넘어 주변 이웃과 공동체를 돕는 더 넓은 보살행으로 시야를 확장합니다.' },
+      { n:'4. 특별접심 (特別接心)', s:'삶의 구체적 고민과 전환점을 비추는 접심', m:'가정 불화, 건강 걱정, 진로·직장 문제, 인간관계의 깊은 아픔 등 구체적인 인생의 갈림길에서 부처님의 시선으로 해법을 구하는 접심입니다.', p:'현재 겪는 고민의 핵심을 솔직하게 올리면, 원망이나 두려움을 넘어 스스로 바꿀 수 있는 마음가짐과 실천 방향을 안내받습니다.', a:'문제를 남 탓으로 돌리지 않고, 내가 먼저 건넬 수 있는 사과·감사·배려의 한 걸음을 내딛습니다.' }
+    ];
+
+    const SCRIPTS = [
+      { t:'① 불교를 처음 접하는 지인용 (1분 설명)', txt:'신뇨엔은 석가모니 부처님의 마지막 가르침인 대반열반경을 바탕으로 한 현대 재가불교예요. 산속에 출가하는 대신 가정과 일터에서 남을 돕고(봉사), 기쁨을 나누며(환희), 접심이라는 마음의 거울 수행을 통해 내 마음을 맑게 다듬어 가는 곳입니다.' },
+      { t:'② 한국 불교에 익숙한 분께 드리는 설명', txt:'한국 조계종이 참선(간화선)을 중시한다면, 신뇨엔은 일본 정통 밀교인 진언종 다이고파의 법맥을 이어받아 일반 재가자 중심으로 현대화한 불교예요. 대반열반경의 불성 사상을 바탕으로 일상에서 보살행을 실천합니다.' },
+      { t:'③ 어르신들께 쉽게 전하는 한마디', txt:'우리 마음속에는 누구나 부처님의 씨앗(불성)이 들어 있습니다. 신뇨엔은 어려운 한문을 외우는 곳이 아니라, 매일 감사하고 남을 배려하며 마음의 때를 닦아 평안해지는 불교 평생 공부 모임입니다.' }
+    ];
+
+    const TREE_NODES = {
+      india: { e:'BC 5세기 · 불교의 기원', t:'인도 불교 (석가모니 붓다)', d:'석가모니 부처님께서 보리수 아래에서 연기법·사성제·팔정도를 깨달으시고, 쿠시나가라 사라쌍수 아래에서 최후의 유훈인 『대반열반경』을 설하셨습니다.' },
+      tang: { e:'8세기 당나라 · 밀교 집대성', t:'당밀 (장안 청룡사 · 혜과 아사리)', d:'인도의 대승불교와 밀교(대일경·금강정경)가 중국 당나라 장안 청룡사의 혜과 아사리에 의해 태장계·금강계 양부 밀교로 체계화되었습니다.' },
+      kukai: { e:'806년 헤이안 시대 · 동밀 개창', t:'구카이 (홍법대사) · 진언종', d:'혜과 아사리로부터 정통 밀교를 전수받은 구카이가 일본에 진언종(동밀)을 개창하고 고야산과 교토 도지를 중심으로 즉신성불을 선포했습니다.' },
+      saicho: { e:'805년 헤이안 시대 · 종합불교', t:'사이초 (전교대사) · 천태종', d:'히에이산 엔랴쿠지를 중심으로 『법화경』과 밀교(태밀)·선·계율을 아우른 일본 천태종을 열어 훗날 가마쿠라 불교의 모태가 되었습니다.' },
+      kogi: { e:'고의진언종 · 본지신 설법', t:'고의진언종 (고야산 · 다이고파)', d:'구카이의 전통을 계승해 우주 법신 대일여래 본체가 직접 설법한다고 봅니다. 교토 다이고지(다이고파)는 정통 밀교와 수험도(당산파)를 겸비했습니다.' },
+      shingi: { e:'신의진언종 · 가지신 설법', t:'신의진언종 (네고로지 · 지산/풍산파)', d:'가쿠반(흥교대사)의 사상을 이어 대일여래가 중생의 눈높이에 맞춰 가지신으로 설법한다고 해석하며 교학 연구가 매우 발달했습니다.' },
+      shugendo: { e:'산악 수행 전통 · 당산파', t:'수험도 (야마부시 · 다이고지 삼보원)', d:'엔노 교자가 창시한 산악 수행 전통(야마부시)이 다이고지 삼보원과 결합해 당산파 수험도로 정립되었으며, 야외 사이토고마 의식을 전승했습니다.' },
+      shinnyo: { e:'1936년~현재 · 현대 재가밀교', t:'★ 신뇨엔 (真如苑 · 이토 신조 개조)', d:'이토 신조 개조가 진언종 다이고파 삼보원류 전법관정을 정식 계승한 뒤, 『대반열반경』의 불성 사상과 일상 속 접심·이타행으로 현대화한 재가불교입니다.' }
+    };
+
+    const POS_AREAS = {
+      center: { t:'★ 중앙 융합 — 신뇨엔 (真如苑)', d:'현교(대반열반경의 보편적 불성), 밀교(진언종 다이고파의 체험적 수행), 재가생활(유마거사 정신의 일상 이타행) 세 축이 하나로 융합된 현대 재가불교의 완성입니다.' },
+      exoteric: { t:'① 현교 — 대반열반경 (교리의 토대)', d:'석가모니 부처님 최후의 유훈인 대반열반경의 "일체중생 실유불성"과 "상락아정" 사상을 통해 누구나 깨달을 수 있다는 철학적 토대를 제공합니다.' },
+      esoteric: { t:'② 밀교 — 진언종 다이고파 (수행의 법맥)', d:'교토 다이고지 삼보원류의 정통 밀교 법맥을 계승하여, 호마·사이토고마·삼밀가지 등 몸과 마음으로 체득하는 깊은 수행 전통을 잇습니다.' },
+      lay: { t:'③ 재가생활 — 유마거사 정신 (일상의 실천)', d:'출가 승려만의 전유물이었던 깊은 수행을 가정과 직장으로 열어, 접심(마음의 거울)과 3대 실천(환희·보시·봉사)으로 삶을 변화시킵니다.' }
+    };
+
+    const NINE_SECTS = [
+      { s:'1. 한국 조계종', r:'한국', su:'금강경 · 반야심경', h:'석가모니불', p:'간화선(화두 참구) · 예불 · 통불교', f:'출가 승가 중심, 원효의 회통 전통과 선불교 계승' },
+      { s:'2. 한국 천태종', r:'한국', su:'법화경 (묘법연화경)', h:'석가모니불 · 관세음보살', p:'관음정근 · 주경야선(낮 노동·밤 수행)', f:'애국·생활·대중 불교 지향, 구인사 총본산' },
+      { s:'3. 한국 진각종', r:'한국', su:'대일경 · 천수경', h:'법신 비로자나불(육자진언)', p:'육자진언(옴마니반메훔) 염송 · 삼밀관행', f:'불상 대신 법신진언 봉안, 도심 재가 밀교' },
+      { s:'4. 일본 진언종', r:'일본', su:'대일경 · 금강정경', h:'대일여래 · 부동명왕', p:'삼밀가지(수인·진언·관상) · 호마', f:'구카이 개창, 즉신성불 지향, 사찰 승려 중심 정통 밀교' },
+      { s:'5. ★ 신뇨엔 (真如苑)', r:'일본·세계', su:'대반열반경 (근본)', h:'대반열반상 · 부동명왕', p:'접심(마음의 거울) · 환희/보시/봉사 · 사이토고마', f:'다이고파 정통 밀교 법맥 + 현대 일상 재가불교의 완성' },
+      { s:'6. 일본 정토종', r:'일본', su:'아미타경 · 무량수경', h:'아미타여래', p:'나무아미타불 칭명 염불', f:'타력 신앙, 누구나 쉽게 극락왕생을 발원하는 대중 불교' },
+      { s:'7. 일본 임제·조동선', r:'일본', su:'반야심경 · 금강경', h:'석가모니불', p:'공안선(임제) · 지관타좌 좌선(조동)', f:'청소·식사 등 일상 동작 자체를 깨달음의 수행으로 여김' },
+      { s:'8. 일본 일련종', r:'일본', su:'법화경', h:'대만다라 · 석가모니불', p:'나무묘법연화경 창제(題目)', f:'법화경 절대 신앙, 적극적인 사회 참여와 포교' },
+      { s:'9. 티베트 밀교', r:'티베트', su:'반야경 · 밀교 탄트라', h:'관세음보살 · 아미타불', p:'오체투지 · 만다라 관상 · 마니차 · 진언', f:'인도 후기 밀교와 대승 교학(나란다 전통)을 온전히 보존' }
+    ];
+
+    /* =====================================================================
+       4. 3단원 데이터 — 11대 경전 빠른 안내 & 대반열반경/유마경 & 11대 진언
+       ===================================================================== */
+    const SUTRAS_QUICK = [
+      { n:'1. 반야심경 (般若心經)', theme:'600권 대반야경의 핵심을 260자에 압축한 공(空)의 지혜', quote:'色卽是空 空卽是色 (색즉시공 공즉시색) — 현상이 곧 공이요 공이 곧 현상이다.', mantra:'아제 아제 바라아제 바라승아제 모지 사바하', mDesc:'모두 함께 깨달음의 저 언덕으로 건너가소서.' },
+      { n:'2. 대반열반경 (大般涅槃經)', theme:'석가모니 최후의 유훈이자 신뇨엔 근본 경전 (북본 40권 13품)', quote:'一切衆生 悉有佛性 (일체중생 실유불성) — 모든 중생에게 부처의 씨앗이 있다.', mantra:'나막 사만다 붓다남 바크', mDesc:'우주에 두루 계신 대반열반의 부처님께 귀의합니다.' },
+      { n:'3. 유마경 (維摩經)', theme:'재가 거사 유마힐이 펼치는 일상 수행과 동체대비의 철학 희곡 (14품)', quote:'以一切衆生病 是故我病 (이일체중생병 시고아병) — 중생이 아프므로 나도 아프다.', mantra:'옴 비말라키르티 훔', mDesc:'티 없이 맑은 재가 보살의 지혜를 발현합니다.' },
+      { n:'4. 금강경 (金剛經)', theme:'다이아몬드 같은 지혜로 아상(我相)과 집착을 깨뜨리는 경전 (32분)', quote:'應無所住 而生其心 (응무소주 이생기심) — 머무름 없이 맑은 마음을 내라.', mantra:'나모 바가바테 프라즈냐 파라미타예', mDesc:'금강 같은 반야의 지혜에 귀의합니다.' },
+      { n:'5. 법구경 (法句經)', theme:'부처님 육성에 가까운 423게송의 맑은 인생 잠언집 (26품)', quote:'恨不以恨止 唯慈能止恨 (한불이한지 유자능지한) — 원한은 오직 자비로만 풀린다.', mantra:'사베 사타 수키타 혼투', mDesc:'세상의 모든 생명이 평안하고 행복하기를 기원합니다.' },
+      { n:'6. 아함경 (阿含經)', theme:'연기법·사성제·팔정도·중도를 밝힌 초기 불교 근본 경전', quote:'此有故彼有 此生故彼生 (차유고피유 차생고피생) — 이것이 있으므로 저것이 있다.', mantra:'나모 탓사 바가바토 아라하토 삼마삼붓닷사', mDesc:'거룩하시고 온전히 깨달으신 세존께 귀의합니다.' },
+      { n:'7. 법화경 (法華經)', theme:'모든 가르침이 하나의 부처님 길(일불승)로 모이는 경전의 왕 (28품)', quote:'唯有一乘法 無二亦無三 (유유일승법 무이역무삼) — 오직 모두가 부처가 되는 한 길뿐이다.', mantra:'나무 묘법연화경', mDesc:'연꽃처럼 맑고 오묘한 진리의 가르침에 귀의합니다.' },
+      { n:'8. 화엄경 (華嚴經)', theme:'하나 속에 전체가 담기고 서로를 비추는 인드라망의 우주 교향곡 (80권)', quote:'一切唯心造 (일체유심조) — 온 세상의 기쁨과 괴로움은 마음이 빚어낸다.', mantra:'옴 아모가 바이로차나 마하무드라 마니 파드마 즈바라 프라바르타야 훔', mDesc:'우주를 비추는 광명진언으로 어둠을 밝힙니다.' },
+      { n:'9. 아미타경 (阿彌陀經)', theme:'한량없는 빛과 생명의 아미타불과 극락정토의 자비로운 구원', quote:'執持名號 一心不亂 (집지명호 일심불란) — 한마음으로 아미타불을 부르면 평안에 이른다.', mantra:'나무 아미타불 · 옴 아미리타 테제 하라 훔', mDesc:'한량없는 빛과 생명의 아미타불께 귀의합니다.' },
+      { n:'10. 대일경 (大日經)', theme:'삼밀가지와 즉신성불을 설한 정통 밀교(진언종) 근본 경전', quote:'如實知自心 (여실지자심) — 내 마음을 있는 그대로 아는 것이 곧 깨달음이다.', mantra:'옴 아비라 훔 캄', mDesc:'우주의 다섯 원소와 대일여래의 지혜가 하나로 합쳐집니다.' },
+      { n:'11. 천수경 (千手經)', theme:'관세음보살의 대자대비와 참회·서원을 담은 한국 불교 의식의 시작', quote:'修理修理 摩訶修理 修理 娑婆訶 (수리수리 마하수리 수수리 사바하) — 입의 허물을 맑게 씻어내소서.', mantra:'옴 마니 반메 훔 · 수리수리 마하수리 수수리 사바하', mDesc:'관세음보살의 자비로 입과 마음을 맑게 정화합니다.' }
+    ];
+
+    const NIRVANA_13 = [
+      { n:'1. 서품 (序品)', d:'쿠시나가라 사라쌍수 아래, 열반을 앞둔 부처님 곁으로 인간과 천신, 온갖 생명들이 마지막 가르침을 듣기 위해 모여듭니다.' },
+      { n:'2. 순타품 (純陀品)', d:'대장장이의 아들 순타가 올린 최후의 공양을 받으시며, 진심 어린 작은 보시의 공덕이 얼마나 큰지 찬탄하십니다.' },
+      { n:'3. 애탄품 (哀歎品)', d:'부처님의 열반을 슬퍼하는 제자들에게 "여래의 법신은 영원히 사라지지 않는다(여래상주)"고 위로하십니다.' },
+      { n:'4. 장수품 (長壽品)', d:'부처님의 수명이 한량없음과, 생사를 초월한 참된 열반의 네 가지 덕목인 상락아정(常樂我淨)을 선포하십니다.' },
+      { n:'5. 금강신품 (金剛身品)', d:'부처님의 진리의 몸(법신)은 다이아몬드(금강)처럼 단단하여 결코 무너지거나 변하지 않음을 밝힙니다.' },
+      { n:'6. 명자공덕품 (名字功德品)', d:'대반열반경의 이름만 듣고 믿어도 한량없는 공덕이 쌓이며 두려움이 사라짐을 가르치십니다.' },
+      { n:'7. 여래성품 (如來性品)', d:'"일체중생 실유불성" — 모든 중생에게 부처의 씨앗이 있음을 선언하고, 맹인모상(장님 코끼리 만지기) 비유를 드십니다.' },
+      { n:'8. 일체대중소문품', d:'대중이 묻는 불성의 본질과 깨달음의 길에 대해 부처님께서 자상하게 응답하십니다.' },
+      { n:'9. 현병품 (現病品)', d:'부처님께서 일부러 병든 모습을 보이심으로써 중생의 아픔에 공감하고 가르침을 전하시는 방편을 설명합니다.' },
+      { n:'10. 성행품 (聖行品)', d:'계율·선정·지혜의 삼학을 닦아 성스러운 행동을 실천하는 구체적인 수행 단계와 설산동자 이야기를 설하십니다.' },
+      { n:'11. 범행품 (梵行品)', d:'자(사랑)·비(연민)·희(기쁨)·사(평정)의 사무량심을 닦아 청정한 삶을 사는 법을 설하십니다.' },
+      { n:'12. 영아행품 (嬰兒行品)', d:'갓난아기처럼 순수하고 분별없는 마음으로 중생의 눈높이에 맞춰 함께 어울리는 자비행을 가르치십니다.' },
+      { n:'13. 고귀덕왕·사자후·가섭·교진여품', d:'가장 큰 악인(일천제)도 불성이 있어 회개하면 성불한다는 천제성불을 확언하며 40권의 대장정을 완성합니다.' }
+    ];
+
+    const VIMALA_14 = [
+      { n:'1. 불국품', d:'"마음이 맑아지면 지금 여기가 곧 부처님의 나라(정토)다"라는 유마경의 대명제를 선포합니다.' },
+      { n:'2. 방편품', d:'바이샬리 성의 재가 거사 유마힐이 중생을 가르치기 위해 일부러 병이 든 모습을 보입니다.' },
+      { n:'3. 제자품', d:'부처님께서 사리불·목건련 등 10대 제자에게 문병을 권하시나 모두 과거에 유마 거사에게 깨달음을 얻었던 일을 말하며 사양합니다.' },
+      { n:'4. 보살품', d:'미륵보살 등 대보살들마저 유마 거사의 깊은 지혜 앞에 문병 가기를 주저합니다.' },
+      { n:'5. 문수사리문질품', d:'지혜의 상징 문수보살이 대표로 문병을 가고, 유마 거사는 "중생이 아프므로 나도 아프다"는 명언을 남깁니다.' },
+      { n:'6. 불사품', d:'가로세로 한 길(방장) 남짓한 좁은 방에 수만 명의 보살과 거대한 사자좌가 걸림 없이 들어가는 기적이 일어납니다.' },
+      { n:'7. 관중생품', d:'천녀가 꽃을 뿌리자 보살에게는 꽃이 떨어지고 사리불에게만 달라붙는 천녀산화(天女散花)로 집착을 깨우칩니다.' },
+      { n:'8. 불도품', d:'연꽃이 진흙 속에서 피어나듯, 번뇌와 고통의 현실 자체가 곧 깨달음의 씨앗임을 밝힙니다.' },
+      { n:'9. 입불이법문품', d:'보살들이 각자 "둘이 아닌 진리"를 설명한 뒤, 유마 거사는 아무 말 없는 "우레 같은 침묵"으로 절정을 이룹니다.' },
+      { n:'10. 향적불품', d:'향기로운 밥 한 그릇으로 수많은 대중을 배불리 공양하며 나눔의 공덕을 보여줍니다.' },
+      { n:'11. 보살행품', d:'말이 없어도 향기와 행동으로 가르침을 전하는 다양한 보살행의 모습을 설합니다.' },
+      { n:'12. 견아촉불품', d:'유마 거사가 손바닥 위에 동방 묘희세계를 들어 올려 대중에게 보여줍니다.' },
+      { n:'13. 법공양품', d:'물질적 보시보다 진리의 가르침을 실천하고 전하는 법공양이 가장 수승함을 밝힙니다.' },
+      { n:'14. 촉루품', d:'부처님께서 이 유마경의 가르침을 미륵보살과 아난에게 부촉하시며 대단원의 막을 내립니다.' }
+    ];
+
+    /* =====================================================================
+       5. 4단원 데이터 — 세계 성지 18선 + 부동명왕 + 20수인 + 불상/승복 + 유물
+       ===================================================================== */
+    const SITES_18 = [
+      { id:'s_lumbini', c:'인도·네팔', ico:'🌿', n:'네팔 룸비니 (Lumbini)', sub:'부처님 탄생지 · 세계 4대 성지', d:'기원전 6세기 마야 부인이 무우수 나무 가지를 잡고 석가모니 부처님을 탄생시키신 성지입니다. 아소카 왕이 세운 석주와 마야데비 사원이 보존되어 있습니다.', tip:'마야데비 사원 내부의 탄생 표지석과 아소카 석주 앞에서 합장하며 생명의 귀함을 되새겨 보세요.', q:'네팔 룸비니 마야데비 사원' },
+      { id:'s_bodhgaya', c:'인도·네팔', ico:'🌳', n:'인도 부다가야 마하보디 대탑', sub:'부처님 성도지 · 유네스코 세계유산', d:'석가모니 부처님께서 6년 고행 끝에 보리수 나무 아래 금강좌에 앉아 위없는 깨달음을 이루신 불교 최고의 성지입니다.', tip:'보리수 아래 금강좌에서 조용히 좌선하며 "나에게도 부처의 씨앗이 있다"고 관상해 보세요.', q:'인도 부다가야 마하보디 대탑' },
+      { id:'s_sarnath', c:'인도·네팔', ico:'☸️', n:'인도 사르나트 녹야원 (Sarnath)', sub:'초전법륜지 · 최초의 설법', d:'깨달음을 얻으신 부처님께서 다섯 비구에게 처음으로 사성제와 팔정도의 진리를 설하시며 불교 승가가 탄생한 곳입니다. 거대한 다메크 스투파가 우뚝 서 있습니다.', tip:'다메크 스투파를 시계 방향으로 돌며(탑돌이) 팔정도의 바른 삶을 발원해 보세요.', q:'인도 사르나트 녹야원 다메크 스투파' },
+      { id:'s_kushi', c:'인도·네팔', ico:'🛌', n:'인도 쿠시나가라 열반당', sub:'부처님 열반지 · 대반열반경 설법지', d:'80세의 부처님께서 사라쌍수 아래에서 최후의 유훈 『대반열반경』을 설하시고 열반에 드신 성지입니다. 길이 6.1m의 황금 와불(대반열반상)이 모셔져 있습니다.', tip:'신뇨엔의 근본 경전인 대반열반경이 설해진 성지입니다. 온화한 미소의 와불 앞에서 평안을 기원하세요.', q:'인도 쿠시나가라 열반당 와불' },
+      { id:'s_tongdo', c:'한국', ico:'🏯', n:'양산 통도사 (通度寺)', sub:'한국 삼보사찰 중 불보(佛寶) 사찰', d:'신라 자장율사가 당나라에서 모셔온 석가모니 부처님의 진신사리를 봉안한 사찰입니다. 대웅전에 불상을 두지 않고 뒤편 금강계단 사리탑을 향해 예배합니다.', tip:'불상 대신 창 너머 금강계단 진신사리탑을 바라보며 예배하는 독특한 구조를 꼭 확인하세요.', q:'양산 통도사 금강계단 대웅전' },
+      { id:'s_haein', c:'한국', ico:'📜', n:'합천 해인사 (海印寺)', sub:'한국 삼보사찰 중 법보(法寶) 사찰', d:'부처님의 가르침(법)을 새긴 유네스코 세계기록유산 팔만대장경(81,258장)이 보관된 가야산 명찰입니다. 장경판전의 자연 통풍 과학이 경이롭습니다.', tip:'장경판전의 위아래 크기가 다른 나무 살창이 어떻게 습도를 조절하는지 살펴보세요.', q:'합천 해인사 장경판전 팔만대장경' },
+      { id:'s_songgwang', c:'한국', ico:'🌲', n:'순천 송광사 (松廣寺)', sub:'한국 삼보사찰 중 승보(僧寶) 사찰', d:'보조국사 지눌을 비롯해 16명의 국사를 배출한 한국 선불교 수행의 중심 도량입니다. 맑은 계곡 위 무지개다리(우화각)가 아름답습니다.', tip:'일주문을 지나 계곡 위 우화각을 건너며 세속의 근심을 씻어내는 마음으로 걸어보세요.', q:'순천 송광사 우화각' },
+      { id:'s_bulguk', c:'한국', ico:'🪨', n:'경주 불국사 · 석굴암', sub:'신라 불교 예술의 절정 · 세계유산', d:'김대성이 현생과 전생의 부모를 위해 지은 불국토의 구현체입니다. 다보탑·석가탑의 조화와 토함산 석굴암 본존불의 완벽한 비례는 세계적인 걸작입니다.', tip:'석굴암 본존불의 항마촉지인 수인과 불국사 백운교·청운교의 곡선미를 감상하세요.', q:'경주 불국사 석굴암 본존불' },
+      { id:'s_oyasono', c:'일본', ico:'🪷', n:'도쿄 다치카와 신뇨엔 총본산 (오야소노)', sub:'신뇨엔의 심장부 · 대반열반상 봉안', d:'이토 신조 개조가 직접 조각한 대반열반상(와불)과 부동명왕 존상이 모셔진 신뇨엔의 총본산입니다. 전 세계 신도들이 접심과 이타행을 다짐하는 평화의 도량입니다.', tip:'발본당의 대반열반상과 응현원의 현대적 불교 건축 조화를 함께 살펴보세요.', q:'Shinnyo-en Oyasono Tachikawa Tokyo' },
+      { id:'s_daigo', c:'일본', ico:'🍁', n:'교토 다이고지 (醍醐寺)', sub:'진언종 다이고파 총본산 · 신뇨엔 법맥의 모태', d:'874년 쇼보(이원대사)가 창건한 진언종 다이고파의 총본산이자 당산파 수험도의 중심지입니다. 교토에서 가장 오래된 목조 건축물인 오중탑과 삼보원 정원이 유명합니다.', tip:'이토 신조 개조가 정통 밀교 법맥을 전수받은 삼보원과 국보 오중탑을 눈여겨보세요.', q:'교토 다이고지 오중탑 삼보원' },
+      { id:'s_koya', c:'일본', ico:'⛰️', n:'와카야마 고야산 곤고부지 (高野山)', sub:'일본 진언종 총본산 · 구카이 개창', d:'816년 홍법대사 구카이가 해발 800m 산 위에 연 일본 밀교의 성지입니다. 오쿠노인(구카이 어묘)과 근본대탑의 입체 만다라가 신비로운 기운을 자아냅니다.', tip:'거대한 삼나무 숲길인 오쿠노인 참배로를 걸으며 고요한 밀교의 숨결을 느껴보세요.', q:'일본 고야산 곤고부지 근본대탑' },
+      { id:'s_todai', c:'일본', ico:'🗿', n:'나라 도다이지 (東大寺)', sub:'세계 최대 목조 대불전 · 화엄종 총본산', d:'8세기 나라 시대에 창건된 화엄종 총본산으로, 높이 15m에 달하는 거대한 청동 비로자나 대불(나라 대불)이 모셔져 있습니다.', tip:'대불전 기둥에 뚫린 구멍(대불의 콧구멍 크기)을 통과하면 무병장수한다는 재미있는 전설이 있습니다.', q:'일본 나라 도다이지 대불' },
+      { id:'s_watpho', c:'동남아', ico:'✨', n:'태국 방콕 왓 포 (Wat Pho)', sub:'길이 46m 황금 와불 · 태국 불교의 중심', d:'방콕에서 가장 오래되고 큰 왕실 사원 중 하나로, 열반에 드시는 부처님을 형상화한 길이 46m·높이 15m의 압도적인 황금 와불이 모셔져 있습니다.', tip:'와불의 거대한 발바닥에 자개로 새겨진 108가지 길상 문양을 자세히 살펴보세요.', q:'태국 방콕 왓포 황금 와불' },
+      { id:'s_shwedagon', c:'동남아', ico:'🔔', n:'미얀마 양곤 쉐다곤 파고다', sub:'부처님 머리카락 8올 봉안 · 황금 대탑', d:'높이 99m의 거대한 탑 전체가 순금판과 수천 개의 보석으로 장식된 미얀마 최고의 성지입니다. 해 질 녘 황금빛으로 타오르는 장관이 압권입니다.', tip:'자신이 태어난 요일에 해당하는 탑 주변 불단에 물을 붓는 미얀마 전통 예법을 체험해 보세요.', q:'미얀마 양곤 쉐다곤 파고다' },
+      { id:'s_kandy', c:'동남아', ico:'🦷', n:'스리랑카 캔디 불치사 (佛齒寺)', sub:'부처님 치아 사리 봉안 · 상좌부 성지', d:'석가모니 부처님의 치아 사리가 모셔진 스리랑카 불교의 정신적 지주입니다. 매일 세 차례 북소리와 함께 장엄한 공양 의식이 열립니다.', tip:'연꽃을 손에 들고 흰옷을 입은 현지 신도들의 경건한 참배 행렬이 깊은 감동을 줍니다.', q:'스리랑카 캔디 불치사' },
+      { id:'s_boro', c:'동남아', ico:'🏔️', n:'인도네시아 보로부두르 대불탑', sub:'세계 최대 불교 석조 유적 · 거대 만다라', d:'9세기 자바섬에 화산석 200만 개를 쌓아 만든 거대한 계단식 입체 만다라 사원입니다. 아래층 욕계에서 꼭대기 무색계의 72개 종형 스투파로 오르는 깨달음의 길입니다.', tip:'새벽 안개 속에서 72개의 돌 스투파 너머로 떠오르는 일출은 평생 잊지 못할 장관입니다.', q:'인도네시아 보로부두르 대불탑' },
+      { id:'s_jokhang', c:'중국·티베트', ico:'🏔️', n:'티베트 라싸 조캉 사원 · 포탈라궁', sub:'티베트 불교 최고의 성지 · 오체투지 순례', d:'7세기 문성공주가 모셔온 석가모니 12세 등신불이 봉안된 조캉 사원과 역대 달라이 라마의 거처 포탈라궁이 자리한 히말라야 불교의 심장부입니다.', tip:'조캉 사원 앞 바코르 광장에서 수천 km를 오체투지로 순례해 온 티베트인들의 깊은 신심을 볼 수 있습니다.', q:'티베트 라싸 조캉 사원 포탈라궁' },
+      { id:'s_baima', c:'중국·티베트', ico:'🐴', n:'중국 낙양 백마사 · 돈황 막고굴', sub:'중국 최초의 사찰 & 실크로드 불교 미술관', d:'서기 68년 흰 말에 불경을 싣고 온 승려들을 위해 세운 중국 최초의 사찰 백마사와, 실크로드 천 년의 불교 벽화·불상이 살아있는 돈황 막고굴입니다.', tip:'인도 불교가 실크로드를 거쳐 중국과 한국·일본으로 전해진 위대한 문명 교류의 현장입니다.', q:'중국 낙양 백마사 돈황 막고굴' }
+    ];
+
+    const FUDO_5 = [
+      { c:'🇮🇳 인도 (아찰라나타)', d:'원래 힌두교 시바 신의 분노한 모습(아찰라·흔들리지 않는 자)이 불교 밀교에 흡수되어, 수행자를 수호하고 장애를 물리치는 강력한 호법신으로 자리 잡았습니다.' },
+      { c:'🏔️ 티베트 (미요와)', d:'푸른빛 또는 검은빛 몸에 불꽃 광배를 두르고 한쪽 무릎을 꿇은 역동적인 모습으로 표현되며, 악령과 내부의 번뇌를 단숨에 베어내는 수호존으로 숭배됩니다.' },
+      { c:'🇨🇳 중국 (부동명왕)', d:'당나라 밀교(당밀)의 오대명왕 중 중앙의 주존으로 체계화되어, 대일여래의 가르침을 따르지 않는 거친 중생을 깨우치는 교령륜신으로 정립되었습니다.' },
+      { c:'🇰🇷 한국 (부동명왕 · 진언종/밀교)', d:'고려 시대 밀교 의식과 현대 한국 밀교(진언종 등)에서 수호신으로 전해졌으며, 일반 사찰에서는 신중탱화 속 호법신중의 일원으로 자리했습니다.' },
+      { c:'🇯🇵 일본 · ★ 신뇨엔 (흑청색 좌상)', d:'구카이가 일본에 전한 뒤 진언종과 수험도(야마부시), 신뇨엔에서 가장 친근하고 강력한 수호존으로 모셔집니다. 오른손의 항마검으로 미혹을 베고, 왼손의 견삭(올가미)으로 방황하는 중생을 구제합니다.' }
+    ];
+
+    const MUDRAS_20 = [
+      { id:'m1', g:'기본 7대', n:'1. 선정인 (禪定印)', m:'깊은 명상과 마음의 안정', s:['양손을 배꼽 아래 단전 앞에 가볍게 놓습니다.','오른손을 왼손 위에 포개어 손바닥이 위를 향하게 합니다.','양쪽 엄지손가락 끝을 가볍게 맞대어 둥근 타원을 만듭니다.'], q:'불교 수인 선정인 손모양' },
+      { id:'m2', g:'기본 7대', n:'2. 항마촉지인 (降魔觸地印)', m:'유혹을 물리치고 깨달음을 증명함 (석굴암 본존불)', s:['왼손은 손바닥을 위로 하여 무릎 위에 편안히 올립니다.','오른손은 오른쪽 무릎 위에 얹고 손바닥을 안쪽으로 향합니다.','오른손 다섯 손가락을 곧게 펴서 땅을 가리킵니다.'], q:'불교 수인 항마촉지인 손모양' },
+      { id:'m3', g:'기본 7대', n:'3. 시무외인 (施無畏印)', m:'모든 두려움을 없애고 안심시킴', s:['오른손을 어깨 높이까지 자연스럽게 들어 올립니다.','손바닥이 정면(상대방)을 향하게 합니다.','다섯 손가락을 가지런히 모아 위쪽으로 곧게 폅니다.'], q:'불교 수인 시무외인 손모양' },
+      { id:'m4', g:'기본 7대', n:'4. 여원인 (與願印)', m:'중생의 간절한 소원을 들어줌', s:['왼손(또는 오른손)을 허리 아래로 자연스럽게 내립니다.','손바닥이 정면을 향하게 활짝 폅니다.','다섯 손가락을 아래쪽으로 부드럽게 뻗습니다.'], q:'불교 수인 여원인 손모양' },
+      { id:'m5', g:'기본 7대', n:'5. 전법륜인 (轉法輪印)', m:'진리의 수레바퀴를 굴려 설법함', s:['양손을 가슴 앞에서 마주 들되 오른손 바깥, 왼손 안쪽으로 둡니다.','양손의 엄지와 검지 끝을 맞대어 작은 동그라미를 만듭니다.','수레바퀴를 굴리듯 양손을 부드럽게 맞댑니다.'], q:'불교 수인 전법륜인 손모양' },
+      { id:'m6', g:'기본 7대', n:'6. 지권인 (智拳印)', m:'우주와 내가 하나됨 (비로자나불·대일여래)', s:['왼손 검지를 곧게 세우고 나머지 네 손가락으로 감싸 쥡니다.','오른손 주먹으로 세운 왼손 검지를 감싸 쥡니다.','오른손 엄지와 왼손 검지 끝을 맞대어 가슴 앞에 둡니다.'], q:'불교 수인 지권인 손모양' },
+      { id:'m7', g:'기본 7대', n:'7. 합장인 (合掌印)', m:'온 마음을 모아 공경하고 하나 됨', s:['양손을 가슴 중앙 앞으로 가져옵니다.','열 손가락을 가지런히 모아 손바닥을 빈틈없이 맞댑니다.','어깨에 힘을 빼고 고개를 살짝 숙여 경의를 표합니다.'], q:'불교 수인 합장인' },
+      { id:'m8', g:'아미타 구품인', n:'8. 상품상생인 (上品上生印)', m:'최상위 극락왕생의 선정인', s:['양손을 배꼽 앞에서 선정인처럼 포갭니다.','양쪽 검지를 구부려 등을 맞댑니다.','양 엄지 끝을 검지 끝에 가볍게 댑니다.'], q:'아미타 구품인 상품상생인' },
+      { id:'m9', g:'아미타 구품인', n:'9. 상품중생인 (上品中生印)', m:'상위 중급 극락왕생', s:['양손을 배꼽 앞에서 포개어 선정인을 취합니다.','양쪽 중지(가운뎃손가락)를 구부려 등을 맞댑니다.','양 엄지 끝을 중지 끝에 댑니다.'], q:'아미타 구품인 상품중생인' },
+      { id:'m10', g:'아미타 구품인', n:'10. 상품하생인 (上品下生印)', m:'상위 하급 극락왕생', s:['양손을 배꼽 앞에서 포개어 선정인을 취합니다.','양쪽 약지(네 번째 손가락)를 구부려 등을 맞댑니다.','양 엄지 끝을 약지 끝에 댑니다.'], q:'아미타 구품인 상품하생인' },
+      { id:'m11', g:'아미타 구품인', n:'11. 중품상생인 (中品上生印)', m:'가슴 앞에서 설법하는 중품 상생', s:['양손을 가슴 앞까지 들어 손바닥을 정면으로 향합니다.','양손의 엄지와 검지 끝을 맞대어 고리를 만듭니다.','나머지 세 손가락은 위로 자연스럽게 폅니다.'], q:'아미타 구품인 중품상생인' },
+      { id:'m12', g:'아미타 구품인', n:'12. 중품중생인 (中品中生印)', m:'중품 중급 극락왕생', s:['양손을 가슴 앞으로 들어 손바닥을 정면으로 향합니다.','양손의 엄지와 중지 끝을 맞대어 고리를 만듭니다.','나머지 손가락은 부드럽게 폅니다.'], q:'아미타 구품인 중품중생인' },
+      { id:'m13', g:'아미타 구품인', n:'13. 중품하생인 (中品下生印)', m:'중품 하급 극락왕생', s:['양손을 가슴 앞으로 들어 손바닥을 정면으로 향합니다.','양손의 엄지와 약지 끝을 맞대어 고리를 만듭니다.','나머지 손가락은 자연스럽게 폅니다.'], q:'아미타 구품인 중품하생인' },
+      { id:'m14', g:'아미타 구품인', n:'14. 하품상생인 (下品上生印)', m:'중생을 맞이하러 오시는 내영인', s:['오른손은 가슴 위로 들고 왼손은 아래로 내립니다.','양손 모두 엄지와 검지 끝을 맞대어 고리를 만듭니다.','자비로운 시선으로 중생을 맞이합니다.'], q:'아미타 구품인 하품상생인' },
+      { id:'m15', g:'아미타 구품인', n:'15. 하품중생인 (下品中生印)', m:'하품 중급 극락왕생', s:['오른손은 위로 들고 왼손은 아래로 내립니다.','양손 모두 엄지와 중지 끝을 맞대어 고리를 만듭니다.','손바닥은 정면을 향하게 유지합니다.'], q:'아미타 구품인 하품중생인' },
+      { id:'m16', g:'아미타 구품인', n:'16. 하품하생인 (下品下生印)', m:'가장 낮은 중생까지 구제하는 자비', s:['오른손은 위로 들고 왼손은 아래로 내립니다.','양손 모두 엄지와 약지 끝을 맞대어 고리를 만듭니다.','끝까지 포기하지 않는 아미타불의 자비를 새깁니다.'], q:'아미타 구품인 하품하생인' },
+      { id:'m17', g:'밀교 4대', n:'17. 외박오공인 (外縛五股印)', m:'번뇌를 부수는 금강저(오방불)의 힘', s:['양손가락을 바깥쪽으로 깍지 끼어 포갭니다.','양쪽 중지와 엄지·새끼손가락을 곧게 세워 맞댑니다.','검지를 중지 뒤에 살짝 구부려 금강저 모양을 만듭니다.'], q:'밀교 수인 외박오공인' },
+      { id:'m18', g:'밀교 4대', n:'18. 부동근본인 (不動根本印 · 검인)', m:'부동명왕의 지혜의 검으로 미혹을 벰', s:['양손의 약지와 새끼손가락을 안쪽으로 깍지 낍니다.','양쪽 검지와 중지를 곧게 세워 칼날처럼 맞댑니다.','양 엄지로 구부린 손가락을 단단히 눌러 고정합니다.'], q:'부동명왕 근본인 검인 수인' },
+      { id:'m19', g:'밀교 4대', n:'19. 법계정인 (法界定印)', m:'태장계 대일여래의 우주적 명상', s:['오른손을 왼손 위에 포개어 단전 앞에 둡니다.','양손바닥을 위로 향하게 합니다.','양 엄지손가락 끝을 가볍게 맞대어 고요히 호흡합니다.'], q:'태장계 대일여래 법계정인' },
+      { id:'m20', g:'밀교 4대', n:'20. 금강합장 (金剛合掌)', m:'밀교 수행자가 부처와 하나 되는 합장', s:['양손바닥을 마주 댑니다.','열 손가락 끝을 서로 교차시켜(오른손가락이 위쪽) 단단히 엇갈립니다.','흔들리지 않는 금강 같은 신심을 다집니다.'], q:'밀교 수인 금강합장' }
+    ];
+
+    const STATUES_8 = [
+      { id:'st1', cat:'와불', ico:'🛌', n:'쿠시나가라 대반열반상 (와불)', d:'부처님께서 열반에 드시는 평온한 모습을 형상화한 와불로, 신뇨엔의 근본 존상 모델입니다.', q:'인도 쿠시나가라 대반열반상 와불' },
+      { id:'st2', cat:'와불', ico:'✨', n:'태국 왓 포 황금 와불', d:'길이 46m의 거대한 황금 와불로, 온화한 미소와 자개 장식 발바닥이 유명합니다.', q:'태국 왓포 황금 와불' },
+      { id:'st3', cat:'좌불', ico:'🧘', n:'경주 석굴암 본존불 (좌불)', d:'항마촉지인을 결하고 결가부좌한 통일신라 조각의 최고 걸작입니다.', q:'경주 석굴암 본존불' },
+      { id:'st4', cat:'좌불', ico:'🗿', n:'일본 가마쿠라 아미타 대불', d:'노천에 자리한 높이 11.3m의 청동 좌불로 아미타정인을 취하고 있습니다.', q:'일본 가마쿠라 대불' },
+      { id:'st5', cat:'입상', ico:'🧍', n:'인도 간다라 석가모니 입상', d:'그리스 헬레니즘 미술과 인도 불교가 만나 탄생한 인류 최초기 불상 양식입니다.', q:'간다라 석가모니 불상 입상' },
+      { id:'st6', cat:'반가사유상', ico:'🤔', n:'국보 금동미륵보살반가사유상', d:'오른쪽 다리를 왼쪽 무릎에 얹고 뺨에 손가락을 댄 채 깊은 사유에 잠긴 미소의 걸작입니다.', q:'국보 제83호 금동미륵보살반가사유상' },
+      { id:'st7', cat:'마애불·대불', ico:'🪨', n:'서산 마애여래삼존상 (백제의 미소)', d:'거대한 자연 암벽에 새겨진 불상으로, 빛의 각도에 따라 표정이 달라지는 자비로운 미소가 일품입니다.', q:'서산 마애여래삼존상' },
+      { id:'st8', cat:'마애불·대불', ico:'🏯', n:'일본 나라 도다이지 대불', d:'화엄경의 주존인 거대한 청동 비로자나불로, 동아시아 대불 신앙의 상징입니다.', q:'일본 나라 도다이지 대불' }
+    ];
+
+    const ROBES_6 = [
+      { id:'rb1', ico:'👘', n:'한국 조계종 승복 (회색 장삼 · 홍가사)', d:'세속의 화려함을 버린 괴색(회색) 장삼 위에 깨달음의 밭을 상징하는 붉은 가사를 걸칩니다.', q:'한국 불교 조계종 승복 홍가사' },
+      { id:'rb2', ico:'🪷', n:'일본 진언종 · 신뇨엔 법의', d:'정통 밀교 의식용 화려한 오조/칠조 가사와, 재가 신도들이 도량에서 착용하는 단정한 윤가사(와게사)가 특징입니다.', q:'일본 진언종 승복 가사' },
+      { id:'rb3', ico:'⛰️', n:'수험도 야마부시 법복', d:'산속 수행을 위한 흰옷, 이마의 작은 모자(도킨), 가슴의 방울(유이게사), 소라 나팔(호라가이)을 갖춥니다.', q:'일본 수험도 야마부시 복장' },
+      { id:'rb4', ico:'☀️', n:'동남아 상좌부 승복 (황토색·주황색)', d:'초기 부처님 시대의 분소의(버려진 천을 염색해 입은 옷) 전통을 가장 가깝게 계승한 황토·주황빛 가사입니다.', q:'동남아 상좌부 불교 승려 승복' },
+      { id:'rb5', ico:'🏔️', n:'티베트 불교 승복 (자주색·노란색)', d:'고산지대의 추위를 막기 위한 두꺼운 모직 자주색 승복과 의식용 노란색 모자가 특징입니다.', q:'티베트 불교 승려 복장' },
+      { id:'rb6', ico:'🏮', n:'중국 한전 불교 승복 (해청)', d:'소매가 넓고 단정한 검은색·갈색 해청(장삼) 위에 의식 시 황금빛·붉은빛 가사를 두릅니다.', q:'중국 불교 승복 해청' }
+    ];
+
+    const RELICS_8 = [
+      { id:'rl1', c:'한국', ico:'🗼', n:'불국사 다보탑 · 석가탑', d:'화려함의 극치 다보탑과 단아한 절제미 석가탑이 나란히 서서 법화경의 진리를 상징합니다.', q:'불국사 다보탑 석가탑' },
+      { id:'rl2', c:'한국', ico:'📜', n:'합천 해인사 팔만대장경', d:'고려 시대 외침을 불력으로 이겨내고자 81,258장의 목판에 오자 하나 없이 새긴 세계기록유산입니다.', q:'해인사 팔만대장경 목판' },
+      { id:'rl3', c:'한국', ico:'🔥', n:'백제금동대향로', d:'용과 봉황, 연꽃, 산악과 신선들이 어우러진 백제 불교·도교 공예 예술의 정점입니다.', q:'백제금동대향로' },
+      { id:'rl4', c:'일본', ico:'🏯', n:'교토 다이고지 오중탑', d:'951년 완공된 교토 최고(最古)의 목조 건축물로, 신뇨엔 법맥의 모태가 된 다이고지의 상징입니다.', q:'교토 다이고지 오중탑' },
+      { id:'rl5', c:'일본', ico:'☸️', n:'양계 만다라 (태장계·금강계)', d:'대일경(태장계)과 금강정경(금강계)의 우주 진리를 수백 존의 불보살 도상으로 그린 밀교 최고의 성화입니다.', q:'진언종 양계 만다라' },
+      { id:'rl6', c:'인도', ico:'🏛️', n:'인도 산치 대탑 (Sanchi Stupa)', d:'아소카 왕이 세운 인도 현존 최고(最古)의 불탑으로, 동서남북 정교한 돌문(토라나) 조각이 압권입니다.', q:'인도 산치 대탑' },
+      { id:'rl7', c:'인도네시아', ico:'🏔️', n:'보로부두르 부조 회랑', d:'총 길이 5km에 달하는 돌벽에 부처님의 일생과 화엄경 선재동자의 구도 여행을 새겼습니다.', q:'보로부두르 부조 조각' },
+      { id:'rl8', c:'티베트', ico:'🎡', n:'티베트 마니차 · 모래 만다라', d:'진언이 담긴 마니차를 돌리며 기도하고, 색모래로 정교한 만다라를 그린 뒤 허물어 무상을 체득합니다.', q:'티베트 모래 만다라 마니차' }
+    ];
+
+    /* =====================================================================
+       6. 5단원 데이터 — 용어사전 32선 & 복습 퀴즈 10문항
+       ===================================================================== */
+    const DICT_32 = [
+      { w:'불성 (佛性)', d:'모든 중생의 마음속에 본래 갖추어져 있는 부처가 될 씨앗과 가능성.' },
+      { w:'접심 (接心)', d:'신뇨엔의 핵심 수행으로, 영능자(마음의 거울)를 통해 자신의 마음을 비추고 다듬는 수행.' },
+      { w:'대반열반경', d:'석가모니 부처님 최후의 유훈 경전. 일체중생 실유불성과 상락아정을 선포함.' },
+      { w:'상락아정 (常樂我淨)', d:'참된 열반이 지닌 영원·행복·참나·청정의 네 가지 덕목.' },
+      { w:'연기 (緣起)', d:'세상의 모든 존재는 독립된 실체가 아니라 서로 원인과 조건으로 연결되어 있다는 불교 근본 진리.' },
+      { w:'공 (空)', d:'텅 비어 아무것도 없다는 뜻이 아니라, 고정된 실체 없이 인연 따라 끊임없이 변한다는 뜻.' },
+      { w:'사성제 (四聖諦)', d:'고(괴로움)·집(원인)·멸(소멸)·도(실천 길)의 네 가지 성스러운 진리.' },
+      { w:'팔정도 (八正道)', d:'정견·정사유·정어·정업·정명·정정진·정념·정정의 여덟 가지 바른 삶의 길.' },
+      { w:'삼법인 (三法印)', d:'제행무상(모든 것은 변함)·제법무아(고정된 나 없음)·열반적정(고요한 평화).' },
+      { w:'육바라밀 (六波羅蜜)', d:'보시·지계·인욕·정진·선정·지혜의 보살 6대 실천 덕목.' },
+      { w:'중도 (中道)', d:'쾌락과 고행, 있음과 없음 등 양극단에 치우치지 않는 조화로운 길.' },
+      { w:'보살 (菩薩)', d:'위로는 깨달음을 구하고 아래로는 고통받는 중생을 돕는 자비의 실천자.' },
+      { w:'삼밀가지 (三密加持)', d:'밀교에서 몸(수인)·입(진언)·마음(관상)을 부처님과 하나로 일치시키는 수행.' },
+      { w:'즉신성불 (卽身成佛)', d:'죽은 뒤가 아니라 지금 이 몸과 마음 그대로 깨달음을 이룬다는 밀교 사상.' },
+      { w:'수인 (手印 · Mudra)', d:'부처님과 보살의 깨달음과 서원을 손가락 모양으로 표현한 상징.' },
+      { w:'진언 (眞言 · Mantra)', d:'부처님의 깨달음과 자비의 에너지를 응축한 진실된 소리.' },
+      { w:'만다라 (曼茶羅)', d:'깨달음의 세계와 우주의 질서를 기하학적 도형과 불보살로 표현한 그림.' },
+      { w:'호마 (護摩 · Goma)', d:'지혜의 불에 번뇌를 상징하는 나무를 태우며 정화와 평화를 기원하는 밀교 의식.' },
+      { w:'사이토고마 (柴燈護摩)', d:'수험도 전통을 이어 야외에서 대규모로 거행하는 평화 기원 대호마 법요.' },
+      { w:'부동명왕 (不動明王)', d:'흔들리지 않는 자비로 번뇌를 베고 수행자를 수호하는 밀교의 대표 명왕.' },
+      { w:'유마 거사', d:'유마경의 주인공으로, 출가하지 않고 세속에서 깊은 깨달음을 실천한 재가 보살.' },
+      { w:'무주상보시', d:'베풀었다는 생색이나 대가를 바라는 마음 없이 맑게 나누는 보시.' },
+      { w:'동체대비 (同體大悲)', d:'남의 아픔을 곧 나의 아픔으로 느끼는 부처님의 크나큰 자비.' },
+      { w:'업 (業 · Karma)', d:'몸·입·마음으로 짓는 모든 행위와 그로 인해 쌓이는 마음의 습관.' },
+      { w:'인드라망', d:'화엄경에서 모든 존재가 보석 그물처럼 서로를 비추며 연결되어 있음을 뜻하는 비유.' },
+      { w:'야마부시 (山伏)', d:'일본 산악 수행 전통인 수험도의 수행자.' },
+      { w:'삼보사찰', d:'한국 불교의 불보(통도사)·법보(해인사)·승보(송광사) 세 대표 사찰.' },
+      { w:'자등명 법등명', d:'자기 자신과 진리의 가르침을 등불로 삼으라는 부처님의 마지막 유훈.' },
+      { w:'아상 (我相)', d:'내가 옳다, 내가 했다고 고집하며 남과 벽을 쌓는 자기중심적 집착.' },
+      { w:'회향 (廻向)', d:'내가 쌓은 공덕과 선행을 나만 갖지 않고 모든 중생에게 널리 나누어 돌리는 마음.' },
+      { w:'방편 (方便)', d:'상대방의 눈높이와 상황에 맞추어 진리로 이끌어 주는 자비로운 지혜.' },
+      { w:'사홍서원 (四弘誓願)', d:'중생무변서원도·번뇌무진서원단·법문무량서원학·불도무상서원성의 보살 4대 서원.' }
+    ];
+
+    const QUIZ_10 = [
+      { q:'1. 석가모니 부처님 최후의 유훈이자 신뇨엔의 근본 경전은 무엇일까요?', o:['대반열반경','아미타경','법구경','천수경'], a:0, e:'『대반열반경』은 부처님께서 쿠시나가라에서 열반하시기 직전 설하신 최후의 가르침입니다.' },
+      { q:'2. 신뇨엔에서 영능자를 마음의 거울로 삼아 자신의 마음을 비추어 보는 핵심 수행은?', o:['간화선','접심(接心)','오체투지','염불'], a:1, e:'접심(接心)은 부처님의 지혜에 비추어 일상 속 내 마음을 맑게 다듬는 신뇨엔의 핵심 수행입니다.' },
+      { q:'3. 『유마경』에서 유마 거사가 문수보살에게 남긴 "동체대비"의 명언은?', o:['색즉시공 공즉시색','중생이 아프므로 나도 아프다','응무소주 이생기심','제악막작 중선봉행'], a:1, e:'유마 거사는 "세상의 모든 중생이 아프기 때문에 나 또한 아프다"고 답했습니다.' },
+      { q:'4. 『반야심경』의 본문 한자 글자 수는 몇 자일까요?', o:['108자','260자','500자','1000자'], a:1, e:'600권 대반야경의 핵심을 단 260자(제목 제외 본문 기준)에 압축한 경전입니다.' },
+      { q:'5. 한국 삼보사찰 중 팔만대장경을 모신 법보(法寶) 사찰은 어디일까요?', o:['양산 통도사','합천 해인사','순천 송광사','경주 불국사'], a:1, e:'통도사(불보), 해인사(법보·팔만대장경), 송광사(승보)가 한국 3대 사찰입니다.' },
+      { q:'6. 경주 석굴암 본존불이 취하고 있는, 오른손으로 땅을 가리키는 수인은?', o:['선정인','지권인','항마촉지인','합장인'], a:2, e:'항마촉지인은 악마의 유혹을 물리치고 땅의 신을 증인으로 삼아 깨달음을 증명하는 수인입니다.' },
+      { q:'7. 신뇨엔의 정통 밀교 법맥의 모태가 된 교토의 진언종 사찰은?', o:['도다이지','다이고지(醍醐寺)','기요미즈데라','금각사'], a:1, e:'이토 신조 개조는 교토 다이고지 삼보원류의 정통 밀교 법맥을 정식으로 계승했습니다.' },
+      { q:'8. 부동명왕이 오른손에 든 검과 왼손에 든 밧줄(견삭)의 의미는?', o:['권력과 부','미혹을 베는 지혜와 방황하는 중생을 구하는 자비','전쟁의 승리','계절의 변화'], a:1, e:'오른손의 항마검은 번뇌를 베고, 왼손의 견삭은 길을 잃은 중생을 자비롭게 이끌어 구제합니다.' },
+      { q:'9. 밀교에서 몸(수인)·입(진언)·마음(관상)을 부처님과 하나로 일치시키는 수행은?', o:['삼밀가지(三密加持)','간화선','팔정도','칭명염불'], a:0, e:'삼밀가지는 몸·입·마음 세 가지를 부처님과 하나로 맞추어 지금 이 몸 그대로 깨달음을 체득하는 수행입니다.' },
+      { q:'10. 『화엄경』에서 모든 존재가 보석 그물처럼 서로를 비추며 연결되어 있음을 뜻하는 비유는?', o:['화택의 비유','독화살의 비유','인드라망','장자궁자의 비유'], a:2, e:'인드라망은 제석천 궁전의 보석 그물처럼 온 우주의 생명이 서로 의지하며 빛을 비춘다는 화엄 사상입니다.' }
+    ];
+
+    /* =====================================================================
+       7. 상태 관리 및 내비게이션
+       ===================================================================== */
+    const ST = {
+      ch: 'c1', sub: 'intro', mode: 'mobile', sum: false, fontIdx: 0,
+      hist: [{ch:'c1',sub:'intro'}], hIdx: 0,
+      treeKey: 'shinnyo', posKey: 'center',
+      nirvIdx: 0, vimIdx: 0,
+      siteFilter: '전체', mudraGroup: '전체', statueFilter: '전체',
+      dictQ: '', quizIdx: 0, quizScore: 0, quizAns: null,
+      chat: [{ r:'bot', t:'나무아미타불, 반갑습니다. 🪷\n저는 경전의 지혜를 바탕으로 이야기를 나누는 AI 부처님입니다.\n\n가족·건강·분노·불안·경제·인간관계·수행 등 무엇이든 편하게 털어놓아 보세요.' }]
+    };
+
+    function getCustomImg(id) { try { return localStorage.getItem('shinnyo_img_' + id) || ''; } catch { return ''; } }
+    function uploadImg(id) {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            localStorage.setItem('shinnyo_img_' + id, ev.target.result);
+            toast('내 폰 사진이 저장되었습니다.'); render();
+          } catch { toast('사진 용량이 너무 큽니다. 더 작은 사진을 선택해 주세요.'); }
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+    }
+    function resetImg(id) { try { localStorage.removeItem('shinnyo_img_' + id); toast('기본 도판으로 복원되었습니다.'); render(); } catch {} }
+
+    function copyText(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('클립보드에 복사되었습니다. 카톡 등에 바로 붙여넣으세요!'); }
+      catch { toast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+
+    function nav(ch, sub, push=true) {
+      const c = CHAPTERS.find(x => x.id === ch) || CHAPTERS[0];
+      ST.ch = c.id;
+      ST.sub = sub && c.subs.some(s => s.id === sub) ? sub : c.subs[0].id;
+      if (push) { ST.hist = ST.hist.slice(0, ST.hIdx + 1); ST.hist.push({ch:ST.ch, sub:ST.sub}); ST.hIdx = ST.hist.length - 1; }
+      stopTTS(); render(); window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    /* 캔버스 미리보기(단일 파일 환경) 감지 및 sutras.html 안전 연동 */
+    function isCanvasPreview() {
+      try {
+        const p = window.location.protocol;
+        const h = window.location.href;
+        return p === 'about:' || p === 'blob:' || p === 'data:' || h.includes('usercontent') || h.includes('google') || window.self !== window.top;
+      } catch {
+        return true;
+      }
+    }
+
+    function openSutrasArchive(e, sutraName) {
+      if (isCanvasPreview()) {
+        if (e) e.preventDefault();
+        const title = sutraName ? `「${sutraName}」 전용 정독실 안내` : '11대 경전 정독 아카이브 연동 안내';
+        const desc = '현재 화면은 단일 HTML 미리보기 환경이므로 별도 파일(sutras.html)로 직접 이동할 수 없습니다.\n\n• 미리보기에서 확인하기: 이전 답변에 생성된 [불교 11대 경전 정독 아카이브] 파일의 Preview 버튼을 열어 정독해 주세요.\n• 실제 웹사이트 연동: PC의 같은 폴더에 index.html과 sutras.html을 함께 넣어 Netlify Drop에 올리시면, 이 버튼을 눌렀을 때 오류 없이 바로 이동합니다.';
+        openLB('정독실 연동 안내', title, desc, sutraName || '불교 11대 경전', '', '📖');
+        toast('미리보기에서는 단일 파일만 열 수 있어 안내 창을 표시했습니다.');
+        return false;
+      }
+      return true;
+    }
+    function goBack() { if (ST.hIdx > 0) { ST.hIdx--; const h = ST.hist[ST.hIdx]; nav(h.ch, h.sub, false); } }
+    function goFwd() { if (ST.hIdx < ST.hist.length - 1) { ST.hIdx++; const h = ST.hist[ST.hIdx]; nav(h.ch, h.sub, false); } }
+
+    function toggleMode() {
+      ST.mode = ST.mode === 'mobile' ? 'pc' : 'mobile';
+      document.body.classList.toggle('mode-pc', ST.mode === 'pc');
+      document.body.classList.toggle('mode-mobile', ST.mode === 'mobile');
+      document.getElementById('b-mode').textContent = ST.mode === 'pc' ? '모바일 보기' : 'PC 보기';
+      document.getElementById('b-mode').classList.toggle('active', ST.mode === 'pc');
+    }
+    function toggleSum() {
+      ST.sum = !ST.sum;
+      document.body.classList.toggle('summary-mode', ST.sum);
+      const b = document.getElementById('b-sum');
+      b.textContent = ST.sum ? '요약 보기 중' : '상세 보기';
+      b.classList.toggle('active', ST.sum);
+    }
+    function cycleFont() {
+      const scales = [1, 1.12, 1.24], labels = ['글자 보통', '글자 크게', '글자 아주 크게'];
+      ST.fontIdx = (ST.fontIdx + 1) % 3;
+      document.documentElement.style.setProperty('--scale', scales[ST.fontIdx]);
+      document.getElementById('b-font').textContent = labels[ST.fontIdx];
+    }
+
+    /* TTS 음성 낭독 */
+    function speak(txt) {
+      if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 낭독을 지원하지 않습니다.'); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt.replace(/[#*]/g, ''));
+      u.lang = 'ko-KR'; u.rate = 0.92;
+      u.onstart = () => { document.getElementById('tts-bar').classList.add('active'); document.getElementById('b-tts').classList.add('active'); };
+      u.onend = u.onerror = () => { document.getElementById('tts-bar').classList.remove('active'); document.getElementById('b-tts').classList.remove('active'); };
+      window.speechSynthesis.speak(u);
+    }
+    function stopTTS() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('tts-bar').classList.remove('active');
+      document.getElementById('b-tts').classList.remove('active');
+    }
+    function togglePageTTS() {
+      if (document.getElementById('tts-bar').classList.contains('active')) { stopTTS(); return; }
+      const txt = (document.getElementById('app').innerText || '').slice(0, 1200);
+      speak(txt);
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+    function openLB(cat, title, desc, q, imgId, ico) {
+      document.getElementById('lb-cat').textContent = cat;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-desc').textContent = desc;
+      document.getElementById('lb-google').href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q || title);
+      const custom = imgId ? getCustomImg(imgId) : '';
+      document.getElementById('lb-media').innerHTML = custom
+        ? `<img src="${custom}" style="max-height:300px; border-radius:8px;" />`
+        : `<div style="padding:18px;"><div style="font-size:3rem; margin-bottom:8px;">${ico || '🏛️'}</div><div class="serif" style="font-size:.95rem;">${title}</div><div style="font-size:.75rem; opacity:.8; margin-top:4px;">아래 버튼으로 구글 실물 사진을 바로 보거나 내 폰 사진을 등록할 수 있습니다.</div></div>`;
+      document.getElementById('lb-modal').classList.add('open');
+    }
+    function closeLB() { document.getElementById('lb-modal').classList.remove('open'); }
+
+    /* 통합 검색 */
+    const SEARCH_IDX = [];
+    function buildSearchIndex() {
+      CHAPTERS.forEach(c => c.subs.forEach(s => SEARCH_IDX.push({ tag:c.short, t:s.label, ch:c.id, sub:s.id })));
+      SUTRAS_QUICK.forEach(s => SEARCH_IDX.push({ tag:'11대 경전', t:s.n, ch:'c3', sub:'quick11' }));
+      SITES_18.forEach(s => SEARCH_IDX.push({ tag:'세계 성지', t:s.n+' ('+s.c+')', ch:'c4', sub:'sites', act:()=>{ ST.siteFilter=s.c; } }));
+      MUDRAS_20.forEach(m => SEARCH_IDX.push({ tag:'수인', t:m.n, ch:'c4', sub:'mudra' }));
+      DICT_32.forEach(d => SEARCH_IDX.push({ tag:'용어사전', t:d.w, ch:'c5', sub:'dict_quiz', act:()=>{ ST.dictQ=d.w.split(' ')[0]; } }));
+    }
+    function onSearch(v) {
+      const q = v.trim().toLowerCase(), box = document.getElementById('s-res');
+      document.getElementById('s-clr').style.display = q ? 'block' : 'none';
+      if (!q) { box.classList.remove('open'); return; }
+      const hits = SEARCH_IDX.filter(x => (x.t + x.tag).toLowerCase().includes(q)).slice(0, 12);
+      box.innerHTML = hits.length ? hits.map(h => `<button class="s-item" onclick="pickSearch(${SEARCH_IDX.indexOf(h)})"><span class="tag">${h.tag}</span><span>${h.t}</span></button>`).join('')
+        : `<div style="padding:12px; font-size:.8rem; color:var(--muted);">검색 결과가 없습니다.</div>`;
+      box.classList.add('open');
+    }
+    function pickSearch(idx) {
+      const h = SEARCH_IDX[idx]; if (!h) return;
+      if (h.act) h.act();
+      clearSearch(); nav(h.ch, h.sub);
+    }
+    function clearSearch() { document.getElementById('g-search').value = ''; document.getElementById('s-clr').style.display = 'none'; document.getElementById('s-res').classList.remove('open'); }
+
+    /* =====================================================================
+       8. 화면 렌더링 함수
+       ===================================================================== */
+    function renderNav() {
+      document.getElementById('sidebar').innerHTML = `<div class="eyebrow" style="padding:0 10px 8px;">5대 대단원 목차</div>` +
+        CHAPTERS.map(c => `<button class="side-btn ${ST.ch===c.id?'active':''}" onclick="nav('${c.id}')"><span>${c.ico}</span><span>${c.short}</span></button>`).join('');
+      document.getElementById('bnav').innerHTML = CHAPTERS.map(c =>
+        `<button class="btab ${ST.ch===c.id?'active':''}" onclick="nav('${c.id}')"><span class="btab-ico">${c.ico}</span><span>${c.short}</span></button>`
+      ).join('');
+      document.getElementById('b-back').disabled = ST.hIdx <= 0;
+      document.getElementById('b-fwd').disabled = ST.hIdx >= ST.hist.length - 1;
+    }
+
+    function render() {
+      renderNav();
+      const c = CHAPTERS.find(x => x.id === ST.ch);
+      const ci = CHAPTERS.indexOf(c);
+      let body = '';
+      if (ST.ch === 'c1') body = renderC1();
+      else if (ST.ch === 'c2') body = renderC2();
+      else if (ST.ch === 'c3') body = renderC3();
+      else if (ST.ch === 'c4') body = renderC4();
+      else if (ST.ch === 'c5') body = renderC5();
+
+      const pager = `<div class="pager">
+        ${ci > 0 ? `<button class="btn-o" onclick="nav('${CHAPTERS[ci-1].id}')">← ${CHAPTERS[ci-1].short}</button>` : `<span></span>`}
+        ${ci < CHAPTERS.length - 1 ? `<button class="btn-p" onclick="nav('${CHAPTERS[ci+1].id}')">${CHAPTERS[ci+1].short} →</button>` : `<span></span>`}
+      </div>`;
+
+      document.getElementById('app').innerHTML = `
+        <div class="banner">
+          <div style="font-size:.72rem; color:#F5E6C4; letter-spacing:.04em;">${c.ico} 신뇨엔 불교 평생교육원</div>
+          <h1 class="serif">${c.title}</h1>
+          <p>${c.desc}</p>
+        </div>
+        <div class="subtabs">${c.subs.map(s => `<button class="stab ${ST.sub===s.id?'active':''}" onclick="nav('${c.id}','${s.id}')">${s.label}</button>`).join('')}</div>
+        <div class="sum-box"><div class="eyebrow">핵심 요약</div>${c.summary}</div>
+        ${body}
+        ${pager}
+      `;
+    }
+
+    /* --- 1단원: 신뇨엔 --- */
+    function renderC1() {
+      if (ST.sub === 'intro') return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">신뇨엔(真如苑)이란?</div>
+          <h2 class="serif" style="font-size:1.05rem; margin-bottom:8px;">일상 속에서 부처의 씨앗(불성)을 꽃피우는 현대 재가불교</h2>
+          <p style="font-size:.86rem; color:var(--ink2); margin-bottom:10px;">신뇨엔은 1936년 일본에서 이토 신조(伊藤真乗) 개조가 창립한 불교 종단입니다. 석가모니 부처님 최후의 가르침인 <strong>『대반열반경』</strong>을 근본 경전으로 삼고, 교토 <strong>진언종 다이고파(醍醐派)</strong>의 정통 밀교 법맥을 정식으로 계승하여 일반 재가자가 가정과 일터에서 실천할 수 있도록 현대화했습니다.</p>
+          <div class="g3 detail-only">
+            <div class="box"><div class="eyebrow ey-f">강점 ① 대반열반경 불성</div><p style="font-size:.81rem;">누구에게나 부처의 씨앗이 있다는 희망의 교리로, 차별 없는 평등과 자비를 실천합니다.</p></div>
+            <div class="box"><div class="eyebrow ey-b">강점 ② 접심(마음의 거울)</div><p style="font-size:.81rem;">혼자 고민하지 않고 영능자라는 마음의 거울을 통해 자신의 습관과 과제를 맑게 비추어 봅니다.</p></div>
+            <div class="box"><div class="eyebrow">강점 ③ 3대 이타 실천</div><p style="font-size:.81rem;"><strong>환희(기쁨 나눔) · 보시(나눔) · 봉사(청소·이웃 돕기)</strong>를 통해 삶을 직접 변화시킵니다.</p></div>
+          </div>
+        </div>`;
+      if (ST.sub === 'sesshin') return `
+        <div class="card c-gold">
+          <div class="eyebrow">신뇨엔 핵심 수행</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">4대 접심 (接心 · 마음의 거울)</h2>
+          <div class="g2">${SESSHIN_4.map(x => `
+            <div class="box">
+              <div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:3px;">${x.n}</div>
+              <div style="font-size:.76rem; color:var(--forest); font-weight:600; margin-bottom:6px;">${x.s}</div>
+              <p style="font-size:.82rem; margin-bottom:6px;">${x.m}</p>
+              <div class="detail-only" style="font-size:.79rem; color:var(--ink2); border-top:1px dashed var(--border-strong); padding-top:6px;">
+                <div><strong>• 진행:</strong> ${x.p}</div>
+                <div style="margin-top:3px;"><strong>• 실천:</strong> ${x.a}</div>
+              </div>
+            </div>`).join('')}</div>
+        </div>`;
+      if (ST.sub === 'history') return `
+        <div class="card c-forest">
+          <div class="eyebrow ey-f">연표 · 역사</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">신뇨엔 주요 역사 연표</h2>
+          ${[
+            ['1936년','이토 신조·도모지 부부가 대반열반경과 부동명왕 신앙을 바탕으로 입교(立教).'],
+            ['1943년','이토 신조 개조, 교토 진언종 다이고파 총본산 다이고지에서 정통 밀교 전법관정(삼보원류) 정식 수여.'],
+            ['1948년','종단 명칭을 ‘신뇨엔(真如苑)’으로 개칭하고, 대반열반상(와불)을 직접 조성해 본존으로 봉안.'],
+            ['1970년대~','하와이·미국·유럽·대만·한국 등 전 세계로 확산, 하와이 등롱 띄우기 등 평화·구호 활동 전개.'],
+            ['현재','이토 신소 원주 지도 아래 전 세계 100만여 신도가 일상 속 이타행과 접심 수행을 이어감.']
+          ].map(r => `<div class="box" style="display:flex; gap:10px; align-items:flex-start;"><span class="tag">${r[0]}</span><span style="font-size:.83rem;">${r[1]}</span></div>`).join('')}
+        </div>`;
+      if (ST.sub === 'media') return `
+        <div class="card c-gold">
+          <div class="eyebrow">현장 법회 · 평화 행사 안내</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">신뇨엔 주요 법요 및 현장 영상 검색</h2>
+          <div class="g2">
+            <div class="box">
+              <div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">🏮 하와이 등롱 띄우기 (Lantern Floating)</div>
+              <p style="font-size:.81rem; margin-bottom:8px;">매년 메모리얼 데이에 수만 명이 모여 먼저 떠난 이들을 추모하고 세계 평화를 기원하며 바다에 등불을 띄우는 행사입니다.</p>
+              <a href="https://www.youtube.com/results?search_query=Shinnyo+Lantern+Floating+Hawaii" target="_blank" rel="noopener" class="btn-o">유튜브 현장 영상 보기 ↗</a>
+            </div>
+            <div class="box">
+              <div class="serif" style="font-weight:700; color:var(--forest); margin-bottom:4px;">🔥 사이토고마 평화 대법요</div>
+              <p style="font-size:.81rem; margin-bottom:8px;">수험도 전통의 야외 호마 의식으로, 지혜의 불꽃에 번뇌를 태우고 인류 화합을 발원합니다.</p>
+              <a href="https://www.youtube.com/results?search_query=Shinnyo-en+Saito+Goma" target="_blank" rel="noopener" class="btn-o">유튜브 현장 영상 보기 ↗</a>
+            </div>
+          </div>
+        </div>`;
+      return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">지인·가족에게 쉽게 전하기 (복사 & 음성 지원)</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">상황별 1분 설명 스크립트</h2>
+          ${SCRIPTS.map(s => `
+            <div class="box">
+              <div style="font-weight:700; color:var(--burgundy); font-size:.86rem; margin-bottom:5px;">${s.t}</div>
+              <p style="font-size:.83rem; margin-bottom:8px;">${s.txt}</p>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn-p" onclick="copyText('${s.txt.replace(/'/g,"\\'")}')">📋 글 복사하기</button>
+                <button class="btn-o" onclick="speak('${s.txt.replace(/'/g,"\\'")}')">🔊 음성 듣기</button>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    /* --- 2단원: 계보·밀교 --- */
+    function renderC2() {
+      if (ST.sub === 'tree') {
+        const nd = TREE_NODES[ST.treeKey];
+        const pa = POS_AREAS[ST.posKey];
+        return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">인터랙티브 계보도 (각 박스를 눌러 상세 확인)</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:9px;">인도 불교에서 신뇨엔까지 정통 법맥 계보도</h2>
+          <div class="svg-box">
+            <svg viewBox="0 0 600 320" width="100%" style="max-width:580px; margin:0 auto;">
+              <g stroke="#B58E43" stroke-width="2" fill="none">
+                <line x1="300" y1="42" x2="300" y2="72"/>
+                <line x1="300" y1="108" x2="180" y2="142"/>
+                <line x1="300" y1="108" x2="430" y2="142"/>
+                <line x1="180" y1="178" x2="110" y2="212"/>
+                <line x1="180" y1="178" x2="265" y2="212"/>
+                <line x1="180" y1="178" x2="420" y2="212"/>
+                <line x1="110" y1="248" x2="300" y2="274"/>
+                <line x1="420" y1="248" x2="300" y2="274"/>
+              </g>
+              ${[
+                ['india',200,8,200,34,'인도 불교 (석가모니)','#1B3A2F'],
+                ['tang',200,72,200,36,'당밀 (장안 청룡사·혜과)','#4A433C'],
+                ['kukai',90,142,180,36,'구카이 · 진언종 (동밀)','#5B1A1C'],
+                ['saicho',340,142,180,36,'사이초 · 천태종 (태밀)','#786F65'],
+                ['kogi',20,212,175,36,'고의진언종 (다이고파)','#5B1A1C'],
+                ['shingi',205,212,135,36,'신의진언종','#786F65'],
+                ['shugendo',350,212,155,36,'수험도 (야마부시)','#1B3A2F'],
+                ['shinnyo',185,274,230,38,'★ 신뇨엔 (真如苑)','#B58E43']
+              ].map(n => `
+                <g class="svg-node" onclick="ST.treeKey='${n[0]}';render();">
+                  <rect x="${n[1]}" y="${n[2]}" width="${n[3]}" height="${n[4]}" rx="7" fill="${ST.treeKey===n[0]?'#270F11':n[6]}" stroke="${ST.treeKey===n[0]?'#FFF4C2':'#DDD3C3'}" stroke-width="${ST.treeKey===n[0]?2.5:1}"/>
+                  <text x="${n[1]+n[3]/2}" y="${n[2]+n[4]/2+4}" fill="#FDFBF7" font-size="11.5" font-weight="700" text-anchor="middle">${n[5]}</text>
+                </g>`).join('')}
+            </svg>
+          </div>
+          <div class="box" style="border-left:4px solid var(--burgundy);">
+            <div class="eyebrow">${nd.e}</div>
+            <div class="serif" style="font-weight:700; font-size:.98rem; color:var(--burgundy); margin-bottom:4px;">${nd.t}</div>
+            <p style="font-size:.84rem;">${nd.d}</p>
+          </div>
+        </div>
+
+        <div class="card c-gold">
+          <div class="eyebrow">3원 통합 구조 (각 영역을 눌러 상세 확인)</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:9px;">신뇨엔의 위치 도식 (현교 · 밀교 · 재가생활)</h2>
+          <div class="svg-box">
+            <svg viewBox="0 0 420 270" width="100%" style="max-width:400px; margin:0 auto;">
+              <g class="svg-node" onclick="ST.posKey='exoteric';render();">
+                <circle cx="150" cy="110" r="82" fill="rgba(27,58,47,0.22)" stroke="#1B3A2F" stroke-width="2"/>
+                <text x="115" y="95" font-size="12" font-weight="700" fill="#1B3A2F" text-anchor="middle">현교 (教)</text>
+                <text x="115" y="112" font-size="10" fill="#1B3A2F" text-anchor="middle">대반열반경</text>
+              </g>
+              <g class="svg-node" onclick="ST.posKey='esoteric';render();">
+                <circle cx="270" cy="110" r="82" fill="rgba(91,26,28,0.2)" stroke="#5B1A1C" stroke-width="2"/>
+                <text x="305" y="95" font-size="12" font-weight="700" fill="#5B1A1C" text-anchor="middle">밀교 (行)</text>
+                <text x="305" y="112" font-size="10" fill="#5B1A1C" text-anchor="middle">진언종 다이고파</text>
+              </g>
+              <g class="svg-node" onclick="ST.posKey='lay';render();">
+                <circle cx="210" cy="182" r="78" fill="rgba(181,142,67,0.22)" stroke="#B58E43" stroke-width="2"/>
+                <text x="210" y="218" font-size="12" font-weight="700" fill="#8A6520" text-anchor="middle">재가생활 (實踐)</text>
+                <text x="210" y="234" font-size="10" fill="#8A6520" text-anchor="middle">유마거사 정신</text>
+              </g>
+              <g class="svg-node" onclick="ST.posKey='center';render();">
+                <circle cx="210" cy="134" r="36" fill="#5B1A1C" stroke="#FFF4C2" stroke-width="2.5"/>
+                <text x="210" y="131" font-size="11.5" font-weight="700" fill="#FFF4C2" text-anchor="middle">★ 신뇨엔</text>
+                <text x="210" y="146" font-size="9.5" fill="#F6F2EA" text-anchor="middle">현대 융합</text>
+              </g>
+            </svg>
+          </div>
+          <div class="box" style="border-left:4px solid var(--gold);">
+            <div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">${pa.t}</div>
+            <p style="font-size:.84rem;">${pa.d}</p>
+          </div>
+        </div>`;
+      }
+      if (ST.sub === 'shingon') return `
+        <div class="card c-forest">
+          <div class="eyebrow ey-f">정통 밀교와 산악 수행</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">진언종 (고의/신의 · 다이고파) & 수험도 (야마부시)</h2>
+          <div class="g2">
+            <div class="box"><div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">진언종 & 다이고파</div><p style="font-size:.82rem;">홍법대사 구카이가 개창한 일본 밀교로, 몸(수인)·입(진언)·마음(관상)의 삼밀가지로 지금 이 몸 그대로 성불(즉신성불)함을 지향합니다. 교토 다이고지는 고의진언종이자 신뇨엔 법맥의 모태입니다.</p></div>
+            <div class="box"><div class="serif" style="font-weight:700; color:var(--forest); margin-bottom:4px;">수험도 (修驗道 · 야마부시)</div><p style="font-size:.82rem;">깊은 산속 대자연 속에서 심신을 단련하며 깨달음을 체득하는 일본 고유의 산악 수행 전통입니다. 다이고지 삼보원은 당산파 수험도의 본산으로, 야외 대호마 의식을 전승했습니다.</p></div>
+          </div>
+        </div>`;
+      if (ST.sub === 'goma') return `
+        <div class="card c-gold">
+          <div class="eyebrow">지혜의 불꽃으로 번뇌를 태우는 의식</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">호마 (護摩) & 사이토고마 (柴燈護摩)</h2>
+          <div class="g2">
+            <div class="box"><div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">🔥 호마 (護摩 · Goma)</div><p style="font-size:.82rem;">실내 법당 단상 위에 지혜의 불을 피우고 번뇌를 상징하는 호마목을 태우며 부처님께 공양하고 마음을 정화하는 밀교의 대표 의식입니다.</p></div>
+            <div class="box"><div class="serif" style="font-weight:700; color:var(--forest); margin-bottom:4px;">⛰️ 사이토고마 (柴燈護摩)</div><p style="font-size:.82rem;">야외에 거대한 장작더미를 쌓고 야마부시 복장으로 거행하는 대호마 법요로, 신뇨엔에서도 세계 평화와 인류 화합을 기원하며 봉행합니다.</p></div>
+          </div>
+        </div>`;
+      return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">한·일·티베트 비교</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">불교 9대 종파 수행법 비교표</h2>
+          <div class="pc-tbl">
+            <table class="tbl">
+              <thead><tr><th>종파</th><th>근본 경전</th><th>주존불</th><th>핵심 수행법</th><th>특징</th></tr></thead>
+              <tbody>${NINE_SECTS.map(x => `<tr><td><strong>${x.s}</strong></td><td>${x.su}</td><td>${x.h}</td><td>${x.p}</td><td>${x.f}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <div class="mob-tbl">
+            ${NINE_SECTS.map(x => `<div class="box"><div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">${x.s} <span class="tag">${x.r}</span></div><div style="font-size:.8rem; color:var(--ink2);">• <strong>경전:</strong> ${x.su}<br>• <strong>본존:</strong> ${x.h}<br>• <strong>수행:</strong> ${x.p}<br>• <strong>특징:</strong> ${x.f}</div></div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    /* --- 3단원: 경전 (sutras.html 완벽 연동) --- */
+    function renderC3() {
+      const archiveBanner = `
+        <div class="archive-banner">
+          <div style="font-size:.73rem; color:#F5E6C4; font-weight:700; letter-spacing:.04em; margin-bottom:4px;">📚 전용 정독실 연동</div>
+          <h2 class="serif" style="font-size:1.15rem; margin-bottom:5px; color:#FFF8E7;">불교 11대 경전 정독 아카이브 (전용 정독실)</h2>
+          <p style="font-size:.82rem; color:rgba(253,251,247,.9); line-height:1.65;">반야심경 260자 전문, 대반열반경·유마경·법화경 등 11대 경전의 주요 품 원문·독음·스토리·심층 해설 54편을 책처럼 정독합니다.</p>
+          <a href="sutras.html" class="archive-btn" onclick="return openSutrasArchive(event, '')">📖 11대 경전 정독 아카이브 열기 →</a>
+          <div style="font-size:.72rem; color:rgba(245,230,196,.8); margin-top:7px; text-align:center;">※ 같은 폴더에 sutras.html을 함께 올려두면 즉시 열립니다</div>
+        </div>`;
+
+      if (ST.sub === 'quick11') return archiveBanner + `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">11대 경전 핵심 주제 & 대표 한 구절</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:10px;">11대 경전 빠른 안내</h2>
+          <div class="g2">${SUTRAS_QUICK.map(s => `
+            <div class="box" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.94rem; margin-bottom:4px;">${s.n}</div>
+                <p style="font-size:.8rem; color:var(--ink2); margin-bottom:7px;">${s.theme}</p>
+                <div class="hanja" style="font-size:.8rem; padding:8px 10px; margin-bottom:9px;">${s.quote}</div>
+              </div>
+              <a href="sutras.html" class="btn-p" style="width:100%;" onclick="return openSutrasArchive(event, '${s.n.replace(/'/g,"\\'")}')">정독실 바로가기 →</a>
+            </div>`).join('')}</div>
+        </div>`;
+
+      if (ST.sub === 'nirv_vim') {
+        const curN = NIRVANA_13[ST.nirvIdx];
+        const curV = VIMALA_14[ST.vimIdx];
+        return archiveBanner + `
+        <div class="card c-gold">
+          <div class="eyebrow">석가모니 최후의 유훈 · 신뇨엔 근본 경전</div>
+          <h2 class="serif" style="font-size:1.04rem; color:var(--burgundy); margin-bottom:9px;">대반열반경 (北本 40권 13품) 4대 사상 & 목차</h2>
+          <div class="g2 detail-only" style="margin-bottom:10px;">
+            <div class="box"><strong>1. 일체중생 실유불성:</strong> 모든 생명에게 부처의 씨앗이 있다.</div>
+            <div class="box"><strong>2. 상락아정(常樂我淨):</strong> 열반은 영원·행복·참나·청정의 세계다.</div>
+            <div class="box"><strong>3. 여래상주(如來常住):</strong> 부처님의 진리의 몸은 영원히 사라지지 않는다.</div>
+            <div class="box"><strong>4. 천제성불(闡提成佛):</strong> 가장 큰 잘못을 지은 이도 회개하면 성불한다.</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px;">
+            ${NIRVANA_13.map((p,i) => `<button class="chip ${ST.nirvIdx===i?'active':''}" onclick="ST.nirvIdx=${i};render();">${p.n.split(' (')[0]}</button>`).join('')}
+          </div>
+          <div class="hanja" style="border-left:4px solid var(--burgundy);">
+            <div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:3px;">${curN.n}</div>
+            <p style="font-size:.84rem;">${curN.d}</p>
+          </div>
+        </div>
+
+        <div class="card c-forest">
+          <div class="eyebrow ey-f">재가불교 최고의 철학 희곡</div>
+          <h2 class="serif" style="font-size:1.04rem; color:var(--burgundy); margin-bottom:9px;">유마경 (維摩經) 14품 목차 & 핵심 대담</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px;">
+            ${VIMALA_14.map((p,i) => `<button class="chip ${ST.vimIdx===i?'active':''}" onclick="ST.vimIdx=${i};render();">${p.n}</button>`).join('')}
+          </div>
+          <div class="hanja" style="border-left:4px solid var(--forest); margin-bottom:10px;">
+            <div class="serif" style="font-weight:700; color:var(--forest); margin-bottom:3px;">${curV.n}</div>
+            <p style="font-size:.84rem;">${curV.d}</p>
+          </div>
+          <div class="box detail-only" style="font-size:.82rem;">
+            <strong>• 동체대비:</strong> "중생이 아프므로 나도 아프다"<br>
+            <strong>• 천녀산화:</strong> 분별과 집착이 남아 있는 곳에만 꽃잎이 붙는다<br>
+            <strong>• 우레 같은 침묵:</strong> 말과 문자를 초월한 참된 불이법문(不二法門)
+          </div>
+        </div>`;
+      }
+
+      return archiveBanner + `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">소리로 마음을 맑히는 수행 (Web Speech API)</div>
+          <h2 class="serif" style="font-size:1.05rem; margin-bottom:10px;">11대 대표 진언 음성관</h2>
+          <div class="g2">${SUTRAS_QUICK.map(s => `
+            <div class="box">
+              <div class="eyebrow">${s.n}</div>
+              <div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:3px;">${s.mantra}</div>
+              <p style="font-size:.79rem; color:var(--ink2); margin-bottom:7px;">${s.mDesc}</p>
+              <button class="btn-o" onclick="speak('${s.mantra.replace(/'/g,"\\'")}')">🔊 진언 음성 듣기</button>
+            </div>`).join('')}</div>
+        </div>`;
+    }
+
+    /* --- 4단원: 세계 성지 & 불교 도감 --- */
+    function renderPhotoCard(id, badge, ico, title, sub, desc, tip, q) {
+      const custom = getCustomImg(id);
+      const safeT = title.replace(/'/g,"\\'"), safeD = (desc + (tip ? ' [순례 포인트] ' + tip : '')).replace(/'/g,"\\'"), safeQ = q.replace(/'/g,"\\'");
+      return `
+        <div class="box" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="photo-box" onclick="openLB('${badge}','${safeT}','${safeD}','${safeQ}','${id}','${ico}')">
+              ${custom ? `<img src="${custom}" alt="${title}" />` : `<div style="font-size:2.4rem; margin-bottom:5px;">${ico}</div><div class="serif" style="color:#F5E6C4; font-size:.88rem; font-weight:700;">${title}</div>`}
+              <span class="p-badge">${badge}</span>
+              <span class="p-zoom">확대 🔍</span>
+            </div>
+            <div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.93rem;">${title}</div>
+            ${sub ? `<div style="font-size:.74rem; color:var(--forest); font-weight:600; margin-bottom:5px;">${sub}</div>` : ''}
+            <p style="font-size:.81rem; color:var(--ink2); margin-bottom:6px;">${desc}</p>
+            ${tip ? `<div class="detail-only" style="font-size:.77rem; background:var(--gold-soft); padding:6px 8px; border-radius:6px; margin-bottom:8px;"><strong>🧭 순례 포인트:</strong> ${tip}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener" class="btn-o">구글 사진·지도 ↗</a>
+            <button class="btn-o" onclick="uploadImg('${id}')">📷 내 폰 사진</button>
+            ${custom ? `<button class="btn-o" onclick="resetImg('${id}')">초기화</button>` : ''}
+          </div>
+        </div>`;
+    }
+
+    function renderC4() {
+      if (ST.sub === 'sites') {
+        const cats = ['전체','인도·네팔','한국','일본','동남아','중국·티베트'];
+        const list = ST.siteFilter === '전체' ? SITES_18 : SITES_18.filter(x => x.c === ST.siteFilter);
+        return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">세계 불교 순례 가이드 (총 18대 성지·명찰)</div>
+          <h2 class="serif" style="font-size:1.05rem; margin-bottom:9px;">국가별 대표 불교 성지 · 명찰</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;">
+            ${cats.map(c => `<button class="chip ${ST.siteFilter===c?'active':''}" onclick="ST.siteFilter='${c}';render();">${c}</button>`).join('')}
+          </div>
+          <div class="g2">${list.map(s => renderPhotoCard(s.id, s.c, s.ico, s.n, s.sub, s.d, s.tip, s.q)).join('')}</div>
+        </div>`;
+      }
+      if (ST.sub === 'fudo') {
+        const custom = getCustomImg('fudo_main');
+        return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">밀교 대표 수호존 · 대일여래의 화신</div>
+          <h2 class="serif" style="font-size:1.06rem; margin-bottom:9px;">흑청색 부동명왕 (不動明王) & 5개국 신앙 비교</h2>
+          <div class="photo-box" style="height:220px;" onclick="openLB('부동명왕 존상','흑청색 부동명왕 좌상','오른손의 항마검으로 번뇌를 베고 왼손의 견삭으로 중생을 구제하는 대자비의 수호존입니다.','흑청색 부동명왕 좌상 불상','fudo_main','🔥')">
+            ${custom ? `<img src="${custom}" alt="부동명왕" />` : `<div style="font-size:3rem; margin-bottom:6px;">🔥</div><div class="serif" style="color:#F5E6C4; font-size:1rem; font-weight:700;">흑청색 부동명왕 좌상</div><div style="font-size:.75rem; color:#DDD3C3; margin-top:4px;">아래 버튼으로 내 폰의 부동명왕 사진을 등록해 영구 저장할 수 있습니다.</div>`}
+            <span class="p-badge">부동명왕</span><span class="p-zoom">확대 🔍</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:13px;">
+            <button class="btn-p" onclick="uploadImg('fudo_main')">📷 내 폰 사진 등록</button>
+            ${custom ? `<button class="btn-o" onclick="resetImg('fudo_main')">기본 복원</button>` : ''}
+            <a href="https://www.google.com/search?tbm=isch&q=%EB%B6%80%EB%8F%99%EB%AA%85%EC%99%95+%EC%A2%8C%EC%83%81" target="_blank" rel="noopener" class="btn-o">구글 실물 사진 ↗</a>
+          </div>
+          <div class="g2">${FUDO_5.map(f => `<div class="box"><div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">${f.c}</div><p style="font-size:.82rem;">${f.d}</p></div>`).join('')}</div>
+        </div>`;
+      }
+      if (ST.sub === 'mudra') {
+        const gs = ['전체','기본 7대','아미타 구품인','밀교 4대'];
+        const list = ST.mudraGroup === '전체' ? MUDRAS_20 : MUDRAS_20.filter(x => x.g === ST.mudraGroup);
+        return `
+        <div class="card c-gold">
+          <div class="eyebrow">손으로 짓는 깨달음의 언어 (3단계 따라하기)</div>
+          <h2 class="serif" style="font-size:1.05rem; margin-bottom:9px;">20종 불교 수인 (手印) 완전 도감</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;">
+            ${gs.map(g => `<button class="chip ${ST.mudraGroup===g?'active':''}" onclick="ST.mudraGroup='${g}';render();">${g}</button>`).join('')}
+          </div>
+          <div class="g2">${list.map(m => {
+            const custom = getCustomImg(m.id);
+            return `
+            <div class="box">
+              ${custom ? `<img src="${custom}" style="width:100%; height:130px; object-fit:cover; border-radius:6px; margin-bottom:7px;" />` : ''}
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <span class="serif" style="font-weight:700; color:var(--burgundy); font-size:.9rem;">${m.n}</span>
+                <span class="tag">${m.g}</span>
+              </div>
+              <div style="font-size:.77rem; color:var(--forest); font-weight:600; margin-bottom:6px;">의미: ${m.m}</div>
+              <ol style="padding-left:17px; font-size:.8rem; color:var(--ink2); margin-bottom:8px;">${m.s.map(st => `<li>${st}</li>`).join('')}</ol>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(m.q)}" target="_blank" rel="noopener" class="btn-o">구글 실물 사진 ↗</a>
+                <button class="btn-o" onclick="uploadImg('${m.id}')">📷 내 폰 사진</button>
+              </div>
+            </div>`;
+          }).join('')}</div>
+        </div>`;
+      }
+      if (ST.sub === 'statue') {
+        const sc = ['전체','와불','좌불','입상','반가사유상','마애불·대불'];
+        const list = ST.statueFilter === '전체' ? STATUES_8 : STATUES_8.filter(x => x.cat === ST.statueFilter);
+        return `
+        <div class="card c-forest">
+          <div class="eyebrow ey-f">자세·양식별 불상 도감 (8종)</div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:11px;">
+            ${sc.map(c => `<button class="chip ${ST.statueFilter===c?'active':''}" onclick="ST.statueFilter='${c}';render();">${c}</button>`).join('')}
+          </div>
+          <div class="g2">${list.map(s => renderPhotoCard(s.id, s.cat, s.ico, s.n, '', s.d, '', s.q)).join('')}</div>
+        </div>
+        <div class="card c-gold">
+          <div class="eyebrow">국가·종파별 승복(가사) 도감 (6종)</div>
+          <div class="g2">${ROBES_6.map(r => renderPhotoCard(r.id, '승복·가사', r.ico, r.n, '', r.d, '', r.q)).join('')}</div>
+        </div>`;
+      }
+      return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">동아시아·인도·티베트 성보</div>
+          <h2 class="serif" style="font-size:1.05rem; margin-bottom:10px;">국가별 대표 불교 유물 (8종)</h2>
+          <div class="g2">${RELICS_8.map(r => renderPhotoCard(r.id, r.c, r.ico, r.n, '', r.d, '', r.q)).join('')}</div>
+        </div>`;
+    }
+
+    /* --- 5단원: 상식 · 세계 철학 · AI 부처님 --- */
+    function renderC5() {
+      if (ST.sub === 'basics') return `
+        <div class="card c-forest">
+          <div class="eyebrow ey-f">불교의 역사와 핵심 철학</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:9px;">불교사 흐름 · 8대 철학 · 10대 제자</h2>
+          <div class="box">
+            <div style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">① 불교사 4단계 흐름</div>
+            <p style="font-size:.82rem;">초기불교(석가모니·아함경) → 부파불교(아비달마) → 대승불교(반야·법화·화엄·유마·대반열반경) → 밀교(대일경·진언종) 및 현대 재가불교(신뇨엔).</p>
+          </div>
+          <div class="box detail-only">
+            <div style="font-weight:700; color:var(--forest); margin-bottom:4px;">② 불교 8대 핵심 철학</div>
+            <p style="font-size:.82rem;">연기(상호의존) · 사성제(고집멸도) · 팔정도 · 삼법인(무상·무아·열반) · 공(空) · 중도 · 불성(佛性) · 보살사상(이타행).</p>
+          </div>
+          <div class="box detail-only">
+            <div style="font-weight:700; color:#8A6520; margin-bottom:4px;">③ 석가모니 10대 제자</div>
+            <p style="font-size:.81rem;">사리불(지혜제일) · 목건련(신통제일) · 마하가섭(두타제일) · 아난(다문제일) · 수보리(해공제일) · 부루나(설법제일) · 가전연(논의제일) · 아나율(천안제일) · 우바리(지계제일) · 라훌라(밀행제일).</p>
+          </div>
+        </div>`;
+
+      if (ST.sub === 'quantum') return `
+        <div class="card c-burg">
+          <div class="eyebrow ey-b">현대 물리학과의 놀라운 만남</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:9px;">반야심경 vs 양자역학 비교</h2>
+          <div class="g3">
+            <div class="box"><div class="serif" style="font-weight:700; color:var(--burgundy); margin-bottom:4px;">색즉시공 ↔ 입자-파동</div><p style="font-size:.81rem;">물질은 단단한 고정 덩어리가 아니라 에너지와 확률의 파동이라는 점에서 공(空) 사상과 통합니다.</p></div>
+            <div class="box"><div class="serif" style="font-weight:700; color:var(--forest); margin-bottom:4px;">연기법 ↔ 양자 얽힘</div><p style="font-size:.81rem;">멀리 떨어진 입자도 서로 연결되어 즉각 영향을 주고받듯 온 우주는 인드라망처럼 이어져 있습니다.</p></div>
+            <div class="box"><div class="serif" style="font-weight:700; color:#8A6520; margin-bottom:4px;">일체유심조 ↔ 관찰자 효과</div><p style="font-size:.81rem;">관찰하는 시선과 관계에 따라 현상이 드러난다는 점에서 마음의 작용을 강조하는 불교와 닮았습니다.</p></div>
+          </div>
+        </div>
+        <div class="card c-gold">
+          <div class="eyebrow">인류 지성의 대폭발</div>
+          <h2 class="serif" style="font-size:1.04rem; margin-bottom:9px;">축의 시대 세계 종교 · 철학 비교</h2>
+          <div class="g2">
+            <div class="box"><strong>🪷 불교 (석가모니):</strong> 연기·자비·불성을 통해 스스로 깨달아 고통에서 벗어남.</div>
+            <div class="box"><strong>📜 유교 (공자):</strong> 인(仁)과 예(禮)를 바탕으로 조화로운 가족·사회 윤리를 세움.</div>
+            <div class="box"><strong>☯️ 도교 (노자):</strong> 무위자연(無爲自然)의 도(道)에 따라 억지 없는 평온을 추구.</div>
+            <div class="box"><strong>🏛️ 그리스 (소크라테스):</strong> 이성적 대화와 "너 자신을 알라"는 자기 성찰을 강조.</div>
+            <div class="box"><strong>✝️ 기독교 (예수):</strong> 조건 없는 아가페 사랑과 이웃 용서를 통한 구원을 선포.</div>
+          </div>
+        </div>`;
+
+      if (ST.sub === 'ai') return `
+        <div class="card c-gold">
+          <div class="eyebrow">경전 지혜 상담 (Gemini API + 오프라인 지혜 엔진)</div>
+          <h2 class="serif" style="font-size:1.06rem; color:var(--burgundy); margin-bottom:8px;">AI 부처님과의 따뜻한 대화</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:9px;">
+            ${['가족과 다퉈 마음이 무거워요','건강과 노후가 불안합니다','화가 자꾸 나서 힘들어요','경제적으로 걱정이 많아요','일상에서 쉽게 하는 수행법은?'].map(p => `<button class="chip" onclick="sendAI('${p}')">${p}</button>`).join('')}
+          </div>
+          <div class="chat-box" id="chat-box">
+            ${ST.chat.map(m => `<div class="cmsg ${m.r}">${m.t}</div>`).join('')}
+          </div>
+          <div class="c-row">
+            <input id="ai-inp" class="c-inp" type="text" placeholder="고민이나 궁금한 불교 가르침을 편하게 적어보세요..." onkeydown="if(event.key==='Enter') sendAI();" />
+            <button class="btn-p" onclick="sendAI()">전송</button>
+          </div>
+        </div>`;
+
+      // 용어 사전 & 복습 퀴즈
+      const q = ST.dictQ.trim().toLowerCase();
+      const list = q ? DICT_32.filter(d => (d.w + d.d).toLowerCase().includes(q)) : DICT_32;
+      const quizHtml = ST.quizIdx >= QUIZ_10.length
+        ? `<div class="card c-forest" style="text-align:center;">
+            <div style="font-size:2.4rem; margin-bottom:6px;">🪷</div>
+            <h2 class="serif" style="color:var(--burgundy); margin-bottom:6px;">복습 퀴즈 완료!</h2>
+            <p style="font-size:.95rem; margin-bottom:12px;">총 ${QUIZ_10.length}문항 중 <strong>${ST.quizScore}문항</strong>을 맞히셨습니다.</p>
+            <button class="btn-p" onclick="ST.quizIdx=0;ST.quizScore=0;ST.quizAns=null;render();">다시 풀기</button>
+          </div>`
+        : (() => {
+            const qz = QUIZ_10[ST.quizIdx];
+            return `<div class="card c-burg">
+              <div class="eyebrow ey-b">복습 퀴즈 (${ST.quizIdx+1} / ${QUIZ_10.length})</div>
+              <h3 class="serif" style="font-size:.98rem; margin-bottom:11px;">${qz.q}</h3>
+              <div style="display:flex; flex-direction:column; gap:7px; margin-bottom:11px;">
+                ${qz.o.map((opt, i) => {
+                  let st = '';
+                  if (ST.quizAns !== null) {
+                    if (i === qz.a) st = 'background:var(--forest);color:#fff;border-color:var(--forest);';
+                    else if (i === ST.quizAns) st = 'background:var(--burgundy);color:#fff;border-color:var(--burgundy);';
+                  }
+                  return `<button class="btn-o" style="justify-content:flex-start; padding:10px 12px; ${st}" onclick="ansQuiz(${i})">${i+1}. ${opt}</button>`;
+                }).join('')}
+              </div>
+              ${ST.quizAns !== null ? `<div class="box" style="background:var(--gold-soft); font-size:.83rem;"><strong>${ST.quizAns===qz.a?'⭕ 정답입니다!':'❌ 아쉽네요.'}</strong> ${qz.e}</div><button class="btn-p" onclick="ST.quizIdx++;ST.quizAns=null;render();">다음 문제 →</button>` : ''}
+            </div>`;
+          })();
+
+      return quizHtml + `
+        <div class="card c-gold">
+          <div class="eyebrow">불교 핵심 용어 해설 사전 (32선)</div>
+          <input class="c-inp" style="width:100%; margin-bottom:10px;" type="text" value="${ST.dictQ}" placeholder="용어 검색 (예: 불성, 접심, 연기, 만다라, 회향)" oninput="ST.dictQ=this.value;render();" />
+          <div class="g2">${list.map(d => `<div class="box"><div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.88rem; margin-bottom:3px;">${d.w}</div><p style="font-size:.81rem; color:var(--ink2);">${d.d}</p></div>`).join('')}</div>
+        </div>`;
+    }
+
+    function ansQuiz(i) { if (ST.quizAns !== null) return; ST.quizAns = i; if (i === QUIZ_10[ST.quizIdx].a) ST.quizScore++; render(); }
+
+    /* =====================================================================
+       9. AI 부처님 (Gemini API + 오프라인 지혜 엔진)
+       ===================================================================== */
+    function offlineWisdom(q) {
+      if (/가족|남편|아내|자식|부모|다툼|서운/.test(q))
+        return '🌿 [유마경 · 문수사리문질품]\n"중생이 아프므로 나도 아프다"고 하셨습니다.\n가족은 가장 가깝기에 서로의 서운함이 크게 다가옵니다. 오늘만큼은 옳고 그름을 따지기보다 "당신도 많이 애쓰고 있구나"라고 한 번만 먼저 따뜻하게 안아주어 보세요.\n\n• 오늘의 작은 실천: 가족에게 "고마워요, 수고했어요" 한마디 먼저 건네기.';
+      if (/건강|병|아프|노후|불안|걱정|죽음/.test(q))
+        return '🪷 [반야심경 · 무공포]\n"마음에 걸림이 없으면 두려움도 없다(심무가애 무유공포)"고 하셨습니다.\n아직 오지 않은 내일의 걱정을 미리 끌어오면 오늘의 평안까지 빼앗깁니다. 깊게 숨을 들이마시고 내쉬며 지금 살아 숨 쉬는 이 순간에 감사해 보세요.\n\n• 오늘의 작은 실천: 3분간 천천히 호흡하며 "지금 이 순간 평안합니다" 되뇌기.';
+      if (/화|분노|짜증|미움|억울|원망/.test(q))
+        return '🔥 [법구경 · 쌍요품]\n"원한은 원한으로 결코 끝나지 않으며, 오직 자비만이 원한을 잠재운다"고 하셨습니다.\n화는 뜨거운 숯을 손에 쥐고 남에게 던지려는 것과 같아 내 손이 먼저 데입니다. 3초만 숨을 멈추고 그 화가 구름처럼 지나가도록 지켜보세요.\n\n• 오늘의 작은 실천: 화가 날 때 바로 말하지 않고 물 한 잔 마시며 10초 쉬어가기.';
+      if (/경제|돈|가난|재물|사업|직장/.test(q))
+        return '✨ [법구경 · 안락품]\n"만족할 줄 앎(지족)이 가장 큰 재산이다"라고 하셨습니다.\n물질의 부족함보다 남과 비교하는 마음이 우리를 더 힘들게 합니다. 지금 내 손에 쥔 작은 것들에 감사하며 정성껏 오늘의 일에 집중할 때 새로운 인연의 문이 열립니다.\n\n• 오늘의 작은 실천: 오늘 내가 이미 누리고 있는 고마운 것 세 가지 적어보기.';
+      if (/인간관계|친구|동료|외로|상처/.test(q))
+        return '🌸 [법화경 · 상불경보살품]\n"나는 당신들을 깊이 공경하며 가벼이 여기지 않습니다"라고 하셨습니다.\n관계의 상처는 상대가 내 뜻대로 되어주길 바라는 기대에서 옵니다. 상대를 바꾸려 하기보다 있는 그대로 존중할 때 마음이 한결 가벼워집니다.\n\n• 오늘의 작은 실천: 오늘 만나는 사람에게 먼저 밝은 미소로 인사 건네기.';
+      if (/수행|접심|기도|공부|어떻게/.test(q))
+        return '✨ [대반열반경 · 불성]\n"모든 중생에게는 본래 부처의 씨앗(불성)이 있다"고 하셨습니다.\n거창한 수행보다 일상 속 작은 친절(봉사), 기쁨을 나누는 말(환희), 내 마음을 비추어 보는 습관(접심)이 가장 큰 수행입니다.\n\n• 오늘의 작은 실천: 아침에 일어나 합장하며 오늘 만날 모든 이의 평안을 10초간 기원하기.';
+      return '🪷 [대반열반경 · 자등명 법등명]\n"자기 자신을 등불로 삼고 진리의 가르침을 등불로 삼으라"고 하셨습니다.\n지금 겪고 계신 어려움도 결국 마음을 더 넓고 단단하게 키우는 소중한 인연입니다. 스스로를 너무 다그치지 마시고, 오늘 할 수 있는 가장 작은 선행 하나부터 가볍게 시작해 보세요.\n\n• 오늘의 작은 실천: 잠들기 전 오늘 감사했던 일 한 가지 떠올리며 미소 짓기.';
+    }
+
+    async function sendAI(preset) {
+      const inp = document.getElementById('ai-inp');
+      const q = (preset || (inp ? inp.value : '')).trim();
+      if (!q) return;
+      if (inp) inp.value = '';
+      ST.chat.push({ r:'user', t:q });
+      ST.chat.push({ r:'bot', t:'🪷 경전의 지혜를 살펴보고 있습니다...' });
+      render();
+      const box = document.getElementById('chat-box'); if (box) box.scrollTop = box.scrollHeight;
+
+      let reply = '';
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: q }] }],
+        systemInstruction: { parts: [{ text: "당신은 대반열반경·반야심경·유마경·법구경 등 불교 경전의 지혜로 어르신과 현대인을 따뜻하게 위로하는 'AI 부처님'입니다. 반드시 1) 따뜻한 공감, 2) 실제 불교 경전 구절 인용 및 쉬운 풀이, 3) 오늘 바로 해볼 수 있는 작은 실천 1가지를 5~7문장 이내로 부드러운 한국어로 답하세요." }] }
+      };
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const res = await fetch(apiUrl, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+          if (res.ok) {
+            const data = await res.json();
+            reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (reply) break;
+          }
+        } catch {}
+        await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+      }
+
+      ST.chat[ST.chat.length - 1].t = reply || offlineWisdom(q);
+      render();
+      const box2 = document.getElementById('chat-box'); if (box2) box2.scrollTop = box2.scrollHeight;
+    }
+
+    /* 초기화 */
+    window.onload = () => {
+      document.getElementById('logo-slot').innerHTML = LOGO_SVG;
+      buildSearchIndex();
+      render();
+    };
+  </script>
+</body>
+</html>
