@@ -210,8 +210,9 @@
     .hall-row.gold .hall-go { background: #8F6B24; }
 
     /* 카드뉴스 타일 그리드 (3단원 11대 경전 & 4단원 고대·현대 철학) */
-    .cardnews-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 8px; }
+    .cardnews-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 8px; grid-auto-flow: dense; }
     body.mode-pc .cardnews-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .cn-detail { grid-column: 1 / -1; }
     .cn-tile {
       display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
       min-height: 112px; padding: 12px 13px; border-radius: var(--r-md);
@@ -425,8 +426,8 @@
     const CHAPTERS = [
       { id:'c1', ico:'🪷', short:'1.신뇨엔', title:'1단원 · 신뇨엔 (真如苑)', desc:'대반열반경과 진언종 다이고파 법맥을 현대 재가불교로 꽃피운 신뇨엔의 소개, 4대 접심, 연표, 현장 영상, 1분 설명서', subs:[{id:'intro',label:'소개 · 3대 강점'},{id:'sesshin',label:'4대 접심(接心)'},{id:'history',label:'연표 · 역사'},{id:'media',label:'현장 법요 영상'},{id:'script',label:'1분 설명 스크립트'}] },
       { id:'c2', ico:'🌿', short:'2.계보·밀교', title:'2단원 · 계보 · 밀교 · 수행법', desc:'인터랙티브 일본 불교 계보도, 신뇨엔의 위치 도식, 진언종·수험도(야마부시), 호마·사이토고마 현장 영상, 9대 종파 수행법 비교표', subs:[{id:'tree',label:'계보도 · 위치 도식'},{id:'shingon',label:'진언종 · 수험도'},{id:'goma',label:'호마 · 사이토고마'},{id:'sects',label:'9대 종파 수행법'}] },
-      { id:'c3', ico:'📜', short:'3.경전', title:'3단원 · 경전 안내 & 정독실 연동', desc:'11대 경전 카드뉴스를 누르면 전용 정독 아카이브(sutras.html)의 해당 경전으로 바로 입장합니다.', subs:[{id:'quick11',label:'11대 경전 카드뉴스'},{id:'nirv_vim',label:'대반열반경·유마경'},{id:'mantra11',label:'11대 진언 음성관'}] },
-      { id:'c5', ico:'✨', short:'4.상식·AI', title:'4단원 · 불교사 · 철학 · 세계 종교 · AI 부처님', desc:'불교사, 고대·현대 철학 관점의 불교, 10대 제자, 양자역학 비교, 세계 주요 종교·축의 시대, AI 부처님, 사전·퀴즈', subs:[{id:'history_bud',label:'불교사'},{id:'phil_comp',label:'고대·현대 철학'},{id:'disciples',label:'10대 제자'},{id:'quantum',label:'양자역학 비교'},{id:'religions',label:'세계 종교·축의시대'},{id:'ai',label:'AI 부처님'},{id:'dict_quiz',label:'사전 · 퀴즈'}] },
+      { id:'c3', ico:'📜', short:'3.경전', title:'3단원 · 경전 안내 & 정독실 연동', desc:'11대 경전 카드뉴스를 누르면 전용 정독 아카이브의 해당 경전으로 바로 입장합니다.', subs:[{id:'quick11',label:'11대 경전 카드뉴스'},{id:'nirv_vim',label:'대반열반경·유마경'},{id:'mantra11',label:'11대 진언 음성관'}] },
+      { id:'c5', ico:'✨', short:'4.상식·AI', title:'4단원 · 불교사 · 철학 · 세계 종교 · AI 부처님', desc:'불교사, 불교 8대 철학, 고대·현대 철학, 세계 종교, 축의 시대, 양자역학 비교, 10대 제자, AI 부처님, 사전·퀴즈', subs:[{id:'history_bud',label:'불교사'},{id:'phil_bud',label:'불교 8대 철학'},{id:'phil_comp',label:'고대·현대 철학'},{id:'religions',label:'세계 종교'},{id:'axial',label:'축의 시대'},{id:'quantum',label:'양자역학 비교'},{id:'disciples',label:'10대 제자'},{id:'ai',label:'AI 부처님'},{id:'dict_quiz',label:'사전 · 퀴즈'}] },
       { id:'c4', ico:'🏛️', short:'5.도감·성지', title:'5단원 · 5대 전시관 & 세계 성지·도감', desc:'5대 전문 전시관 로비, 세계 성지·명사찰 30선, 흑청색 부동명왕, 20종 수인, 불상 12종·승복 8종, 불교 유물 16종', subs:[{id:'halls',label:'5대 전시관 로비'},{id:'sites',label:'성지·명사찰 30선'},{id:'fudo',label:'흑청색 부동명왕'},{id:'mudra',label:'20종 수인 도감'},{id:'statue',label:'불상 12종 · 승복 8종'},{id:'relic',label:'불교 유물 16종'}] }
     ];
 
@@ -766,7 +767,7 @@
       treeKey: 'shinnyo', posKey: 'center',
       nirvIdx: 0, vimIdx: 0,
       siteFilter: '전체', mudraGroup: '전체', statueFilter: '전체', relicFilter: '전체',
-      discIdx: 0, qTab: 'similar', axialIdx: 0, philOpenId: 'pc1', relIdx: 0,
+      discIdx: 0, qTab: 'similar', axialIdx: 0, philOpenId: '', relIdx: 0,
       dictQ: '', quizIdx: 0, quizScore: 0, quizAns: null,
       chat: [{ r:'bot', t:'나무아미타불, 반갑습니다. 🪷\n저는 경전의 지혜를 바탕으로 이야기를 나누는 AI 부처님입니다.\n\n가족·건강·분노·불안·경제·인간관계·수행 등 무엇이든 편하게 털어놓아 보세요.' }]
     };
@@ -829,7 +830,7 @@
           <div style="font-size:.73rem; color:#F5E6C4; font-weight:700; letter-spacing:.04em; margin-bottom:4px;">${h.num} 전문 전시관 바로가기</div>
           <h2 class="serif" style="font-size:1.1rem; margin-bottom:5px; color:#FFF8E7;">${h.title}</h2>
           <p style="font-size:.81rem; color:rgba(253,251,247,.9); line-height:1.65;">${customNote || h.desc}</p>
-          <a href="${h.file}" class="archive-btn" onclick="return openHall(event, '${h.file}', '${h.num} · ${h.title}')">${h.num} 입장하기 (${h.file}) →</a>
+          <a href="${h.file}" class="archive-btn" onclick="return openHall(event, '${h.file}', '${h.num} · ${h.title}')">${h.num} 입장하기 →</a>
         </div>`;
     }
 
@@ -1014,7 +1015,7 @@
     /* 통합 검색 */
     const SEARCH_IDX = [];
     function buildSearchIndex() {
-      HALLS_5.forEach(h => SEARCH_IDX.push({ tag:h.num, t:h.title + ' (' + h.file + ')', ch:h.ch, sub:h.sub }));
+      HALLS_5.forEach(h => SEARCH_IDX.push({ tag:h.num, t:h.title, ch:h.ch, sub:h.sub }));
       CHAPTERS.forEach(c => c.subs.forEach(s => SEARCH_IDX.push({ tag:c.short, t:s.label, ch:c.id, sub:s.id })));
       SUTRAS_QUICK.forEach(s => SEARCH_IDX.push({ tag:'11대 경전', t:s.n, ch:'c3', sub:'quick11' }));
       SITES_30.forEach(s => SEARCH_IDX.push({ tag:'성지·명사찰', t:s.n+' ('+s.c+')', ch:'c4', sub:'sites', act:()=>{ ST.siteFilter=s.c; } }));
@@ -1028,7 +1029,7 @@
       QUANTUM_DATA.diff.forEach(q => SEARCH_IDX.push({ tag:'양자역학·다른점', t:q.t, ch:'c5', sub:'quantum', act:()=>{ ST.qTab='diff'; } }));
       QUANTUM_DATA.myths.forEach(q => SEARCH_IDX.push({ tag:'양자역학·오해팩트체크', t:q.t, ch:'c5', sub:'quantum', act:()=>{ ST.qTab='myths'; } }));
       WORLD_RELIGIONS.forEach((r, idx) => SEARCH_IDX.push({ tag:'세계 종교', t:r.name, ch:'c5', sub:'religions', act:()=>{ ST.relIdx=idx; } }));
-      AXIAL_RELIGIONS.forEach((a, idx) => SEARCH_IDX.push({ tag:'축의 시대', t:a.name+' ('+a.era+')', ch:'c5', sub:'religions', act:()=>{ ST.axialIdx=idx; } }));
+      AXIAL_RELIGIONS.forEach((a, idx) => SEARCH_IDX.push({ tag:'축의 시대', t:a.name+' ('+a.era+')', ch:'c5', sub:'axial', act:()=>{ ST.axialIdx=idx; } }));
       DICT_32.forEach(d => SEARCH_IDX.push({ tag:'용어사전', t:d.w, ch:'c5', sub:'dict_quiz', act:()=>{ ST.dictQ=d.w.split(' ')[0]; } }));
     }
     function onSearch(v) {
@@ -1173,33 +1174,51 @@
         return `
         <div class="card c-burg">
           <div class="eyebrow ey-b">인터랙티브 계보도 (각 박스를 눌러 상세 확인)</div>
-          <h2 class="serif" style="font-size:1.04rem; margin-bottom:9px;">인도 불교에서 신뇨엔까지 정통 법맥 계보도</h2>
-          <div class="svg-box">
-            <svg viewBox="0 0 600 320" width="100%" style="max-width:580px; margin:0 auto;">
-              <g stroke="#B58E43" stroke-width="2" fill="none">
-                <line x1="300" y1="42" x2="300" y2="72"/>
-                <line x1="300" y1="108" x2="180" y2="142"/>
-                <line x1="300" y1="108" x2="430" y2="142"/>
-                <line x1="180" y1="178" x2="110" y2="212"/>
-                <line x1="180" y1="178" x2="265" y2="212"/>
-                <line x1="180" y1="178" x2="420" y2="212"/>
-                <line x1="110" y1="248" x2="300" y2="274"/>
-                <line x1="420" y1="248" x2="300" y2="274"/>
+          <h2 class="serif" style="font-size:1.08rem; margin-bottom:10px;">인도 불교에서 신뇨엔까지 정통 법맥 계보도</h2>
+          <div class="svg-box" style="padding:14px 10px;">
+            <svg viewBox="0 0 760 484" width="100%" style="max-width:760px; height:auto; margin:0 auto; display:block;">
+              <defs>
+                <linearGradient id="shinnyoGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6B1F22"/>
+                  <stop offset="100%" stop-color="#361012"/>
+                </linearGradient>
+                <filter id="nodeShadow" x="-6%" y="-10%" width="112%" height="128%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E1B18" flood-opacity="0.16"/>
+                </filter>
+              </defs>
+              <!-- 깔끔한 직각 조직도형 황금 연결선 -->
+              <g stroke="#B58E43" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <path d="M 380 70 V 98"/>
+                <path d="M 380 156 V 175 H 210 V 194"/>
+                <path d="M 380 175 H 570 V 194"/>
+                <path d="M 210 252 V 274 H 135 V 296"/>
+                <path d="M 210 274 H 370 V 296"/>
+                <path d="M 210 274 H 615 V 296"/>
+                <path d="M 135 354 V 380 H 380 V 404"/>
+                <path d="M 615 354 V 380 H 380"/>
               </g>
               ${[
-                ['india',200,8,200,34,'인도 불교 (석가모니)','#1B3A2F'],
-                ['tang',200,72,200,36,'당밀 (장안 청룡사·혜과)','#4A433C'],
-                ['kukai',90,142,180,36,'구카이 · 진언종 (동밀)','#5B1A1C'],
-                ['saicho',340,142,180,36,'사이초 · 천태종 (태밀)','#786F65'],
-                ['kogi',20,212,175,36,'고의진언종 (다이고파)','#5B1A1C'],
-                ['shingi',205,212,135,36,'신의진언종','#786F65'],
-                ['shugendo',350,212,155,36,'수험도 (야마부시)','#1B3A2F'],
-                ['shinnyo',185,274,230,38,'★ 신뇨엔 (真如苑)','#B58E43']
-              ].map(n => `
-                <g class="svg-node" onclick="ST.treeKey='${n[0]}';render();">
-                  <rect x="${n[1]}" y="${n[2]}" width="${n[3]}" height="${n[4]}" rx="7" fill="${ST.treeKey===n[0]?'#270F11':n[6]}" stroke="${ST.treeKey===n[0]?'#FFF4C2':'#DDD3C3'}" stroke-width="${ST.treeKey===n[0]?2.5:1}"/>
-                  <text x="${n[1]+n[3]/2}" y="${n[2]+n[4]/2+4}" fill="#FDFBF7" font-size="11.5" font-weight="700" text-anchor="middle">${n[5]}</text>
-                </g>`).join('')}
+                ['india',220,12,320,58,'인도 불교 (석가모니)','BC 5세기 · 연기법 · 대반열반경','#1B3A2F'],
+                ['tang',220,98,320,58,'당밀 (장안 청룡사 · 혜과)','8세기 · 태장계·금강계 밀교 집대성','#4A433C'],
+                ['kukai',65,194,290,58,'구카이 · 진언종 (동밀)','806년 · 고야산 · 즉신성불','#5B1A1C'],
+                ['saicho',435,194,270,58,'사이초 · 천태종 (태밀)','805년 · 히에이산 엔랴쿠지','#786F65'],
+                ['kogi',20,296,230,58,'고의진언종 (다이고파)','교토 다이고지 · 삼보원류','#5B1A1C'],
+                ['shingi',265,296,210,58,'신의진언종','네고로지 · 교학 발전','#786F65'],
+                ['shugendo',490,296,250,58,'수험도 (야마부시)','당산파 · 산악 수행·사이토고마','#1B3A2F'],
+                ['shinnyo',195,404,370,64,'★ 신뇨엔 (真如苑)','1936년~현재 · 대반열반경 + 다이고파 재가밀교','url(#shinnyoGrad)']
+              ].map(n => {
+                const isSel = ST.treeKey === n[0];
+                const isMain = n[0] === 'shinnyo';
+                return `
+                <g class="svg-node" filter="url(#nodeShadow)" onclick="ST.treeKey='${n[0]}';render();">
+                  <rect x="${n[1]}" y="${n[2]}" width="${n[3]}" height="${n[4]}" rx="11"
+                    fill="${isSel ? '#230D0E' : n[7]}"
+                    stroke="${isSel ? '#FFF4C2' : (isMain ? '#DFB968' : '#DDD3C3')}"
+                    stroke-width="${isSel ? 3 : (isMain ? 2.4 : 1.2)}"/>
+                  <text x="${n[1]+n[3]/2}" y="${n[2]+(isMain?27:25)}" fill="${isMain||isSel ? '#FFF4C2' : '#FDFBF7'}" font-size="${isMain?16.5:15}" font-weight="700" text-anchor="middle">${n[5]}</text>
+                  <text x="${n[1]+n[3]/2}" y="${n[2]+(isMain?49:46)}" fill="rgba(246,242,234,0.88)" font-size="11.5" font-weight="500" text-anchor="middle">${n[6]}</text>
+                </g>`;
+              }).join('')}
             </svg>
           </div>
           <div class="box" style="border-left:4px solid var(--burgundy);">
@@ -1211,28 +1230,28 @@
 
         <div class="card c-gold">
           <div class="eyebrow">3원 통합 구조 (각 영역을 눌러 상세 확인)</div>
-          <h2 class="serif" style="font-size:1.04rem; margin-bottom:9px;">신뇨엔의 위치 도식 (현교 · 밀교 · 재가생활)</h2>
-          <div class="svg-box">
-            <svg viewBox="0 0 420 270" width="100%" style="max-width:400px; margin:0 auto;">
+          <h2 class="serif" style="font-size:1.08rem; margin-bottom:10px;">신뇨엔의 위치 도식 (현교 · 밀교 · 재가생활)</h2>
+          <div class="svg-box" style="padding:14px 10px;">
+            <svg viewBox="0 0 540 360" width="100%" style="max-width:540px; height:auto; margin:0 auto; display:block;">
               <g class="svg-node" onclick="ST.posKey='exoteric';render();">
-                <circle cx="150" cy="110" r="82" fill="rgba(27,58,47,0.22)" stroke="#1B3A2F" stroke-width="2"/>
-                <text x="115" y="95" font-size="12" font-weight="700" fill="#1B3A2F" text-anchor="middle">현교 (教)</text>
-                <text x="115" y="112" font-size="10" fill="#1B3A2F" text-anchor="middle">대반열반경</text>
+                <circle cx="195" cy="135" r="108" fill="rgba(27,58,47,0.18)" stroke="#1B3A2F" stroke-width="${ST.posKey==='exoteric'?3.5:2}"/>
+                <text x="150" y="118" font-size="16" font-weight="700" fill="#1B3A2F" text-anchor="middle">현교 (教)</text>
+                <text x="150" y="140" font-size="13" font-weight="600" fill="#1B3A2F" text-anchor="middle">대반열반경</text>
               </g>
               <g class="svg-node" onclick="ST.posKey='esoteric';render();">
-                <circle cx="270" cy="110" r="82" fill="rgba(91,26,28,0.2)" stroke="#5B1A1C" stroke-width="2"/>
-                <text x="305" y="95" font-size="12" font-weight="700" fill="#5B1A1C" text-anchor="middle">밀교 (行)</text>
-                <text x="305" y="112" font-size="10" fill="#5B1A1C" text-anchor="middle">진언종 다이고파</text>
+                <circle cx="345" cy="135" r="108" fill="rgba(91,26,28,0.16)" stroke="#5B1A1C" stroke-width="${ST.posKey==='esoteric'?3.5:2}"/>
+                <text x="390" y="118" font-size="16" font-weight="700" fill="#5B1A1C" text-anchor="middle">밀교 (行)</text>
+                <text x="390" y="140" font-size="13" font-weight="600" fill="#5B1A1C" text-anchor="middle">진언종 다이고파</text>
               </g>
               <g class="svg-node" onclick="ST.posKey='lay';render();">
-                <circle cx="210" cy="182" r="78" fill="rgba(181,142,67,0.22)" stroke="#B58E43" stroke-width="2"/>
-                <text x="210" y="218" font-size="12" font-weight="700" fill="#8A6520" text-anchor="middle">재가생활 (實踐)</text>
-                <text x="210" y="234" font-size="10" fill="#8A6520" text-anchor="middle">유마거사 정신</text>
+                <circle cx="270" cy="236" r="108" fill="rgba(181,142,67,0.18)" stroke="#B58E43" stroke-width="${ST.posKey==='lay'?3.5:2}"/>
+                <text x="270" y="282" font-size="16" font-weight="700" fill="#8A6520" text-anchor="middle">재가생활 (實踐)</text>
+                <text x="270" y="304" font-size="13" font-weight="600" fill="#8A6520" text-anchor="middle">유마거사 · 이타행</text>
               </g>
               <g class="svg-node" onclick="ST.posKey='center';render();">
-                <circle cx="210" cy="134" r="36" fill="#5B1A1C" stroke="#FFF4C2" stroke-width="2.5"/>
-                <text x="210" y="131" font-size="11.5" font-weight="700" fill="#FFF4C2" text-anchor="middle">★ 신뇨엔</text>
-                <text x="210" y="146" font-size="9.5" fill="#F6F2EA" text-anchor="middle">현대 융합</text>
+                <circle cx="270" cy="172" r="50" fill="#5B1A1C" stroke="#FFF4C2" stroke-width="${ST.posKey==='center'?3.5:2.5}"/>
+                <text x="270" y="168" font-size="15.5" font-weight="700" fill="#FFF4C2" text-anchor="middle">★ 신뇨엔</text>
+                <text x="270" y="189" font-size="12" fill="#F6F2EA" text-anchor="middle">현대 융합</text>
               </g>
             </svg>
           </div>
@@ -1304,11 +1323,11 @@
         </div>`;
     }
 
-    /* --- 3단원: 경전 (카드뉴스 클릭 시 sutras.html 해당 경전으로 직통 이동) --- */
+    /* --- 3단원: 경전 (카드뉴스 클릭 시 전용 정독실 해당 경전으로 직통 이동) --- */
     function renderC3() {
       if (ST.sub === 'quick11') return `
         <div class="card c-burg">
-          <div class="eyebrow ey-b">원하는 경전 카드를 누르면 전용 정독실(sutras.html) 해당 경전으로 바로 이동합니다</div>
+          <div class="eyebrow ey-b">원하는 경전 카드를 누르면 전용 정독실의 해당 경전으로 바로 이동합니다</div>
           <h2 class="serif" style="font-size:1.06rem; color:var(--burgundy); margin-bottom:4px;">불교 11대 경전 카드뉴스 · 정독실 직통 입장</h2>
           <div class="cardnews-grid">
             ${SUTRAS_QUICK.map((s, idx) => {
@@ -1520,12 +1539,10 @@
           ].map(r => `<div class="box"><div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.9rem; margin-bottom:3px;">${r[0]}</div><p style="font-size:.82rem; color:var(--ink2);">${r[1]}</p></div>`).join('')}
         </div>`;
 
-      if (ST.sub === 'phil_comp') {
-        const activePhil = PHIL_COMPARE.find(p => p.id === ST.philOpenId) || PHIL_COMPARE[0];
-        return renderHallBanner('h5', '불교 8대 핵심 철학, 반야심경 vs 양자역학 팩트체크, 명상과 현대 뇌과학, 축의 시대 6대 종교를 전용 비교관에서 탐구하세요.') + `
+      if (ST.sub === 'phil_bud') return renderHallBanner('h5', '불교 8대 핵심 철학 강좌, 반야심경 vs 양자역학 팩트체크, 명상과 현대 뇌과학, 축의 시대 6대 종교를 제5전시관에서 깊이 탐구하세요.') + `
         <div class="card c-forest">
           <div class="eyebrow ey-f">불교 철학의 뼈대</div>
-          <h2 class="serif" style="font-size:1.04rem; margin-bottom:8px;">불교 8대 핵심 철학 요약</h2>
+          <h2 class="serif" style="font-size:1.05rem; margin-bottom:9px;">불교 8대 핵심 철학 요약</h2>
           <div class="g2">
             <div class="box"><strong>1. 연기법:</strong> 모든 존재는 원인과 조건으로 연결되어 서로 의지함</div>
             <div class="box"><strong>2. 사성제·팔정도:</strong> 괴로움의 원인을 진단하고 바른 삶으로 치유</div>
@@ -1536,34 +1553,42 @@
             <div class="box"><strong>7. 불성(대반열반경):</strong> 모든 생명 안에 본래 부처의 씨앗이 있음</div>
             <div class="box"><strong>8. 보살·육바라밀:</strong> 남을 돕는 이타행 속에서 나와 세상이 함께 깨달음</div>
           </div>
-        </div>
+        </div>`;
 
+      if (ST.sub === 'phil_comp') {
+        return `
         <div class="card c-burg">
-          <div class="eyebrow ey-b">카드를 눌러 서양 고대·현대 철학과 불교의 만남을 확인하세요</div>
+          <div class="eyebrow ey-b">철학자 카드를 누르면 바로 아래에 불교 철학과의 비교 해설이 펼쳐집니다</div>
           <h2 class="serif" style="font-size:1.06rem; color:var(--burgundy); margin-bottom:4px;">고대 · 현대 철학 관점에서 본 불교 철학 (8인 비교)</h2>
-          <div class="cardnews-grid" style="margin-bottom:12px;">
-            ${PHIL_COMPARE.map(p => `
-              <button type="button" class="cn-tile ${ST.philOpenId===p.id?'active':''}" onclick="ST.philOpenId='${p.id}';render();">
-                <div class="cn-top">
-                  <span class="cn-num">${p.era}</span>
-                  <span class="cn-arrow">${ST.philOpenId===p.id?'선택됨':'보기'}</span>
-                </div>
-                <div class="cn-title serif">${p.name.split(' · ')[0]}</div>
-                <div class="cn-kw">${p.kw}</div>
-              </button>`).join('')}
-          </div>
-          <div class="hanja" style="border-left:4px solid var(--burgundy);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-              <span class="serif" style="font-weight:700; font-size:1rem; color:var(--burgundy);">${activePhil.name}</span>
-              <span class="tag">${activePhil.era}</span>
-            </div>
-            <div style="background:var(--forest-soft); border-radius:7px; padding:9px 11px; font-size:.82rem; margin-bottom:7px;">
-              <strong style="color:var(--forest);">🤝 불교 철학과 맞닿는 점:</strong> ${activePhil.same}
-            </div>
-            <div style="background:var(--burgundy-soft); border-radius:7px; padding:9px 11px; font-size:.82rem; margin-bottom:9px;">
-              <strong style="color:var(--burgundy);">⚖️ 불교 철학만의 고유한 깊이:</strong> ${activePhil.diff}
-            </div>
-            <button class="btn-p" onclick="speakPhil('${activePhil.id}')">🔊 철학 비교 듣기</button>
+          <div class="cardnews-grid">
+            ${PHIL_COMPARE.map(p => {
+              const isOpen = ST.philOpenId === p.id;
+              return `
+                <button type="button" class="cn-tile ${isOpen ? 'active' : ''}" onclick="ST.philOpenId=(ST.philOpenId==='${p.id}'?'':'${p.id}');render();">
+                  <div class="cn-top">
+                    <span class="cn-num">${p.era}</span>
+                    <span class="cn-arrow">${isOpen ? '닫기' : '보기'}</span>
+                  </div>
+                  <div class="cn-title serif">${p.name.split(' · ')[0]}</div>
+                  <div class="cn-kw">${p.kw}</div>
+                </button>${isOpen ? `
+                <div class="hanja cn-detail" style="border-left:4px solid var(--burgundy);">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                    <span class="serif" style="font-weight:700; font-size:1rem; color:var(--burgundy);">${p.name}</span>
+                    <div style="display:flex; gap:5px; align-items:center;">
+                      <span class="tag">${p.era}</span>
+                      <button type="button" class="btn-o" onclick="ST.philOpenId='';render();">닫기</button>
+                    </div>
+                  </div>
+                  <div style="background:var(--forest-soft); border-radius:7px; padding:9px 11px; font-size:.82rem; margin-bottom:7px;">
+                    <strong style="color:var(--forest);">🤝 불교 철학과 맞닿는 점:</strong> ${p.same}
+                  </div>
+                  <div style="background:var(--burgundy-soft); border-radius:7px; padding:9px 11px; font-size:.82rem; margin-bottom:9px;">
+                    <strong style="color:var(--burgundy);">⚖️ 불교 철학만의 고유한 깊이:</strong> ${p.diff}
+                  </div>
+                  <button type="button" class="btn-p" onclick="speakPhil('${p.id}')">🔊 철학 비교 듣기</button>
+                </div>` : ''}`;
+            }).join('')}
           </div>
         </div>`;
       }
@@ -1632,7 +1657,6 @@
 
       if (ST.sub === 'religions') {
         const curRel = WORLD_RELIGIONS[ST.relIdx] || WORLD_RELIGIONS[0];
-        const curAx = AXIAL_RELIGIONS[ST.axialIdx] || AXIAL_RELIGIONS[0];
         return `
         <div class="card c-burg">
           <div class="eyebrow ey-b">세계 주요 6대 종교 종류 · 역사 · 불교(신뇨엔)와의 비교</div>
@@ -1665,10 +1689,20 @@
             </div>
             <button class="btn-p" onclick="speakWorldRel(${ST.relIdx})">🔊 종교 비교 듣기</button>
           </div>
+        </div>`;
+      }
+
+      if (ST.sub === 'axial') {
+        const curAx = AXIAL_RELIGIONS[ST.axialIdx] || AXIAL_RELIGIONS[0];
+        return `
+        <div class="card c-forest">
+          <div class="eyebrow ey-f">인류 정신사의 결정적 전환점</div>
+          <h2 class="serif" style="font-size:1.06rem; color:var(--burgundy); margin-bottom:6px;">축의 시대(Axial Age)란 무엇인가?</h2>
+          <p style="font-size:.84rem; color:var(--ink); line-height:1.78;">독일 철학자 <strong>칼 야스퍼스(Karl Jaspers)</strong>가 제안한 역사 개념으로, <strong>기원전 800년~기원전 200년 사이</strong> 인도·중국·그리스·중동에서 서로 교류가 없었는데도 인류의 위대한 사상과 종교가 동시다발적으로 폭발한 시기를 뜻합니다. 이전까지 신화·제사·왕의 권위에만 의지하던 인류가 비로소 <em>"나는 누구인가, 어떻게 선하게 살 것인가"</em>를 스스로 성찰하기 시작했으며, 오늘날 세계 문명을 떠받치는 정신적 축(기둥)이 바로 이때 세워졌습니다.</p>
         </div>
 
         <div class="card c-gold">
-          <div class="eyebrow">칼 야스퍼스의 ‘축의 시대(Axial Age)’ · BC 8~2세기 인류 지성의 대폭발</div>
+          <div class="eyebrow">기원전 8~2세기 인류 지성의 대폭발 · 각 사상을 눌러 확인</div>
           <h2 class="serif" style="font-size:1.08rem; color:var(--burgundy); margin-bottom:8px;">축의 시대 6대 종교 · 철학 탄생 일화</h2>
           <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;">
             ${AXIAL_RELIGIONS.map((a, i) => `<button class="chip ${ST.axialIdx===i?'active':''}" onclick="ST.axialIdx=${i};render();">${a.name.split(' (')[0]}</button>`).join('')}

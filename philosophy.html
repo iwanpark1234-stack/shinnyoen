@@ -293,8 +293,8 @@
     }
     .chip.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 700; }
 
-    /* 가로 타일 카드 그리드 + 선택 항목 전체폭 펼침 */
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; align-items: stretch; }
+    /* 가로 타일 카드 그리드 + 선택 항목 바로 아랫줄 전체폭 펼침 */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; align-items: stretch; grid-auto-flow: dense; }
     .p-card {
       background: var(--card);
       border: 1px solid var(--border-strong);
@@ -1206,7 +1206,6 @@
     }
 
     function renderTileGrid(kind, list, cardToneClass) {
-      const activeItem = list.find(x => ST.openIds[x.id]);
       const tone = cardToneClass || '';
       const tiles = list.map((x, idx) => {
         const fav = ST.favs.includes(x.id);
@@ -1231,9 +1230,9 @@
               <div class="c-title serif">${label}</div>
               ${kw ? `<div class="tile-kw">${kw}</div>` : ''}
             </div>
-          </article>`;
+          </article>${open ? renderDetailPanel(kind, x) : ''}`;
       }).join('');
-      return `<div class="grid">${tiles}${activeItem ? renderDetailPanel(kind, activeItem) : ''}</div>`;
+      return `<div class="grid">${tiles}</div>`;
     }
 
     function renderMain() {
