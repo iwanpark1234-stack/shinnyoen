@@ -182,6 +182,18 @@
     }
     .archive-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
+    /* 통합 학습 구조도 관문 스타일 */
+    .lmap-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 10px 14px; margin-top: 8px;
+      border-radius: var(--r-md);
+      background: var(--card); color: var(--burgundy);
+      border: 1.5px solid var(--gold);
+      font-size: .86rem; font-weight: 700;
+      transition: background .15s, color .15s;
+    }
+    .lmap-btn:hover { background: var(--gold-soft); }
+
     /* 5대 전문 전시관 로비 — 콤팩트 박물관 안내판 리스트 */
     .hall-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .hall-row {
@@ -883,6 +895,10 @@
       return openHall(e, target, name || '제1전시관 · 11대 경전 정독 아카이브');
     }
 
+    function openLearningMap(e) {
+      return openHall(e, 'learning_map.html', '통합 학습관 · 5대 개념 구조도');
+    }
+
     function renderHallBanner(hallId, customNote) {
       const h = HALLS_5.find(x => x.id === hallId);
       if (!h) return '';
@@ -1125,7 +1141,8 @@
         `<div class="eyebrow" style="padding:0 10px 8px;">5대 대단원 목차</div>` +
         CHAPTERS.map(c => `<button class="side-btn ${ST.ch===c.id?'active':''}" onclick="nav('${c.id}')"><span>${c.ico}</span><span>${c.short}</span></button>`).join('') +
         `<div class="gold-hr"></div>
-         <div class="eyebrow ey-f" style="padding:0 10px 6px;">5대 전문 전시관 바로가기</div>` +
+         <a href="learning_map.html" class="side-hall-btn" style="border-color:var(--gold); color:var(--burgundy);" onclick="return openLearningMap(event)"><span>통합 학습관 · 5대 구조도</span><span>↗</span></a>
+         <div class="eyebrow ey-f" style="padding:6px 10px 6px;">5대 전문 전시관 바로가기</div>` +
         HALLS_5.map(h => `<a href="${h.file}" class="side-hall-btn" onclick="return openHall(event, '${h.file}', '${h.num} · ${h.title}')"><span>${h.num} · ${h.title.split(' · ')[0]}</span><span>↗</span></a>`).join('');
       document.getElementById('bnav').innerHTML = CHAPTERS.map(c =>
         `<button class="btab ${ST.ch===c.id?'active':''}" onclick="nav('${c.id}')"><span class="btab-ico">${c.ico}</span><span>${c.short}</span></button>`
@@ -1174,6 +1191,7 @@
             <div class="box"><div class="eyebrow ey-b">강점 ② 접심(마음의 거울)</div><p style="font-size:.81rem;">혼자 고민하지 않고 영능자라는 마음의 거울을 통해 자신의 습관과 과제를 맑게 비추어 봅니다.</p></div>
             <div class="box"><div class="eyebrow">강점 ③ 3대 이타 실천</div><p style="font-size:.81rem;"><strong>환희(기쁨 나눔) · 보시(나눔) · 봉사(청소·이웃 돕기)</strong>를 통해 삶을 직접 변화시킵니다.</p></div>
           </div>
+          <a href="learning_map.html" class="lmap-btn" onclick="return openLearningMap(event)">통합 학습관 · 5대 인터랙티브 개념 구조도 입장 →</a>
         </div>`;
       if (ST.sub === 'easy_map') {
         const nd = EASY_SHINNYO_NODES[ST.easyKey] || EASY_SHINNYO_NODES.root;
@@ -1182,7 +1200,10 @@
         const nextKey = curIdx < EASY_SHINNYO_ORDER.length - 1 ? EASY_SHINNYO_ORDER[curIdx + 1] : '';
         return `
         <div class="card c-burg">
-          <div class="eyebrow ey-b">인터랙티브 구조도 (각 박스를 누르면 상세 해설 · 비유 · Q&A가 펼쳐집니다)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <div class="eyebrow ey-b" style="margin:0;">인터랙티브 구조도 (각 박스를 누르면 상세 해설 · 비유 · Q&amp;A가 펼쳐집니다)</div>
+            <a href="learning_map.html" class="btn-o" onclick="return openLearningMap(event)">전체 5대 구조도 관문 ↗</a>
+          </div>
           <h2 class="serif" style="font-size:1.08rem; margin-bottom:10px;">쉽게 이해하는 신뇨엔 — 한눈에 보는 구조와 원리</h2>
           <div class="svg-box" style="padding:14px 10px;">
             <svg viewBox="0 0 760 448" width="100%" style="max-width:760px; height:auto; margin:0 auto; display:block;">
@@ -1584,6 +1605,7 @@
           <div class="eyebrow">신뇨엔 불교 평생교육원 · 전문 전시관 안내판</div>
           <h2 class="serif" style="font-size:1.06rem; color:var(--burgundy); margin-bottom:3px;">5대 전문 전시관 바로가기</h2>
           <p style="font-size:.8rem; color:var(--ink2); margin-bottom:4px;">각 전시관을 누르면 방대한 원문·성지 순례·불교 미술·인물 열전·현대과학 아카이브로 바로 이동합니다.</p>
+          <a href="learning_map.html" class="lmap-btn" style="margin-top:6px; margin-bottom:8px;" onclick="return openLearningMap(event)">통합 학습관 · 5대 인터랙티브 개념 구조도(36단계) 바로 열기 →</a>
           <div class="hall-list">
             ${HALLS_5.map(h => `
               <a href="${h.file}" class="hall-row ${h.tone}" onclick="return openHall(event, '${h.file}', '${h.num} · ${h.title}')">
