@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>불교 미술 · 도상 · 수인 · 만다라 디지털 박물관 — 신뇨엔 불교 평생교육원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       국립중앙박물관 & 교토 선(禪) 아카이브 디자인 시스템
+       제3전시관 · 불교 미술 · 도상 · 수인 · 만다라 디지털 박물관
+       ===================================================================== */
+    :root {
+      --bg: #F6F2EA;
+      --card: #FDFBF7;
+      --panel: #EFE9DE;
+      --subtle: #E6DDD0;
+      --burgundy: #5B1A1C;
+      --burgundy-soft: #F6EAEA;
+      --forest: #1B3A2F;
+      --forest-soft: #E8F0EC;
+      --gold: #B58E43;
+      --gold-soft: #FAF2E1;
+      --ink: #1E1B18;
+      --ink2: #4A433C;
+      --muted: #786F65;
+      --border: #DDD3C3;
+      --border-strong: #C9BBA5;
+      --shadow: 0 2px 14px rgba(30, 27, 24, 0.06);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E4DDD0;
+      color: var(--ink);
+      line-height: 1.75;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* 전체 쉘 */
+    .shell {
+      min-height: 100vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(30, 27, 24, 0.12);
+      position: relative;
+      padding-bottom: 42px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 242, 234, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px 10px;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.75;
+    }
+    .h-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(30,27,24,.2)); }
+    .brand-t { font-size: 1.02rem; font-weight: 700; color: var(--burgundy); line-height: 1.25; }
+    .brand-s { font-size: 0.7rem; color: var(--muted); }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #FDFBF7;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(181, 142, 67, 0.5);
+      flex-shrink: 0;
+    }
+    .btn-home:hover { opacity: 0.9; }
+
+    /* 유틸리티 바 */
+    .util-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .util-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .cbtn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink2);
+      transition: 0.15s;
+    }
+    .cbtn.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 600; }
+
+    /* 나의 도록 수집 배지 */
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--ink2);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* 검색창 */
+    .s-wrap { position: relative; }
+    .s-inp {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 0.82rem;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+    .s-inp:focus { border-color: var(--burgundy); box-shadow: 0 0 0 2px rgba(91,26,28,.12); }
+    .s-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--muted); pointer-events: none; }
+    .s-clr { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.8rem; padding: 2px 6px; display: none; }
+
+    /* 보이스 설정 & TTS 바 */
+    .voice-panel {
+      display: none;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      font-size: 0.78rem;
+    }
+    .voice-panel.open { display: block; }
+    .v-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .v-sel {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.77rem;
+      max-width: 240px;
+    }
+    .tts-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--forest);
+      color: #FDFBF7;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+    }
+    .tts-bar.active { display: flex; }
+
+    /* 워크스페이스 */
+    .workspace { display: flex; min-height: calc(100vh - 160px); }
+    .sidebar {
+      display: none;
+      width: 262px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border-strong);
+      padding: 16px 12px;
+      position: sticky;
+      top: 148px;
+      height: calc(100vh - 148px);
+      overflow-y: auto;
+    }
+    .side-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8F6B24;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 10px;
+    }
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 11px;
+      border-radius: var(--r-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-align: left;
+      margin-bottom: 5px;
+      transition: 0.15s;
+    }
+    .side-btn:hover { background: var(--subtle); }
+    .side-btn.active { background: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+    .cnt-badge {
+      font-size: 0.69rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(30,27,24,0.08);
+      color: var(--ink2);
+      flex-shrink: 0;
+    }
+    .side-btn.active .cnt-badge { background: rgba(255,255,255,0.2); color: #FFF8E7; }
+
+    /* 모바일 상단 전시실 탭 */
+    .mob-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-strong);
+      -webkit-overflow-scrolling: touch;
+    }
+    .mob-tabs::-webkit-scrollbar { display: none; }
+    .mtab {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--ink2);
+    }
+    .mtab.active { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+
+    /* 메인 콘텐츠 */
+    .main { flex: 1; min-width: 0; padding: 16px 14px 28px; }
+
+    /* 배너 */
+    .hero {
+      background: linear-gradient(135deg, #270F11 0%, #5B1A1C 55%, #1B3A2F 100%);
+      color: #F6F2EA;
+      border-radius: var(--r-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(181, 142, 67, 0.65);
+      box-shadow: 0 4px 16px rgba(30, 27, 24, 0.14);
+    }
+    .hero h1 { font-size: 1.28rem; font-weight: 700; margin: 4px 0 6px; line-height: 1.35; }
+    .hero p { font-size: 0.83rem; color: rgba(246, 242, 234, 0.9); }
+
+    /* 필터 칩 */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--ink2);
+    }
+    .chip.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 700; }
+
+    /* 섹션 카드 & 그리드 */
+    .sec-box {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--r-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    .grid3 { display: grid; grid-template-columns: 1fr; gap: 11px; }
+
+    .art-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--burgundy);
+      border-radius: var(--r-md);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .art-card.faved { border-top-color: var(--gold); background: #FFFDFA; }
+
+    /* 도판 비주얼 영역 */
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #270F11 0%, #3E1A1D 48%, #1B3A2F 100%);
+      border: 1px solid rgba(181, 142, 67, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-align: center;
+      padding: 14px;
+    }
+    .photo-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .p-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 2;
+      background: rgba(30,27,24,.88); color: #F5E6C4;
+      font-size: .68rem; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+      border: 1px solid rgba(181,142,67,.55);
+    }
+    .p-fav {
+      position: absolute; top: 7px; right: 7px; z-index: 3;
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(30,27,24,.78); color: #E6DDD0;
+      display: flex; align-items: center; justify-content: center; font-size: .92rem;
+      border: 1px solid rgba(181,142,67,.45);
+    }
+    .p-fav.on { background: var(--gold); color: #270F11; }
+    .p-zoom {
+      position: absolute; bottom: 8px; right: 8px; z-index: 2;
+      background: rgba(91,26,28,.9); color: #FDFBF7;
+      font-size: .67rem; padding: 3px 8px; border-radius: 5px;
+    }
+
+    .a-title { font-size: 1.03rem; font-weight: 700; color: var(--burgundy); margin-bottom: 2px; line-height: 1.35; }
+    .a-sub { font-size: 0.77rem; font-weight: 600; color: var(--forest); margin-bottom: 8px; }
+    .info-block {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.72;
+    }
+    .point-block {
+      background: var(--gold-soft);
+      border: 1px solid rgba(181,142,67,.38);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--r-sm);
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--ink2);
+    }
+    .lbl { font-size: 0.7rem; font-weight: 700; color: #8F6B24; margin-bottom: 2px; }
+    .lbl.forest { color: var(--forest); }
+    .lbl.burg { color: var(--burgundy); }
+
+    /* SVG 만다라 도식 */
+    .svg-box {
+      background: #FCF9F3;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 12px 8px;
+      margin-bottom: 12px;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .svg-node { cursor: pointer; transition: opacity .15s; }
+    .svg-node:hover { opacity: .82; }
+
+    /* 버튼 */
+    .act-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .btn-p {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 11px; border-radius: var(--r-sm);
+      background: var(--burgundy); color: #FDFBF7; font-size: 0.76rem; font-weight: 600;
+    }
+    .btn-g {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 11px; border-radius: var(--r-sm);
+      background: var(--forest); color: #FDFBF7; font-size: 0.76rem; font-weight: 600;
+    }
+    .btn-o {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 10px; border-radius: var(--r-sm);
+      background: var(--card); border: 1px solid var(--border-strong); color: var(--ink);
+      font-size: 0.76rem; font-weight: 500;
+    }
+    .btn-o:hover { border-color: var(--burgundy); color: var(--burgundy); }
+
+    /* 라이트박스 모달 */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(30,27,24,.76); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 15px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--card); border-radius: var(--r-lg);
+      max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 18px; border: 1px solid var(--gold);
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: #1E1B18; color: #F6F2EA;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; z-index: 120;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (min-width: 900px) {
+      .sidebar { display: block; }
+      .mob-tabs { display: none; }
+      .main { padding: 24px 32px 40px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .grid3 { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .hero { padding: 24px 28px; }
+      .hero h1 { font-size: 1.48rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- 상단 헤더 -->
+    <header class="header">
+      <div class="h-top">
+        <div class="brand">
+          <div class="brand-logo" id="logo-slot"></div>
+          <div style="min-width:0;">
+            <div class="brand-t serif">불교 미술 · 도상 · 수인 · 만다라 디지털 박물관</div>
+            <div class="brand-s">신뇨엔 불교 평생교육원 · 제3전시관 (불상 감상법 · 양계 만다라 · 부동명왕 · 20수인 · 승복/법구 · 국보 20선)</div>
+          </div>
+        </div>
+        <a href="index.html" class="btn-home" onclick="return goHome(event)">← 메인 평생교육원</a>
+      </div>
+
+      <div class="util-bar">
+        <div class="util-btns">
+          <button id="b-font" class="cbtn" onclick="cycleFont()">글자 보통</button>
+          <button id="b-fav-only" class="cbtn" onclick="toggleFavOnly()">★ 즐겨찾기 도록만 보기</button>
+          <button id="b-vset" class="cbtn" onclick="toggleVoicePanel()">🎙️ AI 보이스</button>
+        </div>
+        <div class="prog-wrap" onclick="toggleFavOnly()" title="내가 찜한 불교 미술 도록">
+          <span id="fav-txt">★ 나의 도록 0점</span>
+        </div>
+      </div>
+
+      <div class="s-wrap">
+        <span class="s-ico">🔍</span>
+        <input id="g-search" class="s-inp" type="text" placeholder="전시품·도상·수인 검색 (예: 육계, 부동명왕, 태장계, 항마촉지인, 금강저, 수월관음도, 백제금동대향로)" oninput="onSearch(this.value)" />
+        <button id="s-clr" class="s-clr" onclick="clearSearch()">✕</button>
+      </div>
+    </header>
+
+    <div id="voice-panel" class="voice-panel">
+      <div class="v-row">
+        <strong style="color:var(--burgundy);">🎙️ AI 큐레이터 음성 설정:</strong>
+        <select id="voice-sel" class="v-sel" onchange="onVoiceChange(this.value)"></select>
+        <select id="rate-sel" class="v-sel" onchange="onRateChange(this.value)">
+          <option value="0.82">느리게 (0.82x)</option>
+          <option value="0.93" selected>차분하게 (0.93x · 추천)</option>
+          <option value="1.05">보통 (1.05x)</option>
+          <option value="1.18">빠르게 (1.18x)</option>
+        </select>
+        <button class="btn-o" onclick="speak('나무아미타불. 불교 미술과 도상, 수인, 만다라를 감상하는 디지털 박물관에 오신 것을 환영합니다.')">▶ 미리듣기</button>
+      </div>
+    </div>
+
+    <div id="tts-bar" class="tts-bar">
+      <span id="tts-status">🔊 AI 큐레이터가 전시품을 해설하고 있습니다...</span>
+      <button onclick="stopTTS()" style="background:rgba(255,255,255,.24); color:#fff; padding:3px 10px; border-radius:999px; font-size:.74rem; font-weight:700;">정지</button>
+    </div>
+
+    <!-- 모바일 상단 전시실 탭 -->
+    <div class="mob-tabs" id="mob-tabs"></div>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="main" id="app"></main>
+    </div>
+  </div>
+
+  <!-- 확대 라이트박스 모달 -->
+  <div id="lb-modal" class="modal-bg" onclick="if(event.target===this) closeLB();">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+        <span id="lb-cat" class="lbl burg" style="margin:0;"></span>
+        <button class="btn-o" onclick="closeLB()">닫기</button>
+      </div>
+      <div id="lb-media" style="background:#1E1B18; border-radius:10px; overflow:hidden; margin-bottom:12px; min-height:185px; display:flex; align-items:center; justify-content:center; padding:14px; color:#F5E6C4; text-align:center;"></div>
+      <h3 id="lb-title" class="serif" style="color:var(--burgundy); font-size:1.12rem; margin-bottom:3px;"></h3>
+      <div id="lb-sub" style="font-size:.8rem; color:var(--forest); font-weight:600; margin-bottom:9px;"></div>
+      <p id="lb-desc" style="font-size:.86rem; color:var(--ink); line-height:1.76; margin-bottom:12px; white-space:pre-line;"></p>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="lb-speak" class="btn-p">🔊 큐레이터 해설</button>
+        <a id="lb-img" href="#" target="_blank" rel="noopener" class="btn-g">🖼️ 구글 실물 이미지 ↗</a>
+        <a id="lb-yt" href="#" target="_blank" rel="noopener" class="btn-o">▶️ 다큐/영상 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. 신뇨엔 황금 8살 법륜 SVG 로고
+       ===================================================================== */
+    const LOGO_SVG = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C2"/><stop offset="50%" stop-color="#C89E4A"/><stop offset="100%" stop-color="#87601B"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#270F11" stroke="url(#gR)" stroke-width="2.6"/><g fill="url(#gR)"><polygon points="60,5 65,18 60,22 55,18"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(45 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(90 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(135 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(180 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(225 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(270 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(315 60 60)"/></g><g stroke="url(#gR)" stroke-width="3.6"><line x1="60" y1="22" x2="60" y2="98"/><line x1="22" y1="60" x2="98" y2="60"/><line x1="33" y1="33" x2="87" y2="87"/><line x1="87" y1="33" x2="33" y2="87"/></g><circle cx="60" cy="60" r="37" fill="none" stroke="url(#gR)" stroke-width="7"/><circle cx="60" cy="60" r="10" fill="url(#gR)"/><circle cx="60" cy="60" r="4" fill="#FFF8D6"/></svg>`;
+
+    /* =====================================================================
+       2. 5대 전시실 정의
+       ===================================================================== */
+    const ROOMS = [
+      { id:'statues', ico:'🗿', label:'제1실 · 불상 감상법 & 12선', cnt:'12선', desc:'불상의 육계·백호·광배·대좌 읽는 법을 익히고, 쿠시나가라 와불·석굴암·반가사유상 등 세계 대표 불상 12점을 감상합니다.' },
+      { id:'mandala', ico:'☸️', label:'제2실 · 만다라 & 명왕·사천왕', cnt:'10존', desc:'밀교 우주도인 양계 만다라(태장계·금강계)를 인터랙티브 도식으로 탐험하고, 흑청색 부동명왕·오대명왕·사천왕 도상학을 깊이 이해합니다.' },
+      { id:'mudras', ico:'🙏', label:'제3실 · 20종 수인 따라하기', cnt:'20종', desc:'손가락으로 깨달음과 서원을 표현하는 기본 7대 수인, 아미타 구품인 9종, 밀교 4대 수인을 3단계 동작과 구글 실물 사진으로 익힙니다.' },
+      { id:'robes', ico:'👘', label:'제4실 · 세계 승복 & 불교 법구', cnt:'14선', desc:'한국·일본·동남아·티베트·중국의 승복(가사) 8종과 금강저·목탁·염주·사물·호마단 등 불교 의식 법구 6종을 전시합니다.' },
+      { id:'relics', ico:'🏛️', label:'제5실 · 세계 불교 국보 유물', cnt:'20선', desc:'한국·일본·인도·동남아·중국·티베트를 대표하는 인류 불교 문화유산 국보 20점을 큐레이터 해설과 실물 이미지로 감상합니다.' }
+    ];
+
+    /* =====================================================================
+       3. 제1실 데이터: 불상 읽는 법 6대 포인트 + 불상 걸작 12선
+       ===================================================================== */
+    const STATUE_GUIDE_6 = [
+      { n:'1. 육계 (肉髻)', d:'부처님 정수리 위에 상투처럼 솟아오른 부위입니다. 머리카락을 묶은 것이 아니라 한량없는 지혜가 넘쳐흘러 솟아오른 32길상 중 하나입니다.', q:'불상 육계 나발' },
+      { n:'2. 백호 (白毫)', d:'양 눈썹 사이에 둥글게 말려 있는 희고 빛나는 털(또는 보석)입니다. 온 우주에 지혜와 자비의 광명을 비추는 상징입니다.', q:'불상 백호 미간' },
+      { n:'3. 나발 (螺髮)', d:'소라 껍데기처럼 오른쪽으로 둥글게 말린 머리카락입니다. 세속의 번뇌를 끊고 고요히 정돈된 깨달음의 상태를 나타냅니다.', q:'불상 나발 머리' },
+      { n:'4. 광배 (光背)', d:'부처님 머리 뒤(두광)와 몸 전체 뒤(신광)에서 뿜어져 나오는 성스러운 빛을 불꽃·연꽃·당초 문양으로 조각한 배경판입니다.', q:'불상 광배 거신광' },
+      { n:'5. 연화대좌 (蓮華臺座)', d:'진흙탕 속에서도 물들지 않고 피어나는 연꽃 위에 부처님이 앉아 계신 받침대입니다. 세속 속에서 청정함을 지키는 깨달음을 뜻합니다.', q:'불상 연화대좌' },
+      { n:'6. 통견 · 편단우견 (착의법)', d:'가사를 양쪽 어깨에 모두 걸치면 통견(대승·북방 불상 다수), 오른쪽 어깨를 드러내면 편단우견(석굴암 본존불·상좌부)이라 합니다.', q:'불상 통견 편단우견' }
+    ];
+
+    const STATUES_12 = [
+      { id:'m_st1', cat:'와불', ico:'🛌', n:'1. 쿠시나가라 대반열반상 (와불)', sub:'인도 열반당 · 5세기 굽타 양식 · 신뇨엔 본존 모델', d:'80세의 부처님께서 사라쌍수 아래에서 오른쪽 옆구리를 대고 평온히 열반에 드시는 모습을 형상화한 길이 6.1m 황금 와불입니다. 신뇨엔의 이토 신조 개조가 이 존상의 정신을 이어 직접 대반열반상을 조성했습니다.', pt:'발치에서 보면 평온해 보이고, 배 쪽에서 보면 사유하는 듯하며, 얼굴 앞에서 보면 은은히 미소 짓는 신비한 표정 변화가 압권입니다.', q:'Kushinagar Mahaparinirvana Reclining Buddha statue', yt:'쿠시나가라 열반당 와불' },
+      { id:'m_st2', cat:'와불', ico:'✨', n:'2. 방콕 왓 포 황금 와불', sub:'태국 방콕 · 길이 46m · 높이 15m', d:'벽돌과 회반죽으로 뼈대를 세우고 온몸을 순금박으로 덮은 세계 최대급 황금 와불입니다. 상좌부 불교의 장엄한 열반 신앙을 대표합니다.', pt:'길이 5m에 달하는 거대한 발바닥에 진주 자개로 새겨진 108가지 길상 문양(부처님의 108가지 성덕)을 반드시 확인해 보세요.', q:'Bangkok Wat Pho Reclining Buddha feet mother of pearl', yt:'방콕 왓포 황금와불 108문양' },
+      { id:'m_st3', cat:'좌불', ico:'🧘', n:'3. 경주 석굴암 본존불', sub:'통일신라 8세기 · 국보 · 화강암 높이 3.5m', d:'단단한 화강암을 비단처럼 부드럽게 깎아낸 인류 조각사의 기적입니다. 오른쪽 어깨를 드러낸 편단우견 법의를 입고 항마촉지인 수인을 결한 석가모니 여래좌상입니다.', pt:'넓은 어깨와 풍만한 가슴, 살짝 내려뜬 반개(半開)의 눈빛은 보는 위치에 따라 가장 완벽한 황금 비례를 이루도록 계산되었습니다.', q:'경주 석굴암 본존불 화강암 좌상', yt:'경주 석굴암 본존불 비밀' },
+      { id:'m_st4', cat:'좌불', ico:'🗿', n:'4. 일본 가마쿠라 아미타 대불', sub:'일본 고토쿠인 · 1252년 · 청동 높이 11.3m', d:'원래 대불전 안에 있었으나 15세기 쓰나미로 건물이 무너진 뒤 500년 넘게 푸른 하늘 아래 노천불로 자리 잡은 가마쿠라의 상징입니다.', pt:'양손을 무릎 위에서 맞댄 아미타정인(상품상생인)과 살짝 앞으로 숙인 자비로운 고개가 순례자를 따뜻하게 내려다봅니다.', q:'Kamakura Great Buddha Kotoku-in Japan', yt:'일본 가마쿠라 대불 아미타불' },
+      { id:'m_st5', cat:'좌불', ico:'☀️', n:'5. 장흥 보림사 철조 비로자나불 좌상', sub:'통일신라 858년 · 국보 · 청동/철불', d:'9세기 선종이 유행하던 통일신라 말기, 쇠를 녹여 만든 대표적인 거대 철불입니다. 가슴 앞에서 왼손 검지를 오른손으로 감싸 쥔 지권인(智拳印)을 맺고 있습니다.', pt:'우주 진리의 빛 그 자체인 법신 비로자나불(대일여래)의 당당하고 위엄 있는 얼굴과 절제된 옷 주름을 감상하세요.', q:'장흥 보림사 철조 비로자나불 좌상 국보', yt:'장흥 보림사 철조 비로자나불' },
+      { id:'m_st6', cat:'좌불', ico:'💊', n:'6. 경주 백률사 금동 약사여래 입상', sub:'통일신라 8세기 · 국보 · 국립경주박물관', d:'동방 유리광세계의 주인이시며 중생의 육체적 질병과 마음의 번뇌를 치유하시는 약사여래불입니다. 본래 왼손에 약병(약합)을 들고 계셨습니다.', pt:'우아하게 흘러내리는 U자형 옷 주름과 단정하고 자애로운 표정이 통일신라 불교 금속 공예의 정점을 보여줍니다.', q:'경주 백률사 금동 약사여래 입상 국보', yt:'경주 백률사 금동약사여래입상' },
+      { id:'m_st7', cat:'입상', ico:'🧍', n:'7. 인도 간다라 석가모니 입상', sub:'기원후 1~3세기 · 파키스탄 간다라 지역', d:'부처님 열반 후 500년간 불상을 만들지 않던 무불상 시대를 깨고, 그리스 헬레니즘 조각술과 인도 불교가 만나 탄생한 인류 최초기 불상 양식입니다.', pt:'물결치는 곱슬머리, 오뚝한 콧날, 그리스 신전 조각처럼 깊은 옷 주름 등 동서양 문명이 융합된 독특한 아름다움을 확인하세요.', q:'Gandhara standing Buddha statue Greco-Buddhist art', yt:'간다라 미술 최초의 불상' },
+      { id:'m_st8', cat:'입상', ico:'🙏', n:'8. 교토 산주산겐도 천수관음상', sub:'일본 교토 · 국보 · 본존 및 1,001구 관음상', d:'길이 120m 목조 본당 안에 높이 3.3m의 국보 천수관음 좌상을 중심으로 좌우에 황금빛 천수관음 입상 1,000구가 계단식으로 도열한 압도적 장관입니다.', pt:'천 개의 손과 손바닥마다 새겨진 눈은 세상의 어떤 작은 고통도 놓치지 않고 살피고 구제하겠다는 관세음보살의 서원입니다.', q:'Kyoto Sanjusangendo 1001 Kannon statues', yt:'교토 산주산겐도 천수관음상' },
+      { id:'m_st9', cat:'반가사유상', ico:'🤔', n:'9. 국보 금동미륵보살반가사유상 (83호)', sub:'삼국시대 7세기 · 국립중앙박물관 사유의 방', d:'오른쪽 다리를 왼쪽 무릎 위에 얹고 오른손 손가락을 살짝 뺨에 댄 채, 중생을 어떻게 구제할지 깊은 사유에 잠긴 동아시아 불교 조각의 최고봉입니다.', pt:'단순한 삼산관(세 봉우리 보관), 유려한 상반신 곡선, 그리고 보는 각도에 따라 미소와 진지함이 교차하는 신비로운 얼굴을 감상하세요.', q:'국보 제83호 금동미륵보살반가사유상 사유의 방', yt:'국립중앙박물관 사유의 방 반가사유상' },
+      { id:'m_st10', cat:'반가사유상', ico:'🪵', n:'10. 교토 고류지 목조 미륵보살반가사유상', sub:'일본 교토 · 일본 국보 제1호 · 적송 목조', d:'우리나라 국보 83호 반가사유상과 쌍둥이처럼 닮아 한반도에서 제작되어 전해졌거나 백제·신라 장인이 만든 것으로 알려진 일본 국보 제1호 불상입니다.', pt:'철학자 칼 야스퍼스가 "인간 존재의 가장 순수하고 평화로운 표정"이라 극찬한 고요한 미소를 구글 실물 사진으로 비교해 보세요.', q:'Kyoto Koryuji Miroku Bosatsu wooden statue', yt:'교토 고류지 목조 미륵반가사유상' },
+      { id:'m_st11', cat:'마애불·대불', ico:'🪨', n:'11. 서산 용현리 마애여래삼존상', sub:'백제 6~7세기 · 국보 · 백제의 미소', d:'가야산 절벽 자연 화강암에 석가여래 입상, 제화갈라보살, 미륵반가사유상을 함께 새긴 백제 최고의 마애불입니다.', pt:'아침·정오·저녁 햇빛의 각도에 따라 해맑은 소년의 웃음에서 인자한 어버이의 미소로 시시각각 표정이 변하는 "백제의 미소"가 유명합니다.', q:'서산 마애여래삼존상 백제의 미소', yt:'서산 마애여래삼존상 백제의 미소' },
+      { id:'m_st12', cat:'마애불·대불', ico:'🏯', n:'12. 나라 도다이지 청동 비로자나 대불', sub:'일본 나라 · 752년 개안 · 높이 15m', d:'역병과 전란을 화엄경의 광명으로 극복하고자 온 나라 백성이 구리와 금을 모아 주조한 거대한 청동 비로자나불(나라 대불)입니다.', pt:'오른손 시무외인(두려움을 없앰)과 왼손 여원인(소원을 들어줌), 그리고 대좌 연꽃잎 하나하나에 새겨진 화엄경 우주 도상을 주목하세요.', q:'Nara Todaiji Great Buddha Daibutsu bronze statue', yt:'나라 도다이지 대불 제작' }
+    ];
+
+    /* =====================================================================
+       4. 제2실 데이터: 양계 만다라 인터랙티브 구역 + 부동명왕·오대명왕·사천왕
+       ===================================================================== */
+    const MANDALA_ZONES = {
+      taizo_center: {
+        t:'태장계(胎藏界) · 중대팔엽원 (中台八葉院)',
+        sub:'어머니의 자비로 온 생명을 품는 대일경(大日經)의 심장부',
+        d:'태장계 만다라 한가운데 활짝 핀 여덟 잎 연꽃 중심에 우주 법신 대일여래(법계정인)가 좌정하고, 동서남북 네 잎에는 사방불(보당·개부화왕·무량수·천고뇌음), 대각선 네 잎에는 보현·문수·관세음·미륵보살이 자리하여 "모든 생명은 대일여래의 자비 속에 품어져 있다"는 진리를 보여줍니다.',
+        q:'태장계 만다라 중대팔엽원 대일여래'
+      },
+      taizo_outer: {
+        t:'태장계(胎藏界) · 12대원 (지명원 · 관음원 · 금강수원 · 외금강부원)',
+        sub:'지혜와 자비, 수호의 에너지가 온 우주로 퍼져 나가는 구조',
+        d:'중심 연꽃을 둘러싸고 위쪽에는 지혜의 변지관음·문수원, 왼쪽에는 자비의 연화부(관음원), 오른쪽에는 번뇌를 부수는 금강부(금강수원), 아래쪽에는 부동명왕 등 오대명왕이 지키는 지명원(持明院), 가장 바깥에는 세속의 신들과 중생까지 모두 포용하는 외금강부원이 펼쳐집니다.',
+        q:'진언종 태장계 만다라 전체도'
+      },
+      kongo_center: {
+        t:'금강계(金剛界) · 성신회 (成身會) & 9회 만다라',
+        sub:'다이아몬드처럼 흔들리지 않는 지혜의 금강정경(金剛頂經)',
+        d:'금강계 만다라는 9개의 사각형(구회 만다라)으로 구성되어, 수행자가 어둠을 깨고 지혜를 닦아 부처의 경지로 올라가는 9단계 여정을 보여줍니다. 중앙 성신회의 대일여래는 왼손 검지를 오른손으로 감싼 지권인(智拳印)을 맺고 있습니다.',
+        q:'진언종 금강계 구회 만다라 대일여래'
+      },
+      ryokai: {
+        t:'양계 만다라의 조화 — 자비(태장계) + 지혜(금강계)',
+        sub:'진언종 · 교토 다이고지 · 신뇨엔 밀교 법맥의 우주관',
+        d:'밀교 도량에서는 동쪽에 태장계 만다라(부처가 중생에게 내려오는 대자비의 길), 서쪽에 금강계 만다라(중생이 수행으로 부처에게 올라가는 지혜의 길)를 나란히 걸어, 지혜와 자비가 둘이 아님(양계불이)을 시각화합니다.',
+        q:'교토 도지 양계 만다라 태장계 금강계'
+      }
+    };
+
+    const WRATH_GUARDIANS = [
+      { id:'m_fudo', cat:'부동명왕 · 중앙 주존', ico:'🔥', n:'흑청색 부동명왕 (不動明王 · 아찰라나타)', sub:'대일여래의 교령륜신 · 진언종·신뇨엔 대표 수호존', d:'자비로운 가르침만으로 깨어나지 않는 거친 번뇌를 단호히 깨우치기 위해 대일여래께서 분노한 모습으로 나투신 수호존입니다. 검푸른(흑청색) 몸빛은 진흙과 번뇌 속에서도 흔들리지 않는 부동심과 깊은 자비를 상징합니다.', pt:'① 오른손 항마검(미혹을 벰) ② 왼손 견삭/밧줄(방황하는 중생을 붙잡아 구제) ③ 등 뒤 가루라 불꽃 광배(번뇌를 태움) ④ 머리 위 일곱 매듭 연꽃(중생을 섬기는 겸손) ⑤ 천지안(한 눈은 하늘, 한 눈은 땅을 살핌).', q:'부동명왕 좌상 흑청색 불상 도지 다이고지', yt:'부동명왕 도상학 해설' },
+      { id:'m_g3', cat:'오대명왕 · 동방', ico:'⚔️', n:'항삼세명왕 (降三世明王)', sub:'아촉여래의 화신 · 과거·현재·미래 삼독 항복', d:'오대명왕 중 동쪽을 수호하며, 과거·현재·미래 삼세에 걸친 탐욕·분노·어리석음의 삼독을 꺾는 명왕입니다. 네 얼굴과 여덟 팔로 무기를 들고 시바 신(대자재천)을 밟고 선 역동적인 도상입니다.', pt:'외부의 적을 밟는 것이 아니라, 내 안의 오만함과 헛된 욕망을 딛고 일어서는 수행의 결단을 상징합니다.', q:'오대명왕 항삼세명왕 불상 도지', yt:'오대명왕 교토 도지' },
+      { id:'m_g4', cat:'오대명왕 · 남방', ico:'🐍', n:'군다리명왕 (軍茶利明王)', sub:'보생여래의 화신 · 불사의 감로수를 지키는 수호존', d:'남쪽을 수호하며 생명력을 지켜주고 병마와 장애를 물리치는 명왕입니다. 팔과 발목에 뱀을 감고 있는데, 이는 두려움과 독마저 지혜로 길들여 약으로 바꾼다는 밀교의 깊은 상징입니다.', pt:'몸과 마음의 병고와 재난을 막아주는 치유와 수호의 명왕으로 신앙됩니다.', q:'오대명왕 군다리명왕 불상', yt:'군다리명왕 밀교' },
+      { id:'m_g5', cat:'오대명왕 · 서방', ico:'🐂', n:'대위덕명왕 (大威德明王)', sub:'아미타여래의 화신 · 물소를 탄 여섯 얼굴 명왕', d:'서쪽을 수호하며 죽음의 신(야마)마저 항복시키는 강력한 위엄을 지닌 명왕입니다. 여섯 얼굴·여섯 팔·여섯 다리(육바라밀 상징)를 갖추고 검은 물소(번뇌를 길들임) 위에 앉아 있습니다.', pt:'아미타불의 무한한 자비가 죽음과 공포를 이겨내는 강인한 힘으로 변신한 모습입니다.', q:'오대명왕 대위덕명왕 물소 불상', yt:'대위덕명왕 도상' },
+      { id:'m_g6', cat:'오대명왕 · 북방', ico:'⚡', n:'금강야차명왕 (金剛夜叉明王)', sub:'불공성취여래의 화신 · 다섯 눈으로 모든 장애를 꿰뚫음', d:'북쪽을 수호하며 모든 불결함과 사악한 기운을 남김없이 먹어 치워 정화하는 명왕입니다. 얼굴에 다섯 개의 눈(오안)이 있어 세상의 모든 진실을 꿰뚫어 봅니다.', pt:'오대명왕이 교토 도지 강당에서 입체 만다라를 이루며 대일여래를 수호하는 장관이 국보로 전해집니다.', q:'오대명왕 금강야차명왕 불상', yt:'금강야차명왕 도지' },
+      { id:'m_k1', cat:'사천왕 · 동방', ico:'🎸', n:'지국천왕 (持國天王)', sub:'동쪽 수호 · 비파(琵琶)를 든 평화의 천왕', d:'사찰 천왕문에서 나라와 백성을 편안히 지키는 동쪽의 수호신입니다. 한국 사찰에서는 주로 커다란 비파(현악기)를 뜯는 모습으로 표현됩니다.', pt:'비파 줄이 너무 팽팽해도 끊어지고 너무 느슨해도 소리가 안 나듯, "중도(中道)"의 조화로운 삶으로 세상을 다스린다는 깊은 뜻이 담겨 있습니다.', q:'사천왕 지국천왕 비파 천왕문', yt:'사찰 사천왕 지물 의미' },
+      { id:'m_k2', cat:'사천왕 · 남방', ico:'🗡️', n:'증장천왕 (增長天王)', sub:'남쪽 수호 · 칼(보검)을 든 성장의 천왕', d:'만물이 자라나고 선한 공덕이 더욱 늘어나도록 돕는 남쪽의 수호신입니다. 손에 번쩍이는 지혜의 칼을 들고 악귀와 게으름을 물리칩니다.', pt:'발밑에 짓밟고 있는 못생긴 생령(악귀)은 사실 우리 마음속의 탐욕과 나태함을 상징합니다.', q:'사천왕 증장천왕 칼 천왕문', yt:'사천왕 증장천왕' },
+      { id:'m_k3', cat:'사천왕 · 서방', ico:'🐉', n:'광목천왕 (廣目天王)', sub:'서쪽 수호 · 용과 여의주를 든 통찰의 천왕', d:'넓은 눈(광목)으로 세상을 두루 살피며 부처님의 가르침을 수호하는 서쪽 천왕입니다. 한 손에 용을 휘감고 다른 손에 여의주를 들고 있습니다.', pt:'용은 변화무쌍한 구름과 비(세상사)를, 여의주는 모든 소원을 이루는 맑은 지혜를 뜻합니다.', q:'사천왕 광목천왕 용 여의주', yt:'사천왕 광목천왕' },
+      { id:'m_k4', cat:'사천왕 · 북방', ico:'🗼', n:'다문천왕 (多聞天王 · 비사문천)', sub:'북쪽 수호 · 보탑(불탑)과 창을 든 재복·지혜의 천왕', d:'부처님의 설법을 가장 많이 들은(다문) 북쪽의 수호신으로, 사천왕 중 우두머리입니다. 왼손에 작은 불탑(보탑)을 받쳐 들고 오른손에 창을 쥡니다.', pt:'일본에서는 "비사문천(비샤몬텐)"이라 불리며 승리와 복덕을 주는 칠복신의 일원으로도 크게 사랑받습니다.', q:'사천왕 다문천왕 비사문천 보탑', yt:'다문천왕 비사문천' }
+    ];
+
+    /* =====================================================================
+       5. 제3실 데이터: 20종 불교 수인(手印) 완전 도감
+       ===================================================================== */
+    const MUDRAS_20 = [
+      { id:'mu1', g:'기본 7대 수인', ico:'🧘', n:'1. 선정인 (禪定印)', sub:'석가모니·아미타불 · 깊은 명상과 마음의 안정', s:['양손을 배꼽 아래 단전 앞에 가볍게 놓습니다.','오른손을 왼손 위에 포개어 손바닥이 위를 향하게 합니다.','양쪽 엄지손가락 끝을 가볍게 맞대어 둥근 타원을 만듭니다.'], q:'불교 수인 선정인 손모양' },
+      { id:'mu2', g:'기본 7대 수인', ico:'🌍', n:'2. 항마촉지인 (降魔觸地印)', sub:'경주 석굴암 본존불 · 유혹을 물리치고 깨달음 증명', s:['왼손은 손바닥을 위로 하여 무릎 위에 편안히 올립니다.','오른손은 오른쪽 무릎 위에 얹고 손바닥을 안쪽으로 향합니다.','오른손 다섯 손가락을 곧게 펴서 땅을 가리킵니다.'], q:'불교 수인 항마촉지인 손모양' },
+      { id:'mu3', g:'기본 7대 수인', ico:'✋', n:'3. 시무외인 (施無畏印)', sub:'석가모니·도다이지 대불 · 모든 두려움을 없애줌', s:['오른손을 어깨 높이까지 자연스럽게 들어 올립니다.','손바닥이 정면(상대방)을 향하게 합니다.','다섯 손가락을 가지런히 모아 위쪽으로 곧게 폅니다.'], q:'불교 수인 시무외인 손모양' },
+      { id:'mu4', g:'기본 7대 수인', ico:'🤲', n:'4. 여원인 (與願印)', sub:'중생의 간절한 소원을 자비롭게 들어줌', s:['왼손(또는 오른손)을 허리 아래로 자연스럽게 내립니다.','손바닥이 정면을 향하게 활짝 폅니다.','다섯 손가락을 아래쪽으로 부드럽게 뻗습니다.'], q:'불교 수인 여원인 손모양' },
+      { id:'mu5', g:'기본 7대 수인', ico:'☸️', n:'5. 전법륜인 (轉法輪印)', sub:'사르나트 최초 설법 · 진리의 수레바퀴를 굴림', s:['양손을 가슴 앞에서 마주 들되 오른손 바깥, 왼손 안쪽으로 둡니다.','양손의 엄지와 검지 끝을 맞대어 작은 동그라미를 만듭니다.','수레바퀴를 굴리듯 양손을 부드럽게 맞댑니다.'], q:'불교 수인 전법륜인 손모양' },
+      { id:'mu6', g:'기본 7대 수인', ico:'☀️', n:'6. 지권인 (智拳印)', sub:'비로자나불 · 금강계 대일여래 · 우주와 내가 하나됨', s:['왼손 검지를 곧게 세우고 나머지 네 손가락으로 감싸 쥡니다.','오른손 주먹으로 세운 왼손 검지를 감싸 쥡니다.','오른손 엄지와 왼손 검지 끝을 맞대어 가슴 앞에 둡니다.'], q:'불교 수인 지권인 손모양' },
+      { id:'mu7', g:'기본 7대 수인', ico:'🙏', n:'7. 합장인 (合掌印)', sub:'모든 불자 기본 예법 · 공경과 하나 됨', s:['양손을 가슴 중앙 앞으로 가져옵니다.','열 손가락을 가지런히 모아 손바닥을 빈틈없이 맞댑니다.','어깨에 힘을 빼고 고개를 살짝 숙여 경의를 표합니다.'], q:'불교 수인 합장인 손모양' },
+      { id:'mu8', g:'아미타 구품인', ico:'🪷', n:'8. 상품상생인 (上品上生印)', sub:'가마쿠라 대불 · 최상위 극락왕생의 선정인', s:['양손을 배꼽 앞에서 선정인처럼 포갭니다.','양쪽 검지를 구부려 등을 맞댑니다.','양 엄지 끝을 검지 끝에 가볍게 댑니다.'], q:'아미타 구품인 상품상생인 손모양' },
+      { id:'mu9', g:'아미타 구품인', ico:'🪷', n:'9. 상품중생인 (上品中生印)', sub:'아미타불 · 상위 중급 극락왕생', s:['양손을 배꼽 앞에서 포개어 선정인을 취합니다.','양쪽 중지(가운뎃손가락)를 구부려 등을 맞댑니다.','양 엄지 끝을 중지 끝에 댑니다.'], q:'아미타 구품인 상품중생인' },
+      { id:'mu10', g:'아미타 구품인', ico:'🪷', n:'10. 상품하생인 (上品下生印)', sub:'아미타불 · 상위 하급 극락왕생', s:['양손을 배꼽 앞에서 포개어 선정인을 취합니다.','양쪽 약지(네 번째 손가락)를 구부려 등을 맞댑니다.','양 엄지 끝을 약지 끝에 댑니다.'], q:'아미타 구품인 상품하생인' },
+      { id:'mu11', g:'아미타 구품인', ico:'✨', n:'11. 중품상생인 (中品上生印)', sub:'가슴 앞에서 설법하는 중품 상생', s:['양손을 가슴 앞까지 들어 손바닥을 정면으로 향합니다.','양손의 엄지와 검지 끝을 맞대어 고리를 만듭니다.','나머지 세 손가락은 위로 자연스럽게 폅니다.'], q:'아미타 구품인 중품상생인' },
+      { id:'mu12', g:'아미타 구품인', ico:'✨', n:'12. 중품중생인 (中品中生印)', sub:'아미타불 · 중품 중급 극락왕생', s:['양손을 가슴 앞으로 들어 손바닥을 정면으로 향합니다.','양손의 엄지와 중지 끝을 맞대어 고리를 만듭니다.','나머지 손가락은 부드럽게 폅니다.'], q:'아미타 구품인 중품중생인' },
+      { id:'mu13', g:'아미타 구품인', ico:'✨', n:'13. 중품하생인 (中品下生印)', sub:'아미타불 · 중품 하급 극락왕생', s:['양손을 가슴 앞으로 들어 손바닥을 정면으로 향합니다.','양손의 엄지와 약지 끝을 맞대어 고리를 만듭니다.','나머지 손가락은 자연스럽게 폅니다.'], q:'아미타 구품인 중품하생인' },
+      { id:'mu14', g:'아미타 구품인', ico:'🌅', n:'14. 하품상생인 (下品上生印)', sub:'중생을 맞이하러 오시는 내영인(來迎印)', s:['오른손은 가슴 위로 들고 왼손은 아래로 내립니다.','양손 모두 엄지와 검지 끝을 맞대어 고리를 만듭니다.','자비로운 시선으로 중생을 맞이합니다.'], q:'아미타 구품인 하품상생인 내영인' },
+      { id:'mu15', g:'아미타 구품인', ico:'🌅', n:'15. 하품중생인 (下品中生印)', sub:'아미타불 · 하품 중급 극락왕생', s:['오른손은 위로 들고 왼손은 아래로 내립니다.','양손 모두 엄지와 중지 끝을 맞대어 고리를 만듭니다.','손바닥은 정면을 향하게 유지합니다.'], q:'아미타 구품인 하품중생인' },
+      { id:'mu16', g:'아미타 구품인', ico:'🌅', n:'16. 하품하생인 (下品下生印)', sub:'가장 낮은 중생까지 구제하는 끝없는 자비', s:['오른손은 위로 들고 왼손은 아래로 내립니다.','양손 모두 엄지와 약지 끝을 맞대어 고리를 만듭니다.','끝까지 포기하지 않는 아미타불의 자비를 새깁니다.'], q:'아미타 구품인 하품하생인' },
+      { id:'mu17', g:'밀교 4대 수인', ico:'⚡', n:'17. 외박오공인 (外縛五股印)', sub:'진언종 밀교 · 번뇌를 부수는 금강저(오방불)의 힘', s:['양손가락을 바깥쪽으로 깍지 끼어 포갭니다.','양쪽 중지와 엄지·새끼손가락을 곧게 세워 맞댑니다.','검지를 중지 뒤에 살짝 구부려 금강저 모양을 만듭니다.'], q:'밀교 수인 외박오공인' },
+      { id:'mu18', g:'밀교 4대 수인', ico:'🔥', n:'18. 부동근본인 (不動根本印 · 검인)', sub:'부동명왕 · 지혜의 검으로 미혹을 단숨에 벰', s:['양손의 약지와 새끼손가락을 안쪽으로 깍지 낍니다.','양쪽 검지와 중지를 곧게 세워 칼날처럼 맞댑니다.','양 엄지로 구부린 손가락을 단단히 눌러 고정합니다.'], q:'부동명왕 근본인 검인 수인' },
+      { id:'mu19', g:'밀교 4대 수인', ico:'🌕', n:'19. 법계정인 (法界定印)', sub:'태장계 대일여래 · 우주적 대자비 명상', s:['오른손을 왼손 위에 포개어 단전 앞에 둡니다.','양손바닥을 위로 향하게 합니다.','양 엄지손가락 끝을 가볍게 맞대어 고요히 호흡합니다.'], q:'태장계 대일여래 법계정인' },
+      { id:'mu20', g:'밀교 4대 수인', ico:'💎', n:'20. 금강합장 (金剛合掌)', sub:'밀교 수행자 · 부처와 내가 흔들림 없이 하나 됨', s:['양손바닥을 마주 댑니다.','열 손가락 끝을 서로 교차시켜(오른손가락이 위쪽) 단단히 엇갈립니다.','흔들리지 않는 금강 같은 신심을 다집니다.'], q:'밀교 수인 금강합장' }
+    ];
+
+    /* =====================================================================
+       6. 제4실 데이터: 세계 승복(가사) 8종 + 불교 의식 법구 6종
+       ===================================================================== */
+    const ROBES_TOOLS_14 = [
+      // 승복 8종
+      { id:'rt1', cat:'승복 · 한국', ico:'👘', n:'1. 한국 조계종 승복 (회색 장삼 · 홍가사)', sub:'괴색(壞色) 승복 · 복전의 상징 홍가사', d:'세속의 화려한 원색을 버린 회색(괴색) 장삼 위에, 논밭의 이랑처럼 조각 천을 이어 만든 붉은 가사(복전·福田)를 수합니다.', pt:'조각 천을 기워 만든 가사 무늬는 "수행자가 중생에게 복을 심어주는 기름진 밭이 되겠다"는 겸손의 서원입니다.', q:'한국 불교 조계종 승복 홍가사 장삼' },
+      { id:'rt2', cat:'승복 · 한국', ico:'🟤', n:'2. 한국 천태종 · 태고종 법복', sub:'생활 불교와 전통 의식의 갈색·황금 가사', d:'천태종은 낮에 일하고 밤에 수행하는 주경야선 전통에 맞춰 단정한 승복과 황금/갈색 가사를, 태고종은 전통 범패 의식에 어울리는 장엄한 홍가사를 착용합니다.', pt:'한국 불교 종단마다 계승한 역사적 맥락과 수행 풍토가 가사의 색채와 형태에 고스란히 담겨 있습니다.', q:'한국 천태종 태고종 승복 가사' },
+      { id:'rt3', cat:'승복 · 일본', ico:'🪷', n:'3. 일본 진언종 · 신뇨엔 법의 (윤가사)', sub:'정통 밀교 오조·칠조 가사 & 재가 신도 윤가사(와게사)', d:'진언종 아사리는 법요 시 화려한 오조·칠조 가사를 착용하며, 신뇨엔을 비롯한 일본 재가 신도들은 도량에서 목에 거는 간결한 윤가사(와게사)를 착용해 마음을 정돈합니다.', pt:'윤가사는 출가 승려의 복잡한 가사를 현대 재가자가 일상에서도 쉽게 수할 수 있도록 축약한 지혜로운 법복입니다.', q:'일본 진언종 승복 윤가사 와게사' },
+      { id:'rt4', cat:'승복 · 일본', ico:'⛰️', n:'4. 수험도 야마부시 (山伏) 법복', sub:'다이고지 당산파 · 산악 수행자의 16도구', d:'험준한 산속 수행을 위해 흰옷(죽음을 각오한 청정함), 이마의 작은 12각 모자(도킨), 가슴의 방울(유이게사), 소라 나팔(호라가이)을 갖춥니다.', pt:'소라 나팔 소리는 부처님의 사자후를, 가슴의 방울은 부동명왕의 수호와 맑은 깨어 있음을 상징합니다.', q:'일본 수험도 야마부시 복장 도킨 호라가이' },
+      { id:'rt5', cat:'승복 · 동남아', ico:'☀️', n:'5. 동남아 상좌부 승복 (황토·주황 가사)', sub:'태국 · 미얀마 · 스리랑카 · 초기 분소의 전통', d:'부처님 당시 버려진 천을 주워 나무껍질 물로 염색해 입던 분소의(糞掃衣) 전통을 가장 원형에 가깝게 보존한 한 장의 긴 천 가사입니다.', pt:'오른쪽 어깨를 드러내는 편단우견 방식으로 몸에 두르며, 덥고 습한 동남아 기후와 탁발 수행에 최적화되어 있습니다.', q:'동남아 상좌부 불교 승려 황토색 승복' },
+      { id:'rt6', cat:'승복 · 티베트', ico:'🏔️', n:'6. 티베트 불교 승복 (자주색 · 노란 모자)', sub:'히말라야 고산지대 모직 승복 · 겔룩파', d:'해발 3,500m 이상의 추운 고산 기후에 맞춰 두꺼운 자주색 모직 천으로 어깨를 감싸고, 달라이 라마가 속한 겔룩파는 의식 때 노란색 모자를 씁니다.', pt:'붉고 자주색 계열의 염료는 고대 티베트 고원에서 귀하게 얻어지던 전통 천연 염료에서 유래했습니다.', q:'티베트 불교 승려 자주색 승복 노란 모자' },
+      { id:'rt7', cat:'승복 · 중국', ico:'🏮', n:'7. 중국 한전 불교 승복 (해청 · 海靑)', sub:'넓은 소매의 전통 예불복과 황금 가사', d:'바다처럼 넓고 청정하다는 뜻의 해청(장삼)은 검은색·갈색이 기본이며, 대법회 때는 밝은 황금색이나 붉은색 가사를 왼쪽 어깨에 걸칩니다.', pt:'소매가 매우 넓어 절을 올릴 때 단정하고 우아한 곡선을 만들어 냅니다.', q:'중국 불교 승복 해청 가사' },
+      { id:'rt8', cat:'승복 · 대만', ico:'🌿', n:'8. 대만 현대 불교 승복 (불광산·법고산)', sub:'인간불교 · 현대 포교와 봉사에 맞춘 간결한 법복', d:'현대 사회의 교육·구호·포교 활동에 편리하도록 전통 해청을 깔끔하고 활동적으로 다듬은 황토·회색 법복입니다.', pt:'전통의 위엄은 지키면서도 현대인과 자연스럽게 소통하는 대만 인간불교의 정신이 돋보입니다.', q:'대만 불광산 법고산 스님 승복' },
+
+      // 법구 6종
+      { id:'rt9', cat:'불교 법구', ico:'⚡', n:'9. 금강저 (바즈라) · 금강령 (金剛鈴)', sub:'밀교 핵심 의식 법구 · 지혜와 방편의 합일', d:'다이아몬드처럼 모든 번뇌를 깨뜨리는 금강저(오른손·지혜)와, 맑은 소리로 중생의 어리석음을 깨우는 금강령(왼손·자비)이 한 쌍을 이룹니다.', pt:'양쪽 끝 갈래 수에 따라 독고저(1), 삼고저(3), 오고저(5·오방불 상징)로 나뉘며 진언종·티베트 밀교 의식의 중심입니다.', q:'밀교 법구 금강저 오고저 금강령 바즈라' },
+      { id:'rt10', cat:'불교 법구', ico:'🪵', n:'10. 목탁 (木鐸) · 죽비 (竹篦)', sub:'눈 감지 않는 물고기 · 깨어 있음의 소리', d:'속을 비운 물고기 모양의 목탁은 밤낮으로 눈을 감지 않는 물고기처럼 수행자도 게으르지 말고 늘 깨어 있으라는 뜻입니다. 죽비는 대나무를 반으로 갈라 참선 시작과 끝을 알립니다.', pt:'목탁 소리에 맞춰 독경하면 대중의 호흡과 마음이 하나로 어우러집니다.', q:'불교 법구 목탁 죽비' },
+      { id:'rt11', cat:'불교 법구', ico:'📿', n:'11. 108염주 (念珠 · 수주)', sub:'108번뇌를 다스리며 마음을 모으는 수행 도구', d:'인간의 108가지 번뇌(육근×육경×삼세 등)를 상징하는 108알 구슬을 한 알씩 굴리며 진언이나 염불을 세는 법구입니다. 일상용으로 27알·18알 합장주도 많이 씁니다.', pt:'가장 큰 중심 구슬(모주)은 부처님을 상징하므로 손가락으로 넘기지 않고 되돌려 짚는 것이 전통 예법입니다.', q:'불교 108염주 합장주 보리수 열매' },
+      { id:'rt12', cat:'불교 법구', ico:'🔔', n:'12. 사찰 사물 (범종 · 법고 · 운판 · 목어)', sub:'온 우주 생명(지옥·땅·하늘·물)을 깨우는 네 가지 소리', d:'새벽과 저녁 예불 때 울리는 사찰의 네 가지 큰 법구입니다. ① 범종(지옥 중생) ② 법고/북(땅의 짐승) ③ 운판/구름판(하늘의 새) ④ 목어(물속 물고기)를 모두 제도합니다.', pt:'인간뿐 아니라 하늘과 땅, 물속의 모든 생명까지 함께 평안하기를 비는 불교의 장엄한 생태 자비입니다.', q:'사찰 사물 범종 법고 운판 목어' },
+      { id:'rt13', cat:'불교 법구', ico:'🔥', n:'13. 호마단 (護摩壇) · 호마목 (護摩木)', sub:'지혜의 불꽃으로 번뇌를 태우는 밀교 제단', d:'진언종과 신뇨엔에서 호마 의식을 올릴 때 중앙에 불을 피우는 화로(호마단)와, 소원과 번뇌를 적어 불속에 넣는 붉은 소나무 막대(호마목)입니다.', pt:'불꽃에 나무를 태우는 행위는 내 마음속 탐욕·분노·어리석음을 부처님의 지혜 불로 정화하는 상징입니다.', q:'진언종 호마단 호마목 불교 의식' },
+      { id:'rt14', cat:'불교 법구', ico:'🎡', n:'14. 티베트 마니차 (기도 바퀴) · 싱잉볼', sub:'회전하는 진언의 공덕 · 마음의 공명', d:'원통 안에 "옴 마니 반메 훔" 진언 두루마리를 빽빽이 넣고 시계 방향으로 한 바퀴 돌릴 때마다 경전을 한 번 독송한 공덕을 쌓는 마니차와, 깊은 배음으로 명상을 돕는 히말라야 싱잉볼입니다.', pt:'글을 모르는 유목민과 어르신도 걸어가며 쉽게 기도할 수 있도록 고안된 자비로운 수행 도구입니다.', q:'티베트 마니차 기도바퀴 싱잉볼' }
+    ];
+
+    /* =====================================================================
+       7. 제5실 데이터: 세계 불교 국보 유물 20선
+       ===================================================================== */
+    const RELICS_20 = [
+      // 한국 (7선)
+      { id:'re1', c:'한국', ico:'🗼', n:'1. 불국사 다보탑 · 석가탑', sub:'통일신라 751년 · 국보 · 경주 불국사', d:'『법화경』 견보탑품에서 석가모니 설법을 증명하기 위해 땅에서 솟아오른 다보여래의 탑(화려한 다보탑)과 석가모니의 탑(단아한 석가탑)이 나란히 선 걸작입니다.', pt:'화려함(다보탑)과 절제미(석가탑)의 완벽한 대비 속에 세계 최고 목판 인쇄물 『무구정광대다라니경』이 석가탑에서 발견되었습니다.', q:'경주 불국사 다보탑 석가탑 국보' },
+      { id:'re2', c:'한국', ico:'📜', n:'2. 합천 해인사 팔만대장경', sub:'고려 1236~1251년 · 유네스코 세계기록유산', d:'몽골 침입의 국난을 부처님의 지혜로 극복하고자 16년에 걸쳐 산벚나무·돌배나무 81,258장에 5,200만 자를 오자 하나 없이 새긴 인류 지성의 결정체입니다.', pt:'바닷물에 삶고 그늘에 3년 말린 목판과, 장경판전의 과학적 자연 통풍 덕분에 760년이 지난 지금도 인쇄가 가능합니다.', q:'합천 해인사 팔만대장경 목판 국보' },
+      { id:'re3', c:'한국', ico:'🔥', n:'3. 백제금동대향로', sub:'백제 6~7세기 · 국보 제287호 · 국립부여박물관', d:'연꽃을 물고 승천하는 용이 받침을 이루고, 그 위 연꽃 봉오리 위에 24개의 산봉우리와 5인의 악사, 꼭대기에 봉황이 날개를 편 백제 공예 예술의 최고봉입니다.', pt:'뚜껑의 작은 구멍으로 향 연기가 피어오르면 마치 신선과 부처님의 이상향에 안개가 깔린 듯한 황홀한 장면을 연출합니다.', q:'백제금동대향로 국보 제287호' },
+      { id:'re4', c:'한국', ico:'🔔', n:'4. 성덕대왕신종 (에밀레종)', sub:'통일신라 771년 · 국보 · 국립경주박물관', d:'높이 3.75m, 무게 18.9톤의 거대한 청동 범종으로, 종을 치면 웅장한 소리가 끊어질 듯 이어지며 3분 이상 여운을 남기는 "맥놀이 현상"이 세계적입니다.', pt:'종 표면에 구름 위를 날며 향로를 바치는 비천상(공양자상) 부조는 신라 조각의 우아함을 극대화합니다.', q:'성덕대왕신종 에밀레종 비천상 국보' },
+      { id:'re5', c:'한국', ico:'🎨', n:'5. 고려 불화 수월관음도', sub:'고려 14세기 · 비단 채색 · 동아시아 불화 최고봉', d:'보타락가산 바위 위에 앉은 관세음보살이 투명한 흰 베일(사라)을 두르고, 아래에서 합장하는 선재동자를 자애롭게 굽어보는 그림입니다.', pt:'비단 뒷면에서 색을 칠하는 배채법(背彩法)과 섬세한 금니(금가루) 문양으로 700년이 지나도 영롱한 빛을 발합니다.', q:'고려 불화 수월관음도 투명 베일' },
+      { id:'re6', c:'한국', ico:'💎', n:'6. 감은사지 동삼층석탑 사리장엄구', sub:'통일신라 682년 · 보물 · 국립중앙박물관', d:'문무왕의 호국 염원이 담긴 감은사지 석탑 안에서 발견된 정교한 금동 사리 외함(사천왕 부조)과 수정 사리병입니다.', pt:'0.3mm 크기의 미세한 금 알갱이를 붙여 장식한 누금 세공 기법은 현대 기술로도 혀를 내두를 만큼 정교합니다.', q:'감은사지 동삼층석탑 사리장엄구' },
+      { id:'re7', c:'한국', ico:'✨', n:'7. 금동 연가7년명 여래입상', sub:'고구려 539년 · 국보 제119호 · 국립중앙박물관', d:'고구려 평양 동사에서 제작되어 경남 의령에서 발견된 현존 최고(最古) 연대 명문 불상입니다. 광배 뒷면에 "천 개의 불상을 만들어 널리 퍼뜨린다"는 명문이 새겨져 있습니다.', pt:'불꽃이 타오르는 듯 역동적인 광배와 활짝 웃는 고구려인의 씩씩한 미소가 인상적입니다.', q:'금동 연가7년명 여래입상 국보' },
+
+      // 일본 (5선)
+      { id:'re8', c:'일본', ico:'🏯', n:'8. 교토 다이고지 오중탑', sub:'일본 951년 · 국보 · 교토 최고(最古) 목조 건축', d:'진언종 다이고파 총본산이자 신뇨엔 법맥의 모태인 다이고지에 1,070년째 우뚝 서 있는 높이 38m의 5층 목탑입니다.', pt:'탑 내부 1층 벽면에는 현존 일본 최고(最古)의 밀교 양계 만다라와 진언 팔조사 벽화가 고스란히 보존되어 있습니다.', q:'교토 다이고지 오중탑 국보 벽화' },
+      { id:'re9', c:'일본', ico:'☸️', n:'9. 교토 도지(東寺) 21존 입체 만다라', sub:'일본 839년 · 국보 · 홍법대사 구카이 구상', d:'평면 그림인 만다라를 실제 조각 불상 21존(대일여래·사방불·오대보살·부동명왕 등 오대명왕·사천왕·범천·제석천)으로 강당에 입체 배치한 세계 유일의 밀교 걸작입니다.', pt:'강당에 들어서는 순간 관람객 자체가 우주 만다라 한가운데 서 있는 듯한 장엄한 공간감을 체험합니다.', q:'교토 도지 강당 21존 입체 만다라 불상' },
+      { id:'re10', c:'일본', ico:'🏛️', n:'10. 나라 호류지 금당 & 백제관음상', sub:'일본 7세기 · 세계 최고(最古) 목조 건축 & 국보', d:'1,400년 역사의 목조 금당과, 백제계 예술의 정수가 담긴 높이 2.1m의 날씬하고 우아한 목조 백제관음상(구다라 관음)이 보존되어 있습니다.', pt:'고구려 승려 담징이 그린 것으로 전해지는 호류지 금당벽화는 동아시아 고대 불교 회화의 최고 걸작으로 꼽힙니다.', q:'나라 호류지 백제관음상 구다라관음 금당' },
+      { id:'re11', c:'일본', ico:'🕊️', n:'11. 우지 뵤도인(평등원) 봉황당', sub:'일본 1053년 · 국보 · 10엔 동전 건축물', d:'아미타불의 극락정토를 지상 연못 위에 그대로 재현한 헤이안 시대 걸작으로, 지붕 양끝에 한 쌍의 황금 봉황이 서 있습니다.', pt:'내부 벽면에는 구름을 타고 악기를 연주하며 극락으로 안내하는 52구의 국보 목조 운중공양보살상이 날아오르는 듯 조각되어 있습니다.', q:'우지 뵤도인 봉황당 운중공양보살상' },
+      { id:'re12', c:'일본', ico:'🎨', n:'12. 다카오 만다라 (자색 비단 금은니 양계 만다라)', sub:'일본 9세기 · 국보 · 교토 진고지 소장', d:'홍법대사 구카이가 당나라에서 가져온 원본을 바탕으로 제작된 현존 최고(最古)의 양계 만다라입니다. 짙은 자색 비단 위에 순금과 순은 가루(금은니)로 섬세하게 그렸습니다.', pt:'어두운 법당 촛불 아래에서 금은니 선들이 별빛처럼 은은히 빛나며 신비로운 우주 질서를 드러냅니다.', q:'Takao Mandala Kyoto Jingo-ji gold silver' },
+
+      // 인도·동남아 (4선)
+      { id:'re13', c:'인도·동남아', ico:'🏛️', n:'13. 인도 산치 대탑 (Sanchi Stupa)', sub:'기원전 3~1세기 · 유네스코 세계유산', d:'아소카 왕이 부처님 사리를 봉안해 세운 인도 현존 가장 오래되고 완벽한 반구형 불탑(스투파)입니다.', pt:'동서남북 네 방향의 돌문(토라나)에는 불상 없이 보리수·발자국·법륜·코끼리 등 상징으로 부처님 생애를 정교하게 새겼습니다.', q:'India Sanchi Stupa Torana gateway carvings' },
+      { id:'re14', c:'인도·동남아', ico:'🦁', n:'14. 아소카 왕 석주 사자주두', sub:'기원전 3세기 · 사르나트 박물관 · 인도 국장', d:'부처님 최초 설법지 사르나트에 아소카 왕이 세운 돌기둥 꼭대기 조각으로, 사방을 바라보는 네 마리 사자와 24살 법륜이 새겨져 있습니다.', pt:'무력 정복을 참회하고 "진리(다르마)의 법륜으로 세상을 다스리겠다"는 평화 선언의 상징으로 오늘날 인도 국기·국장이 되었습니다.', q:'Sarnath Lion Capital of Ashoka museum India' },
+      { id:'re15', c:'인도·동남아', ico:'🎨', n:'15. 아잔타 석굴 연화수보살 벽화', sub:'인도 5세기 굽타 왕조 · 제1굴 벽화', d:'말발굽 모양 암벽 동굴 안에 그려진 고대 인도 회화의 백미입니다. 푸른 연꽃을 손에 든 보살이 깊은 연민으로 세상을 내려다보는 우아한 눈빛이 압권입니다.', pt:'부드러운 음영과 자연스러운 곡선은 훗날 실크로드를 거쳐 돈황·고구려·일본 호류지 벽화에까지 큰 영향을 미쳤습니다.', q:'Ajanta Caves Padmapani Bodhisattva mural India' },
+      { id:'re16', c:'인도·동남아', ico:'🏔️', n:'16. 보로부두르 5km 화엄경 부조 회랑', sub:'인도네시아 9세기 · 화산석 2,672면 부조', d:'거대한 계단식 석조 사원의 회랑 벽면에 부처님의 전생 이야기(자타카), 생애, 그리고 『화엄경』 선재동자의 53선지식 구법 여행을 총 5km 길이로 새겼습니다.', pt:'순례자가 시계 방향으로 층층이 걸어 올라가며 벽면 조각을 읽다 보면 자연스럽게 경전 한 권을 완독하게 설계된 "돌로 만든 경전"입니다.', q:'Borobudur bas-relief panels Sudhana Gandavyuha' },
+
+      // 중국·티베트 (4선)
+      { id:'re17', c:'중국·티베트', ico:'📜', n:'17. 돈황 장경동 『금강경』 목판 인쇄본', sub:'당나라 868년 · 대영도서관 소장 · 세계 최고 인쇄물', d:'돈황 막고굴 제17굴(장경동)에서 발견된, 제작 연대가 확실한 인류 현존 가장 오래된 목판 인쇄 책입니다.', pt:'첫머리에 기원정사에서 부처님께서 수보리 존자에게 설법하시는 정교한 변상도(판화)가 완벽한 상태로 남아 있습니다.', q:'Dunhuang Diamond Sutra 868 AD woodblock print' },
+      { id:'re18', c:'중국·티베트', ico:'🎨', n:'18. 돈황 막고굴 비천상(飛天像) 벽화', sub:'중국 4~14세기 · 실크로드 불교 천녀 벽화', d:'사막의 오아시스 돈황 석굴 천장과 벽면을 가득 메운 비천상들은 날개 없이도 길게 나부끼는 비단 천(천의)을 타고 허공을 자유로이 날며 악기를 연주합니다.', pt:'인도의 압사라(물의 요정)와 중국 신선 사상이 만나 탄생한 동아시아 불교 미술 최고의 자유로운 비상(飛上) 이미지입니다.', q:'Dunhuang Mogao Caves Flying Apsaras Feitian mural' },
+      { id:'re19', c:'중국·티베트', ico:'🗿', n:'19. 낙양 용문 석굴 봉선사 노사나불', sub:'당나라 675년 · 높이 17.14m · 유네스코 세계유산', d:'절벽 암벽 전체를 깎아 만든 당나라 불교 조각의 최고 걸작입니다. 풍만하고 지적인 미소의 노사나불 좌우로 제자·보살·사천왕이 장엄하게 호위합니다.', pt:'당나라 측천무후의 얼굴을 모델로 삼았다는 전설이 전해지며, 온화함과 위엄이 완벽히 조화된 당대 예술의 절정입니다.', q:'Longmen Grottoes Vairocana Buddha Luoyang China' },
+      { id:'re20', c:'중국·티베트', ico:'🌈', n:'20. 티베트 색모래 만다라 & 탕카(불화)', sub:'티베트 밀교 · 무상(無常)의 수행 예술', d:'승려들이 며칠에 걸쳐 금속 깔때기로 미세한 색모래를 한 알씩 떨어뜨려 정교한 우주 만다라를 완성한 뒤, 의식이 끝나면 미련 없이 빗자루로 쓸어 강물에 흘려보냅니다.', pt:'지극한 정성으로 아름다움을 완성하되 결코 집착하지 않고 내려놓는 "제행무상(모든 것은 변한다)"의 생생한 시각적 법문입니다.', q:'Tibetan Buddhist sand mandala monks thangka art' }
+    ];
+
+    /* =====================================================================
+       8. 상태 관리 & 도록 즐겨찾기 / 내 폰 사진 저장
+       ===================================================================== */
+    const ST = {
+      room: 'statues',
+      query: '',
+      favOnly: false,
+      fontIdx: 0,
+      statueCat: '전체',
+      mandalaKey: 'taizo_center',
+      mudraGroup: '전체',
+      robeCat: '전체',
+      relicCat: '전체',
+      favs: []
+    };
+
+    function loadFavs() {
+      try {
+        const raw = localStorage.getItem('shinnyo_museum_favs');
+        ST.favs = raw ? JSON.parse(raw) : [];
+      } catch { ST.favs = []; }
+    }
+    function saveFavs() {
+      try { localStorage.setItem('shinnyo_museum_favs', JSON.stringify(ST.favs)); } catch {}
+    }
+    function toggleFav(id, name, e) {
+      if (e) e.stopPropagation();
+      const i = ST.favs.indexOf(id);
+      if (i >= 0) {
+        ST.favs.splice(i, 1);
+        toast('나의 도록 즐겨찾기에서 해제되었습니다.');
+      } else {
+        ST.favs.push(id);
+        toast(`★ [${name.replace(/^\d+\.\s*/, '')}] 나의 도록에 담았습니다!`);
+      }
+      saveFavs();
+      renderAll();
+    }
+    function toggleFavOnly() {
+      ST.favOnly = !ST.favOnly;
+      const b = document.getElementById('b-fav-only');
+      b.classList.toggle('active', ST.favOnly);
+      b.textContent = ST.favOnly ? '★ 즐겨찾기만 보기 중' : '★ 즐겨찾기 도록만 보기';
+      renderMain();
+    }
+
+    function getCustomImg(id) { try { return localStorage.getItem('shinnyo_img_' + id) || ''; } catch { return ''; } }
+    function uploadImg(id) {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            localStorage.setItem('shinnyo_img_' + id, ev.target.result);
+            toast('내 폰 사진이 전시 도판에 등록되었습니다.');
+            renderMain();
+          } catch { toast('사진 용량이 너무 큽니다. 더 작은 사진을 선택해 주세요.'); }
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+    }
+    function resetImg(id) {
+      try { localStorage.removeItem('shinnyo_img_' + id); toast('기본 도판으로 복원되었습니다.'); renderMain(); } catch {}
+    }
+
+    function goHome(e) {
+      try {
+        if (location.protocol === 'about:' || location.protocol === 'blob:' || location.protocol === 'data:' || location.href.includes('usercontent') || window.self !== window.top) {
+          e.preventDefault();
+          toast('깃허브 저장소에 index.html과 같은 폴더에 올리면 메인 평생교육원으로 바로 연결됩니다.');
+          return false;
+        }
+      } catch {
+        e.preventDefault();
+        toast('실제 웹 배포 환경에서 메인 평생교육원(index.html)으로 이동합니다.');
+        return false;
+      }
+      return true;
+    }
+
+    function selectRoom(r) {
+      ST.room = r;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function onSearch(v) {
+      ST.query = v.trim().toLowerCase();
+      document.getElementById('s-clr').style.display = ST.query ? 'block' : 'none';
+      renderMain();
+    }
+    function clearSearch() {
+      ST.query = '';
+      document.getElementById('g-search').value = '';
+      document.getElementById('s-clr').style.display = 'none';
+      renderMain();
+    }
+    function cycleFont() {
+      const scales = [1, 1.12, 1.24], labels = ['글자 보통', '글자 크게', '글자 아주 크게'];
+      ST.fontIdx = (ST.fontIdx + 1) % 3;
+      document.documentElement.style.setProperty('--scale', scales[ST.fontIdx]);
+      document.getElementById('b-font').textContent = labels[ST.fontIdx];
+    }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* =====================================================================
+       9. AI 신경망 보이스(Natural) 자동 선택 + 문장 호흡 끊어 읽기 TTS
+       ===================================================================== */
+    const TTS = { voices: [], selectedURI: '', rate: 0.93, queue: [], active: false, timer: null };
+
+    function scoreKoreanVoice(v) {
+      const n = (v.name || '').toLowerCase();
+      let sc = 0;
+      if ((v.lang || '').toLowerCase().startsWith('ko')) sc += 50;
+      if (n.includes('natural')) sc += 40;
+      if (n.includes('online')) sc += 30;
+      if (n.includes('sunhi') || n.includes('injoon')) sc += 28;
+      if (n.includes('google')) sc += 24;
+      if (n.includes('yuna') || n.includes('sora')) sc += 22;
+      if (n.includes('premium') || n.includes('enhanced') || n.includes('neural')) sc += 20;
+      if (n.includes('heami') || n.includes('desktop')) sc -= 10;
+      return sc;
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      const ko = all.filter(v => (v.lang || '').toLowerCase().includes('ko') || (v.name || '').includes('한국') || (v.name || '').toLowerCase().includes('korean'));
+      ko.sort((a, b) => scoreKoreanVoice(b) - scoreKoreanVoice(a));
+      TTS.voices = ko.length ? ko : all.slice(0, 5);
+      try {
+        const sUri = localStorage.getItem('shinnyo_tts_voice');
+        const sRate = localStorage.getItem('shinnyo_tts_rate');
+        if (sRate) { TTS.rate = parseFloat(sRate) || 0.93; const rs = document.getElementById('rate-sel'); if (rs) rs.value = String(TTS.rate); }
+        if (sUri && TTS.voices.some(v => v.voiceURI === sUri)) TTS.selectedURI = sUri;
+        else if (TTS.voices.length) TTS.selectedURI = TTS.voices[0].voiceURI;
+      } catch { if (TTS.voices.length) TTS.selectedURI = TTS.voices[0].voiceURI; }
+      const sel = document.getElementById('voice-sel');
+      if (sel) {
+        sel.innerHTML = TTS.voices.length
+          ? TTS.voices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI===TTS.selectedURI?'selected':''}>${/natural|online|neural|google|yuna|sora/i.test(v.name)?'★ AI자연음 · ':''}${v.name}</option>`).join('')
+          : `<option value="">기본 한국어 음성</option>`;
+      }
+    }
+
+    function toggleVoicePanel() {
+      loadVoices();
+      const p = document.getElementById('voice-panel');
+      p.classList.toggle('open');
+      document.getElementById('b-vset').classList.toggle('active', p.classList.contains('open'));
+    }
+    function onVoiceChange(uri) { TTS.selectedURI = uri; try { localStorage.setItem('shinnyo_tts_voice', uri); } catch {} toast('보이스가 저장되었습니다.'); }
+    function onRateChange(val) { TTS.rate = parseFloat(val) || 0.93; try { localStorage.setItem('shinnyo_tts_rate', String(TTS.rate)); } catch {} toast(`낭독 속도 ${TTS.rate}x 설정됨`); }
+
+    function splitChunks(txt) {
+      const clean = (txt || '').replace(/[#*]/g, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const chunks = [];
+      clean.split(/(?<=[.!?。\n\/])\s+/).forEach(p => {
+        const s = p.trim(); if (!s) return;
+        if (s.length <= 95) chunks.push(s);
+        else {
+          let buf = '';
+          s.split(/(?<=,|，)\s+/).forEach(sub => {
+            if ((buf + ' ' + sub).length > 95 && buf) { chunks.push(buf.trim()); buf = sub; }
+            else buf = buf ? buf + ' ' + sub : sub;
+          });
+          if (buf.trim()) chunks.push(buf.trim());
+        }
+      });
+      return chunks;
+    }
+
+    function playNextChunk() {
+      if (!TTS.active || !TTS.queue.length) { stopTTS(); return; }
+      const u = new SpeechSynthesisUtterance(TTS.queue.shift());
+      u.lang = 'ko-KR'; u.rate = TTS.rate; u.pitch = 0.96;
+      const v = TTS.voices.find(x => x.voiceURI === TTS.selectedURI);
+      if (v) u.voice = v;
+      u.onend = () => { if (TTS.active) TTS.timer = setTimeout(playNextChunk, 240); };
+      u.onerror = () => { if (TTS.active) TTS.timer = setTimeout(playNextChunk, 120); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function speak(txt) {
+      if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 낭독을 지원하지 않습니다.'); return; }
+      if (!TTS.voices.length) loadVoices();
+      stopTTS();
+      TTS.queue = splitChunks(txt);
+      if (!TTS.queue.length) return;
+      TTS.active = true;
+      const v = TTS.voices.find(x => x.voiceURI === TTS.selectedURI);
+      const vn = v ? v.name.replace(/Microsoft |Google /g, '') : '기본 음성';
+      document.getElementById('tts-status').textContent = `🔊 [${vn} · ${TTS.rate}x] AI 큐레이터 해설 중...`;
+      document.getElementById('tts-bar').classList.add('active');
+      playNextChunk();
+    }
+    function stopTTS() {
+      TTS.active = false; TTS.queue = []; clearTimeout(TTS.timer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('tts-bar').classList.remove('active');
+    }
+
+    /* 라이트박스 */
+    function openLB(cat, title, sub, desc, q, ytQ, imgId, ico) {
+      const custom = imgId ? getCustomImg(imgId) : '';
+      document.getElementById('lb-cat').textContent = cat;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-sub').textContent = sub || '';
+      document.getElementById('lb-desc').textContent = desc;
+      document.getElementById('lb-img').href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q || title);
+      document.getElementById('lb-yt').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ytQ || q || title);
+      document.getElementById('lb-speak').onclick = () => speak(title + '. ' + (sub ? sub + '. ' : '') + desc);
+      document.getElementById('lb-media').innerHTML = custom
+        ? `<img src="${custom}" style="max-height:310px; border-radius:8px;" />`
+        : `<div style="padding:18px;"><div style="font-size:3.2rem; margin-bottom:8px;">${ico || '🏛️'}</div><div class="serif" style="font-size:1rem; font-weight:700;">${title}</div><div style="font-size:.76rem; opacity:.82; margin-top:5px;">아래 [🖼️ 구글 실물 이미지] 버튼으로 박물관 고화질 실물 사진을 바로 보시거나, 내 폰 사진을 등록해 나만의 도록으로 꾸밀 수 있습니다.</div></div>`;
+      document.getElementById('lb-modal').classList.add('open');
+    }
+    function closeLB() { document.getElementById('lb-modal').classList.remove('open'); }
+
+    /* =====================================================================
+       10. 공통 전시 카드 렌더러 & 화면 렌더링
+       ===================================================================== */
+    function renderArtCard(item, badgeOverride) {
+      const badge = badgeOverride || item.cat || item.c || item.g || '도록';
+      const custom = getCustomImg(item.id);
+      const faved = ST.favs.includes(item.id);
+      const fullDesc = (item.d || '') + (item.pt ? '\n\n[큐레이터 감상 포인트]\n' + item.pt : '');
+      const sT = item.n.replace(/'/g,"\\'"), sSub = (item.sub || '').replace(/'/g,"\\'"), sD = fullDesc.replace(/'/g,"\\'").replace(/\n/g,'\\n'), sQ = (item.q || item.n).replace(/'/g,"\\'"), sY = (item.yt || item.q || item.n).replace(/'/g,"\\'");
+      return `
+        <article class="art-card ${faved ? 'faved' : ''}">
+          <div>
+            <div class="photo-box" onclick="openLB('${badge}','${sT}','${sSub}','${sD}','${sQ}','${sY}','${item.id}','${item.ico || '🏛️'}')">
+              ${custom ? `<img src="${custom}" alt="${item.n}" />` : `
+                <div style="font-size:2.5rem; margin-bottom:6px;">${item.ico || '🏛️'}</div>
+                <div class="serif" style="color:#FFF4C2; font-size:.94rem; font-weight:700;">${item.n.replace(/^\d+\.\s*/, '')}</div>
+                <div style="font-size:.71rem; color:rgba(246,242,234,.8); margin-top:4px;">구글 실물 이미지 보기 ↗ · 내 사진 등록 가능</div>
+              `}
+              <span class="p-badge">${badge}</span>
+              <button class="p-fav ${faved ? 'on' : ''}" onclick="toggleFav('${item.id}','${sT}',event)" title="나의 도록에 담기">${faved ? '★' : '☆'}</button>
+              <span class="p-zoom">확대 🔍</span>
+            </div>
+
+            <h3 class="a-title serif">${item.n}</h3>
+            ${item.sub ? `<div class="a-sub">${item.sub}</div>` : ''}
+
+            ${item.d ? `<div class="info-block"><div class="lbl burg">작품 · 도상 해설</div>${item.d}</div>` : ''}
+            ${item.pt ? `<div class="point-block"><div class="lbl">🔍 큐레이터 감상 포인트</div>${item.pt}</div>` : ''}
+            ${item.s ? `<div class="info-block"><div class="lbl forest">🙏 3단계 손모양 따라하기</div><ol style="padding-left:17px; margin-top:3px;">${item.s.map(st => `<li>${st}</li>`).join('')}</ol></div>` : ''}
+          </div>
+
+          <div class="act-row">
+            <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.q || item.n)}" target="_blank" rel="noopener" class="btn-g">🖼️ 구글 실물 이미지 ↗</a>
+            ${item.yt ? `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(item.yt)}" target="_blank" rel="noopener" class="btn-o">▶️ 영상 ↗</a>` : ''}
+            <button class="btn-o" onclick="speak('${sT}. ${sSub}. ${(item.d || (item.s ? item.s.join(' ') : '')).replace(/'/g,"\\'")} ${(item.pt || '').replace(/'/g,"\\'")}')">🔊 해설</button>
+            <button class="btn-o" onclick="uploadImg('${item.id}')">📷 내 사진</button>
+            ${custom ? `<button class="btn-o" onclick="resetImg('${item.id}')">초기화</button>` : ''}
+          </div>
+        </article>`;
+    }
+
+    function filterList(arr) {
+      return arr.filter(item => {
+        if (ST.favOnly && !ST.favs.includes(item.id)) return false;
+        if (ST.query) {
+          const blob = (item.n + (item.sub||'') + (item.d||'') + (item.pt||'') + (item.cat||'') + (item.c||'') + (item.g||'') + (item.s ? item.s.join(' ') : '')).toLowerCase();
+          if (!blob.includes(ST.query)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderNavs() {
+      document.getElementById('fav-txt').textContent = `★ 나의 도록 ${ST.favs.length}점`;
+      document.getElementById('sidebar').innerHTML =
+        `<div class="side-title">🏛️ 디지털 박물관 5대 전시실</div>` +
+        ROOMS.map(r => `<button class="side-btn ${ST.room === r.id ? 'active' : ''}" onclick="selectRoom('${r.id}')">
+          <span>${r.ico} ${r.label}</span>
+          <span class="cnt-badge">${r.cnt}</span>
+        </button>`).join('');
+
+      document.getElementById('mob-tabs').innerHTML = ROOMS.map(r =>
+        `<button class="mtab ${ST.room === r.id ? 'active' : ''}" onclick="selectRoom('${r.id}')">${r.ico} ${r.label}</button>`
+      ).join('');
+    }
+
+    function renderMain() {
+      const rm = ROOMS.find(x => x.id === ST.room) || ROOMS[0];
+      let content = '';
+
+      if (ST.room === 'statues') {
+        const cats = ['전체','와불','좌불','입상','반가사유상','마애불·대불'];
+        const list = filterList(ST.statueCat === '전체' ? STATUES_12 : STATUES_12.filter(x => x.cat === ST.statueCat));
+        content = `
+          ${!ST.favOnly && !ST.query ? `
+            <div class="sec-box">
+              <div class="lbl burg">📌 전시실 입문 가이드 — 불상 읽는 법 6대 핵심 포인트</div>
+              <h2 class="serif" style="font-size:1.05rem; color:var(--burgundy); margin-bottom:10px;">알고 보면 백 배 더 보이는 불상의 32상 · 광배 · 대좌</h2>
+              <div class="grid3">
+                ${STATUE_GUIDE_6.map(g => `
+                  <div class="info-block" style="margin:0; display:flex; flex-direction:column; justify-content:space-between;">
+                    <div>
+                      <div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.9rem; margin-bottom:3px;">${g.n}</div>
+                      <p style="font-size:.8rem; color:var(--ink2); margin-bottom:7px;">${g.d}</p>
+                    </div>
+                    <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(g.q)}" target="_blank" rel="noopener" class="btn-o" style="align-self:flex-start;">🖼️ 예시 사진 ↗</a>
+                  </div>`).join('')}
+              </div>
+            </div>` : ''}
+          <div class="chips">${cats.map(c => `<button class="chip ${ST.statueCat===c?'active':''}" onclick="ST.statueCat='${c}';renderMain();">${c}</button>`).join('')}</div>
+          ${list.length ? `<div class="grid">${list.map(x => renderArtCard(x)).join('')}</div>` : emptyBox()}
+        `;
+      } else if (ST.room === 'mandala') {
+        const mz = MANDALA_ZONES[ST.mandalaKey];
+        const list = filterList(WRATH_GUARDIANS);
+        content = `
+          ${!ST.favOnly && !ST.query ? `
+            <div class="sec-box">
+              <div class="lbl burg">☸️ 인터랙티브 도식 — 각 영역을 눌러 양계 만다라의 비밀을 탐험하세요</div>
+              <h2 class="serif" style="font-size:1.06rem; color:var(--burgundy); margin-bottom:10px;">밀교 양계 만다라 (태장계 · 금강계) 구조도</h2>
+              <div class="svg-box">
+                <svg viewBox="0 0 600 260" width="100%" style="max-width:580px; margin:0 auto;">
+                  <!-- 태장계 (좌) -->
+                  <g class="svg-node" onclick="ST.mandalaKey='taizo_outer';renderMain();">
+                    <rect x="20" y="20" width="210" height="210" rx="10" fill="rgba(91,26,28,0.14)" stroke="${ST.mandalaKey==='taizo_outer'?'#5B1A1C':'#B58E43'}" stroke-width="${ST.mandalaKey==='taizo_outer'?3:1.5}"/>
+                    <text x="125" y="42" font-size="11.5" font-weight="700" fill="#5B1A1C" text-anchor="middle">태장계 만다라 (대자비·12대원)</text>
+                    <text x="125" y="216" font-size="10" fill="#4A433C" text-anchor="middle">외곽: 지명원(부동명왕)·관음·금강수원</text>
+                  </g>
+                  <g class="svg-node" onclick="ST.mandalaKey='taizo_center';renderMain();">
+                    <circle cx="125" cy="128" r="56" fill="#5B1A1C" stroke="${ST.mandalaKey==='taizo_center'?'#FFF4C2':'#B58E43'}" stroke-width="${ST.mandalaKey==='taizo_center'?3:1.8}"/>
+                    <text x="125" y="123" font-size="11.5" font-weight="700" fill="#FFF4C2" text-anchor="middle">중대팔엽원</text>
+                    <text x="125" y="140" font-size="9.5" fill="#F6F2EA" text-anchor="middle">대일여래 (법계정인)</text>
+                  </g>
+
+                  <!-- 중앙 양계불이 연결 -->
+                  <g class="svg-node" onclick="ST.mandalaKey='ryokai';renderMain();">
+                    <line x1="230" y1="128" x2="370" y2="128" stroke="#B58E43" stroke-width="2.5" stroke-dasharray="4,3"/>
+                    <rect x="252" y="102" width="96" height="52" rx="26" fill="${ST.mandalaKey==='ryokai'?'#270F11':'#B58E43'}" stroke="#FFF4C2" stroke-width="2"/>
+                    <text x="300" y="124" font-size="11" font-weight="700" fill="#FDFBF7" text-anchor="middle">양계불이</text>
+                    <text x="300" y="140" font-size="9" fill="#FFF4C2" text-anchor="middle">자비 + 지혜</text>
+                  </g>
+
+                  <!-- 금강계 (우) -->
+                  <g class="svg-node" onclick="ST.mandalaKey='kongo_center';renderMain();">
+                    <rect x="370" y="20" width="210" height="210" rx="10" fill="rgba(27,58,47,0.14)" stroke="${ST.mandalaKey==='kongo_center'?'#1B3A2F':'#B58E43'}" stroke-width="${ST.mandalaKey==='kongo_center'?3:1.5}"/>
+                    <text x="475" y="42" font-size="11.5" font-weight="700" fill="#1B3A2F" text-anchor="middle">금강계 만다라 (지혜·9회)</text>
+                    <rect x="415" y="68" width="120" height="120" rx="6" fill="#1B3A2F" stroke="#FFF4C2" stroke-width="1.5"/>
+                    <line x1="455" y1="68" x2="455" y2="188" stroke="rgba(245,230,196,.4)" stroke-width="1"/>
+                    <line x1="495" y1="68" x2="495" y2="188" stroke="rgba(245,230,196,.4)" stroke-width="1"/>
+                    <line x1="415" y1="108" x2="535" y2="108" stroke="rgba(245,230,196,.4)" stroke-width="1"/>
+                    <line x1="415" y1="148" x2="535" y2="148" stroke="rgba(245,230,196,.4)" stroke-width="1"/>
+                    <text x="475" y="125" font-size="10.5" font-weight="700" fill="#FFF4C2" text-anchor="middle">성신회 (중앙)</text>
+                    <text x="475" y="140" font-size="9" fill="#F6F2EA" text-anchor="middle">대일여래 (지권인)</text>
+                    <text x="475" y="216" font-size="10" fill="#4A433C" text-anchor="middle">9단계 깨달음의 상승 구조</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="info-block" style="border-left:4px solid var(--burgundy);">
+                <div class="serif" style="font-weight:700; color:var(--burgundy); font-size:.98rem; margin-bottom:2px;">${mz.t}</div>
+                <div style="font-size:.77rem; color:var(--forest); font-weight:600; margin-bottom:6px;">${mz.sub}</div>
+                <p style="font-size:.83rem; margin-bottom:9px;">${mz.d}</p>
+                <div class="act-row">
+                  <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(mz.q)}" target="_blank" rel="noopener" class="btn-g">🖼️ 구글 만다라 실물 보기 ↗</a>
+                  <button class="btn-o" onclick="speak('${mz.t}. ${mz.d.replace(/'/g,"\\'")}')">🔊 해설 듣기</button>
+                </div>
+              </div>
+            </div>` : ''}
+          <div style="margin-bottom:10px; font-size:.88rem; font-weight:700; color:var(--burgundy);" class="serif">🔥 흑청색 부동명왕 · 오대명왕 · 사천왕 도상학 (${list.length}존)</div>
+          ${list.length ? `<div class="grid">${list.map(x => renderArtCard(x)).join('')}</div>` : emptyBox()}
+        `;
+      } else if (ST.room === 'mudras') {
+        const gs = ['전체','기본 7대 수인','아미타 구품인','밀교 4대 수인'];
+        const list = filterList(ST.mudraGroup === '전체' ? MUDRAS_20 : MUDRAS_20.filter(x => x.g === ST.mudraGroup));
+        content = `
+          <div class="chips">${gs.map(g => `<button class="chip ${ST.mudraGroup===g?'active':''}" onclick="ST.mudraGroup='${g}';renderMain();">${g}</button>`).join('')}</div>
+          ${list.length ? `<div class="grid">${list.map(x => renderArtCard(x)).join('')}</div>` : emptyBox()}
+        `;
+      } else if (ST.room === 'robes') {
+        const cs = ['전체','승복 · 한국','승복 · 일본','승복 · 동남아','승복 · 티베트','승복 · 중국','승복 · 대만','불교 법구'];
+        const list = filterList(ST.robeCat === '전체' ? ROBES_TOOLS_14 : ROBES_TOOLS_14.filter(x => x.cat === ST.robeCat));
+        content = `
+          <div class="chips">${cs.map(c => `<button class="chip ${ST.robeCat===c?'active':''}" onclick="ST.robeCat='${c}';renderMain();">${c}</button>`).join('')}</div>
+          ${list.length ? `<div class="grid">${list.map(x => renderArtCard(x)).join('')}</div>` : emptyBox()}
+        `;
+      } else {
+        const cs = ['전체','한국','일본','인도·동남아','중국·티베트'];
+        const list = filterList(ST.relicCat === '전체' ? RELICS_20 : RELICS_20.filter(x => x.c === ST.relicCat));
+        content = `
+          <div class="chips">${cs.map(c => `<button class="chip ${ST.relicCat===c?'active':''}" onclick="ST.relicCat='${c}';renderMain();">${c}</button>`).join('')}</div>
+          ${list.length ? `<div class="grid">${list.map(x => renderArtCard(x)).join('')}</div>` : emptyBox()}
+        `;
+      }
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <div style="font-size:.74rem; color:#F5E6C4; letter-spacing:.04em;">${rm.ico} 제3전시관 · 불교 미술 · 도상 · 수인 · 만다라 디지털 박물관</div>
+          <h1 class="serif">${rm.label} ${ST.favOnly ? '(나의 즐겨찾기 도록)' : ''}</h1>
+          <p>${rm.desc}</p>
+        </div>
+        ${content}
+      `;
+    }
+
+    function emptyBox() {
+      return `<div style="background:var(--card); border:1px solid var(--border-strong); border-radius:12px; padding:32px 18px; text-align:center;">
+        <div style="font-size:2.4rem; margin-bottom:8px;">🏛️</div>
+        <div class="serif" style="font-size:1rem; font-weight:700; color:var(--burgundy); margin-bottom:6px;">
+          ${ST.favOnly ? '이 전시실에는 아직 즐겨찾기(★)한 전시품이 없습니다.' : '검색 조건에 맞는 전시품이 없습니다.'}
+        </div>
+        <button class="btn-p" style="margin-top:8px;" onclick="ST.favOnly=false;clearSearch();renderAll();">전체 전시품 보기</button>
+      </div>`;
+    }
+
+    function renderAll() {
+      renderNavs();
+      renderMain();
+    }
+
+    window.onload = () => {
+      document.getElementById('logo-slot').innerHTML = LOGO_SVG;
+      loadFavs();
+      loadVoices();
+      if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+      renderAll();
+    };
+  </script>
+</body>
+</html>

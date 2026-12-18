@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>불교 철학 · 현대과학 · 세계 종교 비교관 — 신뇨엔 불교 평생교육원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       국립중앙박물관 & 교토 선(禪) 아카이브 디자인 시스템
+       제5전시관 · 불교 철학 · 현대과학(양자역학·뇌과학) · 세계 종교 비교관
+       ===================================================================== */
+    :root {
+      --bg: #F6F2EA;
+      --card: #FDFBF7;
+      --panel: #EFE9DE;
+      --subtle: #E6DDD0;
+      --burgundy: #5B1A1C;
+      --burgundy-soft: #F6EAEA;
+      --forest: #1B3A2F;
+      --forest-soft: #E8F0EC;
+      --gold: #B58E43;
+      --gold-soft: #FAF2E1;
+      --ink: #1E1B18;
+      --ink2: #4A433C;
+      --muted: #786F65;
+      --border: #DDD3C3;
+      --border-strong: #C9BBA5;
+      --shadow: 0 2px 14px rgba(30, 27, 24, 0.06);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E4DDD0;
+      color: var(--ink);
+      line-height: 1.76;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* 전체 쉘 */
+    .shell {
+      min-height: 100vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(30, 27, 24, 0.12);
+      position: relative;
+      padding-bottom: 44px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 242, 234, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px 10px;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.75;
+    }
+    .h-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(30,27,24,.2)); }
+    .brand-t { font-size: 1.02rem; font-weight: 700; color: var(--burgundy); line-height: 1.25; }
+    .brand-s { font-size: 0.7rem; color: var(--muted); }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #FDFBF7;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(181, 142, 67, 0.5);
+      flex-shrink: 0;
+    }
+    .btn-home:hover { opacity: 0.9; }
+
+    /* 유틸리티 바 */
+    .util-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .util-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .cbtn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink2);
+      transition: 0.15s;
+    }
+    .cbtn.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 600; }
+
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--ink2);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* 검색창 */
+    .s-wrap { position: relative; }
+    .s-inp {
+      width: 100%;
+      padding: 8px 34px 8px 46px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 0.82rem;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+    .s-inp:focus { border-color: var(--burgundy); box-shadow: 0 0 0 2px rgba(91,26,28,.12); }
+    .s-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 0.74rem; font-weight: 600; color: var(--muted); pointer-events: none; }
+    .s-clr { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.8rem; padding: 2px 6px; display: none; }
+
+    /* 보이스 설정 & TTS 바 */
+    .voice-panel {
+      display: none;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      font-size: 0.78rem;
+    }
+    .voice-panel.open { display: block; }
+    .v-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .v-sel {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.77rem;
+      max-width: 240px;
+    }
+    .tts-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--forest);
+      color: #FDFBF7;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+    }
+    .tts-bar.active { display: flex; }
+
+    /* 워크스페이스 */
+    .workspace { display: flex; min-height: calc(100vh - 160px); }
+    .sidebar {
+      display: none;
+      width: 266px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border-strong);
+      padding: 16px 12px;
+      position: sticky;
+      top: 148px;
+      height: calc(100vh - 148px);
+      overflow-y: auto;
+    }
+    .side-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8F6B24;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 10px;
+    }
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 11px;
+      border-radius: var(--r-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-align: left;
+      margin-bottom: 5px;
+      transition: 0.15s;
+    }
+    .side-btn:hover { background: var(--subtle); }
+    .side-btn.active { background: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+    .cnt-badge {
+      font-size: 0.69rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(30,27,24,0.08);
+      color: var(--ink2);
+      flex-shrink: 0;
+    }
+    .side-btn.active .cnt-badge { background: rgba(255,255,255,0.2); color: #FFF8E7; }
+
+    /* 모바일 상단 전시실 탭 */
+    .mob-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-strong);
+      -webkit-overflow-scrolling: touch;
+    }
+    .mob-tabs::-webkit-scrollbar { display: none; }
+    .mtab {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--ink2);
+    }
+    .mtab.active { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+
+    /* 메인 콘텐츠 */
+    .main { flex: 1; min-width: 0; padding: 16px 14px 28px; }
+
+    /* 배너 */
+    .hero {
+      background: linear-gradient(135deg, #270F11 0%, #5B1A1C 55%, #1B3A2F 100%);
+      color: #F6F2EA;
+      border-radius: var(--r-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(181, 142, 67, 0.65);
+      box-shadow: 0 4px 16px rgba(30, 27, 24, 0.14);
+    }
+    .hero h1 { font-size: 1.28rem; font-weight: 700; margin: 4px 0 6px; line-height: 1.35; }
+    .hero p { font-size: 0.83rem; color: rgba(246, 242, 234, 0.9); }
+
+    /* 필터 칩 */
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink2);
+    }
+    .chip.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 700; }
+
+    /* 가로 타일 카드 그리드 + 선택 항목 전체폭 펼침 */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; align-items: stretch; }
+    .p-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--burgundy);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .p-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(30, 27, 24, 0.1); }
+    .p-card.faved { border-top-color: var(--gold); background: #FFFDFA; }
+    .p-card.forest-top { border-top-color: var(--forest); }
+    .p-card.gold-top { border-top-color: var(--gold); }
+    .p-card.open { border-color: var(--burgundy); box-shadow: 0 6px 20px rgba(91, 26, 28, 0.18); }
+
+    /* 카드뉴스형 타일 본체 (번호·별표 상단 / 제목 중앙 / 키워드 하단) */
+    .acc-head {
+      width: 100%;
+      height: 100%;
+      min-height: 118px;
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      background: var(--card);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .acc-head:hover { background: var(--panel); }
+    .p-card.open .acc-head { background: var(--burgundy); color: #FDFBF7; }
+    .p-card.open .acc-head .tile-num { background: rgba(255, 248, 231, 0.16); color: #FFF4C2; border-color: rgba(255, 244, 194, 0.35); }
+    .p-card.open .acc-head .c-title { color: #FFF8E7; }
+    .p-card.open .acc-head .tile-kw { color: rgba(246, 242, 234, 0.85); }
+
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tile-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: var(--gold-soft);
+      border: 1px solid rgba(181, 142, 67, 0.38);
+      border-radius: 999px;
+      padding: 2px 8px;
+      letter-spacing: 0.02em;
+    }
+    .fav-btn {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--bg); border: 1px solid var(--border-strong);
+      color: var(--muted); font-size: 0.84rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fav-btn.on { background: var(--gold); color: #270F11; border-color: var(--gold); }
+
+    .c-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+    .tile-kw {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 선택된 카드의 상세 패널 (그리드 전체 폭 차지) */
+    .detail-panel {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1.5px solid var(--burgundy);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--r-md);
+      padding: 16px 17px;
+      box-shadow: 0 6px 20px rgba(30, 27, 24, 0.1);
+    }
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-sub { font-size: 0.8rem; font-weight: 600; color: var(--forest); margin-top: 3px; }
+
+    .blk {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--burgundy);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.74;
+      white-space: pre-line;
+    }
+    .blk-forest {
+      background: var(--forest-soft);
+      border: 1px solid rgba(27,58,47,.24);
+      border-left: 3px solid var(--forest);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.74;
+      white-space: pre-line;
+    }
+    .blk-burg {
+      background: var(--burgundy-soft);
+      border: 1px solid rgba(91,26,28,.22);
+      border-left: 3px solid var(--burgundy);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      color: #4D1517;
+      line-height: 1.74;
+      white-space: pre-line;
+    }
+    .blk-gold {
+      background: var(--gold-soft);
+      border: 1px solid rgba(181,142,67,.4);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--ink2);
+      line-height: 1.72;
+      white-space: pre-line;
+    }
+    .lbl { font-size: 0.71rem; font-weight: 700; color: #8F6B24; margin-bottom: 3px; }
+    .lbl.forest { color: var(--forest); }
+    .lbl.burg { color: var(--burgundy); }
+
+    /* 비교표 (축의 시대 종합 · 가로 스크롤 없음) */
+    .tbl-wrap {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--gold);
+      border-radius: var(--r-md);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 0.79rem; table-layout: fixed; }
+    table.tbl th { background: var(--forest); color: #FDFBF7; padding: 8px 9px; text-align: left; }
+    table.tbl td { padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+    table.tbl tr:nth-child(even) td { background: var(--bg); }
+
+    /* 버튼 */
+    .act-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; }
+    .btn-p {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 11px; border-radius: var(--r-sm);
+      background: var(--burgundy); color: #FDFBF7; font-size: 0.76rem; font-weight: 600;
+    }
+    .btn-g {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 11px; border-radius: var(--r-sm);
+      background: var(--forest); color: #FDFBF7; font-size: 0.76rem; font-weight: 600;
+    }
+    .btn-o {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 10px; border-radius: var(--r-sm);
+      background: var(--card); border: 1px solid var(--border-strong); color: var(--ink);
+      font-size: 0.75rem; font-weight: 500;
+    }
+    .btn-o:hover { border-color: var(--burgundy); color: var(--burgundy); }
+
+    /* 토스트 */
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: #1E1B18; color: #F6F2EA;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; z-index: 120;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (min-width: 900px) {
+      .sidebar { display: block; }
+      .mob-tabs { display: none; }
+      .main { padding: 24px 32px 40px; }
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .hero { padding: 24px 28px; }
+      .hero h1 { font-size: 1.48rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- 상단 헤더 -->
+    <header class="header">
+      <div class="h-top">
+        <div class="brand">
+          <div class="brand-logo" id="logo-slot"></div>
+          <div style="min-width:0;">
+            <div class="brand-t serif">불교 철학 · 현대과학 · 세계 종교 비교관</div>
+            <div class="brand-s">신뇨엔 불교 평생교육원 · 제5전시관 (8대 철학 · 반야심경/양자역학 · 뇌과학 · 축의 시대 6대 종교)</div>
+          </div>
+        </div>
+        <a href="index.html" class="btn-home" onclick="return goHome(event)">← 메인 평생교육원</a>
+      </div>
+
+      <div class="util-bar">
+        <div class="util-btns">
+          <button id="b-font" class="cbtn" onclick="cycleFont()">글자 보통</button>
+          <button id="b-fav-only" class="cbtn" onclick="toggleFavOnly()">★ 나의 철학 노트만 보기</button>
+          <button id="b-vset" class="cbtn" onclick="toggleVoicePanel()">AI 보이스</button>
+        </div>
+        <div class="prog-wrap" onclick="toggleFavOnly()" title="내가 저장한 철학·과학 노트">
+          <span id="fav-txt">★ 철학 노트 0편</span>
+        </div>
+      </div>
+
+      <div class="s-wrap">
+        <span class="s-ico">검색</span>
+        <input id="g-search" class="s-inp" type="text" placeholder="철학·과학·종교 검색 (예: 연기, 공, 유식, 관찰자 효과, 양자 얽힘, 편도체, DMN, 공자, 노자, 소크라테스)" oninput="onSearch(this.value)" />
+        <button id="s-clr" class="s-clr" onclick="clearSearch()">✕</button>
+      </div>
+    </header>
+
+    <div id="voice-panel" class="voice-panel">
+      <div class="v-row">
+        <strong style="color:var(--burgundy);">AI 강연자 보이스 설정:</strong>
+        <select id="voice-sel" class="v-sel" onchange="onVoiceChange(this.value)"></select>
+        <select id="rate-sel" class="v-sel" onchange="onRateChange(this.value)">
+          <option value="0.82">느리게 (0.82x)</option>
+          <option value="0.93" selected>차분하게 (0.93x · 추천)</option>
+          <option value="1.05">보통 (1.05x)</option>
+          <option value="1.18">빠르게 (1.18x)</option>
+        </select>
+        <button class="btn-o" onclick="speak('나무아미타불. 불교 철학과 현대 양자역학, 뇌과학, 그리고 세계 6대 종교의 지혜를 비교하는 제5전시관입니다.')">미리듣기</button>
+      </div>
+    </div>
+
+    <div id="tts-bar" class="tts-bar">
+      <span id="tts-status">AI 강연자가 철학·과학 해설을 들려드리고 있습니다.</span>
+      <button onclick="stopTTS()" style="background:rgba(255,255,255,.24); color:#fff; padding:3px 10px; border-radius:999px; font-size:.74rem; font-weight:700;">정지</button>
+    </div>
+
+    <!-- 모바일 상단 전시실 탭 -->
+    <div class="mob-tabs" id="mob-tabs"></div>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="main" id="app"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. 신뇨엔 황금 8살 법륜 SVG 로고
+       ===================================================================== */
+    const LOGO_SVG = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C2"/><stop offset="50%" stop-color="#C89E4A"/><stop offset="100%" stop-color="#87601B"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#270F11" stroke="url(#gR)" stroke-width="2.6"/><g fill="url(#gR)"><polygon points="60,5 65,18 60,22 55,18"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(45 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(90 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(135 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(180 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(225 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(270 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(315 60 60)"/></g><g stroke="url(#gR)" stroke-width="3.6"><line x1="60" y1="22" x2="60" y2="98"/><line x1="22" y1="60" x2="98" y2="60"/><line x1="33" y1="33" x2="87" y2="87"/><line x1="87" y1="33" x2="33" y2="87"/></g><circle cx="60" cy="60" r="37" fill="none" stroke="url(#gR)" stroke-width="7"/><circle cx="60" cy="60" r="10" fill="url(#gR)"/><circle cx="60" cy="60" r="4" fill="#FFF8D6"/></svg>`;
+
+    /* =====================================================================
+       2. 4대 전시실 정의
+       ===================================================================== */
+    const ROOMS = [
+      { id:'phil8', label:'제1실 · 불교 8대 핵심 철학', cnt:'8강', desc:'1번부터 8번까지 항목을 눌러 핵심 철학·현대적 의미·일상 실천을 펼쳐 볼 수 있습니다.' },
+      { id:'quantum', label:'제2실 · 반야심경 vs 양자역학', cnt:'11편', desc:'비슷한 점, 다른 점, 오해 팩트체크 항목을 눌러 상세 비교를 펼쳐 볼 수 있습니다.' },
+      { id:'neuro', label:'제3실 · 명상과 현대 뇌과학', cnt:'6편', desc:'뇌과학 연구와 불교 수행의 접점을 항목별로 눌러 펼쳐 볼 수 있습니다.' },
+      { id:'axial', label:'제4실 · 축의 시대 6대 종교 비교', cnt:'6사상', desc:'종교·철학 이름을 눌러 탄생 일화, 핵심 교리, 비슷한 점·다른 점을 펼쳐 볼 수 있습니다.' }
+    ];
+
+    /* =====================================================================
+       3. 제1실 데이터: 불교 8대 핵심 철학 강좌 (8강)
+       ===================================================================== */
+    const PHIL_8 = [
+      {
+        id:'ph1', tag:'제1강 · 근본 진리',
+        title:'1. 연기법 (緣起法 · 상호의존의 원리)',
+        sub:'此有故彼有 此生故彼生 — 이것이 있으므로 저것이 있다',
+        core:'우주의 어떤 존재도 혼자 힘으로 독립해 생겨나거나 유지되지 않습니다. 모든 존재는 수많은 원인과 조건(인연)이 맞물려 서로 의지하며 존재합니다. 사리불은 이를 "두 개의 갈대 다발이 서로 기대어 서 있는 것"에 비유했습니다.',
+        modern:'오늘 우리가 먹는 밥 한 공기에는 농부의 땀, 햇빛, 비, 흙, 운전기사, 가족의 정성이 모두 녹아 있습니다. 생태계와 인간 사회 전체가 하나의 거대한 생명 네트워크로 연결되어 있다는 현대 생태학·시스템 이론의 선구입니다.',
+        practice:'"나 혼자 잘나서 살았다"는 교만을 내려놓고, 오늘 내가 누리는 물 한 잔과 평범한 하루에 수많은 인연이 깃들어 있음을 감사해 보십시오.',
+        q:'불교 연기법 십이연기 갈대 다발 비유', yt:'불교 연기법 쉽게 이해하기 강의'
+      },
+      {
+        id:'ph2', tag:'제2강 · 마음의 의학',
+        title:'2. 사성제 · 팔정도 (四聖諦 · 八正道)',
+        sub:'고(진단) · 집(원인) · 멸(치유) · 도(처방)의 합리적 치유학',
+        core:'부처님은 철학자가 아니라 뛰어난 의사처럼 삶의 고통을 네 단계로 진단했습니다. ① 삶에는 괴로움이 있다(고) ② 그 원인은 끝없는 집착과 갈애다(집) ③ 집착을 내려놓으면 괴로움은 반드시 사라진다(멸) ④ 그 구체적 처방이 정견·정어·정념 등 여덟 가지 바른 길(팔정도)이다.',
+        modern:'운명이나 신의 벌을 탓하며 체념하는 대신, 문제의 원인을 객관적으로 분석하고 행동과 습관(팔정도)을 바꾸어 스스로 치유하는 가장 합리적이고 과학적인 자기 계발 체계입니다.',
+        practice:'힘든 일이 닥쳤을 때 감정에 매몰되지 말고 "지금 내 마음을 괴롭히는 집착(원인)은 무엇인가?" 한 걸음 물러나 의사처럼 진단해 보십시오.',
+        q:'불교 사성제 팔정도 고집멸도 도식', yt:'사성제 팔정도 쉽게 설명'
+      },
+      {
+        id:'ph3', tag:'제3강 · 존재의 법칙',
+        title:'3. 삼법인 (三法印 · 무상 · 무아 · 열반)',
+        sub:'諸行無常 諸法無我 涅槃寂靜 — 변하지 않는 것은 없다',
+        core:'① 제행무상: 세상의 모든 현상은 찰나마다 끊임없이 변합니다. ② 제법무아: 변하지 않고 고정된 "나(영원한 실체)"란 없습니다. ③ 열반적정: 무상과 무아를 있는 그대로 받아들여 집착을 놓으면 고요한 평화(열반)가 찾아옵니다.',
+        modern:'변화하는 세상 속에서 "영원히 젊고, 영원히 내 뜻대로 되길" 고집하기 때문에 고통이 생깁니다. 무상(변화)을 받아들이면 실패도 영원하지 않고, 지금 곁에 있는 가족과의 오늘이 기적처럼 소중해집니다.',
+        practice:'화가 나거나 우울할 때 "이 감정도 무상하여 곧 지나간다"고 되뇌며, 오늘 만나는 소중한 이에게 따뜻한 말 한마디를 아끼지 마십시오.',
+        q:'불교 삼법인 제행무상 제법무아 열반적정', yt:'삼법인 무상 무아 열반 강의'
+      },
+      {
+        id:'ph4', tag:'제4강 · 중관 철학',
+        title:'4. 공(空)과 중도 (中道 · 용수의 중관철학)',
+        sub:'色卽是空 空卽是色 — 비어 있기에 무엇이든 될 수 있다',
+        core:'공(空)은 "아무것도 없는 텅 빈 허무"가 아닙니다. 고정불변하는 딱딱한 실체(자성)가 비어 있다는 뜻입니다. 물이 고정된 모양이 없기에(공) 컵에 담으면 컵 모양이 되고 얼음·수증기가 되듯, 비어 있기에 무한한 변화와 자비가 가능합니다.',
+        modern:'"나는 원래 이런 사람이야", "저 사람은 절대 안 변해"라는 고정관념을 깨뜨립니다. 공의 지혜는 있음(집착)과 없음(허무)의 양극단을 떠난 유연한 중도(中道)의 자유를 선사합니다.',
+        practice:'나 자신이나 타인에게 "원래 저런 사람"이라고 딱지를 붙이지 말고, 인연에 따라 언제든 새롭게 변화할 수 있는 가능성을 열어 두십시오.',
+        q:'용수보살 중관철학 공 사상 반야심경', yt:'반야심경 공 사상 용수 중론 쉽게 이해하기'
+      },
+      {
+        id:'ph5', tag:'제5강 · 심층 심리학',
+        title:'5. 유식 철학 (唯識 · 아뢰야식과 전식득지)',
+        sub:'一切唯心造 — 내 마음의 창고(아뢰야식)가 세상을 빚는다',
+        core:'인도의 무착·세친 보살이 완성한 불교 심층 심리학입니다. 인간의 의식을 8단계로 분석하며, 가장 깊은 8번째 무의식 창고인 "아뢰야식(阿賴耶識)"에 우리가 지은 말과 행동의 습관 씨앗(종자·업)이 저장되어 미래의 인식과 삶을 만들어 낸다고 봅니다.',
+        modern:'프로이트와 융의 무의식 심리학을 1,500년 앞선 통찰입니다. 묵은 나쁜 습관의 씨앗을 선한 말과 행동(훈습)으로 꾸준히 바꾸어 나가면, 번뇌의 의식이 지혜로 탈바꿈합니다(전식득지).',
+        practice:'오늘 내가 내뱉는 말 한마디와 행동 하나가 내 마음 창고(아뢰야식)에 심는 씨앗임을 기억하고, 감사와 친절의 씨앗을 심어 보십시오.',
+        q:'불교 유식학 팔식 아뢰야식 도식', yt:'유식불교 아뢰야식 심리학 강의'
+      },
+      {
+        id:'ph6', tag:'제6강 · 우주 조화론',
+        title:'6. 화엄 철학 (華嚴 · 인드라망과 일즉일체)',
+        sub:'一卽一切 一切卽一 — 하나가 전체요 전체가 하나다',
+        core:'『화엄경』과 신라 의상 대사의 『화엄일승법계도』가 밝힌 우주적 조화의 철학입니다. 제석천 궁전의 보석 그물(인드라망)에 박힌 수많은 보석이 서로의 빛을 끝없이 반사하듯, 온 우주의 모든 생명은 서로를 비추며 하나의 전체를 이룹니다(원융무애).',
+        modern:'부분의 합이 전체라는 기계론적 세계관을 넘어, 한 사람의 작은 친절과 치유가 가정과 사회, 지구 전체의 빛을 바꾼다는 홀로그램적 연대 의식을 보여줍니다.',
+        practice:'남이 잘되는 일을 질투 대신 내 일처럼 기뻐해 주며(수희공덕), 나와 이웃이 인드라망의 빛으로 연결되어 있음을 느껴 보십시오.',
+        q:'화엄경 인드라망 의상대사 화엄일승법계도', yt:'화엄경 인드라망 원융무애 강의'
+      },
+      {
+        id:'ph7', tag:'제7강 · 희망의 인간학',
+        title:'7. 불성 · 여래장 사상 (佛性 · 대반열반경)',
+        sub:'一切衆生 悉有佛性 — 모든 생명 안에 부처의 씨앗이 있다',
+        core:'『대반열반경』이 선포한 대승불교 최고의 인간 존엄 선언입니다. 마치 짙은 먹구름이 태양을 가려도 태양이 사라지지 않고, 흙 속에 묻힌 황금이 빛을 잃지 않듯, 모든 인간과 생명 안에는 본래 티 없이 맑은 부처의 성품(불성)이 갖추어져 있습니다.',
+        modern:'인간을 죄인이나 결함 있는 존재로 보지 않고, 무한한 선함과 깨달음의 잠재력을 지닌 존귀한 존재로 바라봅니다. 신뇨엔의 접심(마음의 거울)은 바로 이 내 안의 불성을 닦아 드러내는 수행입니다.',
+        practice:'스스로가 부족하게 느껴질 때마다 "내 이마 속에도 빛나는 황금 보배(불성)가 있다"고 격려하며 당당하게 하루를 열어 보십시오.',
+        q:'대반열반경 불성 여래장 사상', yt:'대반열반경 일체중생 실유불성 강의'
+      },
+      {
+        id:'ph8', tag:'제8강 · 실천 윤리학',
+        title:'8. 보살 사상 · 육바라밀 · 이타행 (利他行)',
+        sub:'상구보리 하화중생 — 남을 도울 때 내가 가장 먼저 행복해진다',
+        core:'나 혼자만의 해탈에 머무르지 않고 고통받는 이웃과 함께 깨달음으로 나아가는 보살의 실천 철학입니다. 보시(나눔)·지계(바른 삶)·인욕(참음)·정진(노력)·선정(안정)·지혜(통찰)의 육바라밀과, 신뇨엔의 3대 실천(환희·보시·봉사)으로 완성됩니다.',
+        modern:'현대 긍정심리학에서도 "이타적 베풂과 봉사가 인간의 행복지수와 수명을 가장 크게 높인다(헬퍼스 하이)"는 사실이 입증되었습니다. 남을 위한 기도와 봉사가 곧 나를 치유하는 최고의 길입니다.',
+        practice:'오늘 하루 가족이나 이웃을 위해 생색내지 않는 작은 친절(무주상보시) 한 가지를 먼저 실천해 보십시오.',
+        q:'불교 보살 육바라밀 보시 지계 인욕', yt:'대승불교 보살사상 육바라밀 강의'
+      }
+    ];
+
+    /* =====================================================================
+       4. 제2실 데이터: 반야심경·불교 vs 양자역학 3단 심층 비교
+       ===================================================================== */
+    const QUANTUM_DATA = {
+      similar: [
+        {
+          id:'qs1', tag:'비슷한 점 ① · 비실체성',
+          title:'색즉시공 공즉시색 ↔ 물질의 비실체성과 입자-파동 이중성',
+          bud:'반야심경은 눈에 보이는 물질(색)에 영원불변하는 딱딱한 알맹이(자성)가 없으며, 조건에 따라 끊임없이 변하는 공(空)이 곧 현상(색)이라고 설합니다.',
+          sci:'양자역학에서 원자 내부의 99.9999% 이상은 텅 빈 공간이며, 전자나 광자는 고정된 당구공 같은 입자가 아니라 측정 조건에 따라 파동과 입자의 성질을 동시에 띠는 양자장(Field)의 에너지 요동으로 설명됩니다.',
+          insight:'세상을 딱딱하고 고정된 덩어리로만 보던 고전적 상식을 깨고, 존재를 끊임없이 변화하는 에너지와 관계의 흐름으로 바라본다는 점에서 놀라운 철학적 울림을 공유합니다.',
+          q:'양자역학 이중슬릿 입자 파동 이중성', yt:'반야심경 양자역학 색즉시공 입자 파동'
+        },
+        {
+          id:'qs2', tag:'비슷한 점 ② · 상호연결성',
+          title:'연기법 · 인드라망 ↔ 양자 얽힘(Quantum Entanglement)',
+          bud:'아함경의 "이것이 있으므로 저것이 있다(연기)"와 화엄경의 인드라망은 우주의 모든 존재가 독립된 섬이 아니라 서로 얽혀 영향을 주고받는 하나의 거대한 그물망임을 밝힙니다.',
+          sci:'2022년 노벨 물리학상으로 입증된 양자 얽힘 상태의 두 입자는 우주 끝과 끝에 떨어져 있더라도 하나의 양자 상태로 연결되어, 한쪽의 상태가 측정되는 순간 다른 쪽의 상태도 즉각 상관관계를 보입니다(비국소성).',
+          insight:'우주는 개별 부품의 단순 조립품이 아니라 분리할 수 없는 거대한 관계망이라는 통찰에서 현대 물리학과 불교 연기론이 깊이 만납니다.',
+          q:'양자 얽힘 노벨 물리학상 인드라망', yt:'양자 얽힘 연기법 인드라망'
+        },
+        {
+          id:'qs3', tag:'비슷한 점 ③ · 관계적 실재',
+          title:'용수의 중관철학 ↔ 카를로 로벨리의 ‘관계적 양자역학’',
+          bud:'2세기 인도 불교 철학자 용수(나가르주나)는 『중론』에서 "모든 사물은 스스로 존재하는 본성(자성)이 없고, 오직 다른 사물과의 관계(연기) 속에서만 성립한다"고 논증했습니다.',
+          sci:'세계적 이론물리학자 카를로 로벨리는 저서 『헬골란트』에서 양자역학의 역설을 푸는 열쇠로 용수의 중관철학을 직접 인용하며, "물리적 실재는 사물 자체가 아니라 사물과 사물 사이의 상호작용(관계) 그 자체"라고 해석했습니다.',
+          insight:'2,000년 전 인도의 불교 철학이 오늘날 최첨단 이론물리학의 난제를 해석하는 철학적 도구로 당당히 소환되고 있습니다.',
+          q:'카를로 로벨리 헬골란트 용수 중론 양자역학', yt:'카를로 로벨리 용수보살 관계적 양자역학'
+        },
+        {
+          id:'qs4', tag:'비슷한 점 ④ · 열린 가능성',
+          title:'제행무상 · 중도 ↔ 불확정성 원리와 확률적 세계관',
+          bud:'불교는 모든 현상이 찰나마다 변하며(무상), 모든 것이 이미 정해져 있다는 숙명론과 아무 원인도 없다는 우연론을 모두 떠난 중도(中道)를 강조합니다.',
+          sci:'뉴턴의 고전역학이 우주 모든 미래를 100% 계산할 수 있다고 믿었던 것과 달리, 하이젠베르크의 불확정성 원리는 입자의 위치와 운동량을 동시에 정확히 확정할 수 없으며 자연의 본질이 확률적 가능성으로 열려 있음을 밝혔습니다.',
+          insight:'미래가 고정되어 있다는 체념에서 벗어나, 지금 이 순간의 바른 선택과 조건(인연)에 따라 새로운 삶이 열린다는 희망의 세계관과 맞닿아 있습니다.',
+          q:'하이젠베르크 불확정성 원리 양자역학', yt:'하이젠베르크 불확정성 원리 쉽게 설명'
+        }
+      ],
+      diff: [
+        {
+          id:'qd1', tag:'다른 점 ① · 탐구 목적',
+          title:'자연 법칙의 수학적 규명 vs 괴로움의 소멸과 자비',
+          bud:'불교의 궁극적 목적은 우주 입자의 수학 공식을 푸는 것이 아니라, 인간이 겪는 생로병사와 탐욕·분노의 괴로움(고·苦)에서 벗어나 평화와 자비(열반)를 이루는 데 있습니다.',
+          sci:'양자역학은 미시 세계(원자·전자·광자)의 움직임을 수학 방정식(슈뢰딩거 방정식 등)으로 정밀하게 예측하고 반도체·레이저·MRI·양자컴퓨터 같은 기술을 구현하는 자연과학입니다.',
+          insight:'불교는 "어떻게 살 것인가(가치·윤리)"를 묻고, 양자역학은 "자연이 어떻게 작동하는가(사실·법칙)"를 묻습니다. 서로를 대체하는 것이 아니라 인간의 삶을 양쪽에서 비추는 두 개의 등불입니다.',
+          q:'슈뢰딩거 방정식 양자역학 불교 철학', yt:'불교와 과학의 차이 달라이 라마'
+        },
+        {
+          id:'qd2', tag:'다른 점 ② · 검증 방법',
+          title:'객관적 실험·반증 가능성 vs 내면의 직관과 삶의 수행',
+          bud:'계율·선정·지혜(삼학)와 마음의 거울(접심)을 통해 자기 자신의 1인칭 내면 경험을 직접 관찰하고, 번뇌가 줄어들고 자비가 커지는 삶의 변화로 진리를 체득합니다.',
+          sci:'3인칭 객관적 관점에서 수학 가설을 세우고, 전 세계 과학자 누구나 반복 검증할 수 있는 정밀한 물리 실험(입자가속기, 간섭계 등)의 수치 데이터로 검증합니다.',
+          insight:'불교의 자비와 깨달음은 물리학 논문으로 증명받아야 비로소 가치가 생기는 것이 아니며, 과학 역시 종교적 신념이 아닌 냉철한 실험으로 검증되어야 합니다.',
+          q:'과학적 방법론 불교 수행 비교', yt:'과학과 불교의 만남 강의'
+        },
+        {
+          id:'qd3', tag:'다른 점 ③ · 적용 영역',
+          title:'미시적 양자 세계(원자 단위) vs 거시적 일상 마음 전체',
+          bud:'가족 갈등, 노후 불안, 이웃 사랑 등 우리가 숨 쉬며 살아가는 거시적 일상과 인간관계 전체에 곧바로 적용되는 삶의 지혜입니다.',
+          sci:'양자 중첩이나 터널링 같은 기이한 양자 효과는 주로 극저온·진공 속 원자·전자 단위에서 나타나며, 우리가 사는 거시 세계에서는 주변 공기·빛과의 수많은 충돌(결어긋남·Decoherence)로 인해 고전 물리 법칙처럼 작동합니다.',
+          insight:'미시 세계의 법칙을 무리하게 일상 현상에 그대로 끼워 맞추기보다, 그 속에 담긴 "유연함과 연결성"의 철학적 통찰만 건강하게 길어 올리는 태도가 지혜롭습니다.',
+          q:'양자 결어긋남 Decoherence 거시세계 미시세계', yt:'양자역학 거시세계 결어긋남 설명'
+        }
+      ],
+      myths: [
+        {
+          id:'qm1', tag:'오해 팩트체크 ① · 관찰자 효과',
+          title:'관찰자 효과 = 내 생각대로 현실과 부(富)를 창조한다?',
+          myth:'시중의 흔한 오해: "이중슬릿 실험에서 사람이 쳐다보면 파동이 입자로 바뀌니, 내 마음으로 간절히 생각하면 현실과 돈을 끌어당길 수 있다!"',
+          fact:'과학적 팩트체크: 물리학에서 말하는 ‘관찰(Observation)’은 인간의 의식·생각·눈빛이 아닙니다. 전자의 경로를 알아내기 위해 빛(광자)을 쏘거나 검출기 센서를 대는 물리적 상호작용(측정)을 뜻합니다. 사람이 전혀 보지 않고 기계 센서만 켜두어도 똑같이 입자로 관측됩니다.',
+          bud:'불교적 바른 이해: 화엄경의 ‘일체유심조’ 역시 생각만으로 바위를 황금으로 바꾼다는 마술이 아닙니다. 똑같은 현실을 대하더라도 내 마음의 해석과 태도에 따라 고통이 되기도, 깨달음의 인연이 되기도 한다는 깊은 심리·수행적 진리입니다.',
+          q:'양자역학 관찰자 효과 오해 이중슬릿 실험', yt:'양자역학 관찰자 효과 오해 팩트체크 물리학자'
+        },
+        {
+          id:'qm2', tag:'오해 팩트체크 ② · 양자 얽힘',
+          title:'양자 얽힘 = 텔레파시나 초능력, 원격 기 치료의 증명?',
+          myth:'시중의 흔한 오해: "멀리 떨어진 입자가 즉각 반응하는 양자 얽힘이 있으니, 사람 마음끼리도 시공을 초월해 염력이나 텔레파시를 보낼 수 있다!"',
+          fact:'과학적 팩트체크: 양자 얽힘은 두 입자의 측정 결과가 통계적으로 상관관계를 보일 뿐, 이를 이용해 빛보다 빠르게 정보나 신호, 에너지를 전송하는 것은 물리학적으로 불가능(비신호 정리)합니다. 또한 따뜻하고 습한 인간의 뇌 속에서는 양자 얽힘 상태가 1조 분의 1초도 유지되지 못하고 즉각 깨집니다.',
+          bud:'불교적 바른 이해: 부처님께서도 신통력이나 초능력 과시를 엄격히 경계하셨습니다. 불교의 연기법이 가르치는 연결성은 텔레파시가 아니라, 나의 말과 행동·자비가 사회와 자연 전체로 번져 나가는 윤리적이고 생태적인 상호의존입니다.',
+          q:'양자 얽힘 텔레파시 유사과학 팩트체크', yt:'양자 얽힘 오해 유사과학 물리학'
+        },
+        {
+          id:'qm3', tag:'오해 팩트체크 ③ · 공(空)과 진공',
+          title:'반야심경의 공(空) = 우주 공간의 텅 빈 물리적 진공?',
+          myth:'시중의 흔한 오해: "원자 속이 99.99% 텅 비어 있으니 반야심경에서 말한 공(空)은 곧 과학이 발견한 텅 빈 진공 공간이다!"',
+          fact:'과학적 팩트체크: 현대 양자장론에서 물리적 진공은 ‘아무것도 없는 빈 공간’이 아니라, 힉스장·전자기장 등 보이지 않는 에너지가 끊임없이 가상 입자를 생성하고 소멸시키며 요동치는 양자 진공(에너지 바다)입니다.',
+          bud:'불교적 바른 이해: 불교의 공(空) 역시 공간이 비어 있다는 물리적 빈자리가 아닙니다. "고정불변하고 독립된 실체(자성)가 비어 있다"는 뜻으로, 조건이 모이면 생겨나고 조건이 흩어지면 사라지는 역동적인 관계성(연기)의 다른 이름입니다.',
+          q:'양자 진공 요동 반야심경 공 사상', yt:'양자 진공과 불교 공 사상 차이'
+        },
+        {
+          id:'qm4', tag:'오해 팩트체크 ④ · 양자 신비주의',
+          title:'양자 파동 팔찌 · 양자 힐링으로 병을 고친다?',
+          myth:'시중의 흔한 오해: "양자 에너지를 주입한 물이나 팔찌를 차면 몸의 파동이 바뀌어 만병이 통치된다!"',
+          fact:'과학적 팩트체크: ‘양자(Quantum)’라는 과학 용어를 붙여 물건을 파는 것은 전형적인 양자 신비주의(유사과학)입니다. 양자역학은 자연의 미시 법칙일 뿐, 특정 물건에 신비한 치유 파동을 넣는 기술은 존재하지 않습니다.',
+          bud:'불교적 바른 이해: 부처님께서는 아픈 제자에게 주술이 아니라 의사의 처방과 따뜻한 간호를 권하셨습니다. 불교 수행은 의학 치료를 대체하는 마술이 아니라, 마음을 평온하게 다스려 회복력과 삶의 평화를 키우는 바른 길입니다.',
+          q:'양자 신비주의 유사과학 팩트체크', yt:'양자역학 유사과학 오해 김상욱'
+        }
+      ]
+    };
+
+    /* =====================================================================
+       5. 제3실 데이터: 명상과 현대 뇌과학 · 심리학 (6편)
+       ===================================================================== */
+    const NEURO_6 = [
+      {
+        id:'nu1', tag:'뇌과학 ① · 전전두엽(PFC)',
+        title:'1. 전전두엽 피질 활성화 — 이성적 판단과 감정 조절의 사령탑',
+        sub:'하버드 의대 사라 라자르(Sara Lazar) 교수 MRI 연구',
+        sci:'8주간 매일 20~30분 호흡 명상(마음챙김)을 실천한 참가자들의 뇌를 MRI로 촬영한 결과, 주의 집중·감정 조절·공감 능력을 담당하는 대뇌 전전두엽과 해마(기억력)의 회백질 밀도가 실제로 두꺼워졌으며, 노화로 인한 뇌 피질 위축 속도도 눈에 띄게 늦춰졌습니다.',
+        bud:'불교의 사념처(호흡과 마음을 또렷이 알아차리는 수행)와 팔정도의 정념·정정은 단순한 기분 전환이 아니라, 뇌의 최고 사령탑인 전전두엽을 단련하는 가장 안전한 ‘뇌 근육 운동’입니다.',
+        tip:'하루 5분만이라도 스마트폰을 내려놓고 코끝으로 들어오고 나가는 숨을 세어 보세요. 이것만으로 전전두엽이 활성화됩니다.',
+        q:'명상 뇌과학 전전두엽 해마 MRI 하버드', yt:'하버드 뇌과학 명상 전전두엽 변화'
+      },
+      {
+        id:'nu2', tag:'뇌과학 ② · 편도체(Amygdala)',
+        title:'2. 편도체(공포·분노 경보기) 축소 — 불안과 화의 진정',
+        sub:'스트레스 호르몬 코르티솔 감소 & 편도체 크기 축소',
+        sci:'편도체는 뇌 속에서 공포·불안·분노를 즉각 발동시키는 비상 경보기입니다. 만성 스트레스에 시달리면 편도체가 과도하게 커지고 예민해지는데, 꾸준한 명상과 염불·호흡 수행을 하면 편도체의 물리적 크기가 줄어들고 전전두엽과의 억제 연결망이 강화되어 화가 나도 빠르게 가라앉습니다.',
+        bud:'『법구경』의 "화를 내는 자를 화내지 않음으로 이기라"는 가르침과 『반야심경』의 "무유공포(두려움이 없다)"가 뇌과학적으로는 과열된 편도체를 식히는 과정과 정확히 일치합니다.',
+        tip:'화가 치밀어 오를 때 4초 들이마시고 6초 길게 내쉬는 호흡을 3회만 반복해도 편도체의 비상 경보가 즉각 진정됩니다.',
+        q:'명상 편도체 축소 스트레스 뇌과학', yt:'명상 편도체 스트레스 불안 완화 뇌과학'
+      },
+      {
+        id:'nu3', tag:'뇌과학 ③ · DMN(디폴트 모드 네트워크)',
+        title:'3. DMN 진정 — 끝없는 잡념과 과거 후회·미래 걱정 멈추기',
+        sub:'예일대 저드슨 브루어(Judson Brewer) 교수 fMRI 연구',
+        sci:'우리가 멍하니 있을 때 뇌에서는 DMN(디폴트 모드 네트워크)이라는 회로가 자동 가동되어 "어제 그 사람이 왜 그랬지?", "앞으로 큰일 나면 어쩌지?" 같은 끝없는 잡념과 자기중심적 반추(우울·불안의 주범)를 만들어냅니다. 명상 수행자의 뇌에서는 이 DMN의 과잉 활동이 극적으로 가라앉습니다.',
+        bud:'『금강경』의 "과거심불가득, 현재심불가득, 미래심불가득(지나간 마음과 오지 않은 마음에 머물지 마라)"과 "응무소주 이생기심"이 바로 DMN의 잡념 폭주를 멈추고 지금 여기로 돌아오는 지혜입니다.',
+        tip:'잡념이 꼬리를 물고 이어질 때 "아, 내 뇌의 DMN이 또 옛날 영화를 틀었구나" 하고 가볍게 알아차린 뒤 발바닥 감각이나 호흡으로 돌아오세요.',
+        q:'뇌과학 DMN 디폴트 모드 네트워크 명상', yt:'디폴트 모드 네트워크 DMN 잡념 명상'
+      },
+      {
+        id:'nu4', tag:'뇌과학 ④ · 신경가소성(Neuroplasticity)',
+        title:'4. 신경가소성과 업(業 · Karma) — 뇌는 평생 바꿀 수 있다',
+        sub:'위스콘신대 리처드 데이비슨 교수 & 티베트 수행자 뇌파 연구',
+        sci:'과거에는 성인이 되면 뇌 구조가 굳어버린다고 믿었으나, 현대 뇌과학은 반복하는 생각과 행동에 따라 뇌의 시냅스 회로가 평생 새롭게 재배선된다는 ‘신경가소성’을 입증했습니다. 짜증을 반복하면 짜증 회로가 굵어지고, 감사와 자비를 연습하면 행복 회로(좌측 전전두엽)가 굵어집니다.',
+        bud:'불교의 업(Karma)과 유식학의 ‘훈습(향기가 옷에 배어듦)’은 운명론이 아닙니다. 내 마음의 습관 회로를 오늘부터 선한 말과 행동으로 꾸준히 다시 깔아 나가는 것이 바로 수행과 접심의 원리입니다.',
+        tip:'잠들기 전 오늘 고마웠던 일 1가지만 떠올려 보세요. 매일 밤 뇌 속에 ‘감사 신경회로’를 새로 깔아주는 최고의 습관입니다.',
+        q:'신경가소성 리처드 데이비슨 명상 뇌파 감마파', yt:'리처드 데이비슨 신경가소성 명상 뇌과학'
+      },
+      {
+        id:'nu5', tag:'뇌과학 ⑤ · 자비 명상과 옥시토신',
+        title:'5. 자비 명상(사무량심)과 공감 회로 — 남을 축복할 때 내가 치유된다',
+        sub:'독일 막스플랑크 연구소 타니아 싱어 교수 연구',
+        sci:'타인의 고통에 공감만 하면 쉽게 번아웃(공감 피로)이 오지만, 타인의 행복을 진심으로 비는 자비 명상(Loving-kindness)을 하면 뇌의 보상 회로(복측 선조체)와 사랑 호르몬 옥시토신이 분비되어 오히려 자신의 회복탄력성과 행복감이 크게 높아집니다.',
+        bud:'『대반열반경』의 사무량심(자·비·희·사)과 신뇨엔의 이타행(환희·보시·봉사)이 왜 결국 수행자 자신을 가장 평안하고 건강하게 만드는지 뇌과학이 명쾌히 증명해 줍니다.',
+        tip:'길에서 스치는 사람이나 가족을 보며 속으로 "저분이 오늘 평안하고 행복하기를" 하고 3초만 축복해 보세요.',
+        q:'자비 명상 뇌과학 막스플랑크 옥시토신', yt:'자비 명상 뇌과학 효과'
+      },
+      {
+        id:'nu6', tag:'심리학 ⑥ · MBSR · ACT 심리치료',
+        title:'6. 현대 심리치료(MBSR·ACT)와 불교 사념처·접심의 만남',
+        sub:'존 카밧진(MBSR) · 수용전념치료(ACT) · 인지행동치료(MBCT)',
+        sci:'전 세계 대학병원과 실리콘밸리에서 우울증·만성통증·불안장애 치료의 표준으로 쓰이는 MBSR(마음챙김 기반 스트레스 완화)과 ACT(수용전념치료)는 모두 불교의 사념처 명상과 무집착 원리를 현대 의학 언어로 번역해 탄생했습니다.',
+        bud:'불편한 생각과 감정을 억지로 없애려 싸우지 않고 거울처럼 있는 그대로 비추어 보며(접심·위빠사나) 가치 있는 선한 행동으로 나아가는 불교의 지혜가 21세기 정신의학의 주류가 되었습니다.',
+        tip:'괴로운 생각이 들 때 "나는 실패자야" 대신 "내 마음속에 \'실패자 같다\'는 생각이 지나가고 있구나"라고 한 걸음 떨어져 바라보세요.',
+        q:'존 카밧진 MBSR 마음챙김 수용전념치료 ACT 불교', yt:'존 카밧진 MBSR 마음챙김 명상 강의'
+      }
+    ];
+
+    /* =====================================================================
+       6. 제4실 데이터: 축의 시대 6대 종교 · 철학 심층 비교
+       ===================================================================== */
+    const AXIAL_6 = [
+      {
+        id:'ax1', name:'1. 불교 (석가모니 붓다)', era:'BC 6~5세기 · 인도',
+        origin:'카필라국의 왕자 싯다르타는 부유한 궁전 생활 속에서도 성문 밖 노인·병자·죽은 이·수행자를 마주한 뒤(사문유관), 인간 근본의 괴로움을 해결하고자 29세에 출가했습니다. 6년간의 극심한 고행이 해탈의 길이 아님을 깨닫고 중도(中道)를 택해, 35세 되던 해 부다가야 보리수 아래에서 연기법과 사성제를 깨달아 부처가 되셨습니다.',
+        core:'• 연기법(상호의존) · 사성제(고집멸도) · 팔정도 · 중도\n• 대반열반경: 일체중생 실유불성(누구에게나 부처의 씨앗이 있음)과 동체대비 보살행',
+        same:'우리(신뇨엔)의 뿌리이자 근본 그 자체입니다. 특히 석가모니 최후의 유훈인 『대반열반경』의 불성 사상과 일상 속 이타행(환희·보시·봉사), 마음의 거울 수행(접심)으로 현대에 살아 숨 쉬고 있습니다.',
+        diff:'전통 출가 불교가 산속 사찰과 승려 중심의 계율·참선을 강조했다면, 신뇨엔은 교토 다이고지 정통 밀교 법맥을 계승하면서도 가정과 직장에서 누구나 실천하는 현대 재가불교로 길을 넓혔습니다.',
+        tableGoal:'고통 소멸 · 깨달음(열반) · 성불', tableWay:'팔정도 · 명상 · 접심 · 이타행',
+        q:'축의 시대 석가모니 불교 탄생', yt:'축의 시대 석가모니 불교 철학'
+      },
+      {
+        id:'ax2', name:'2. 유교 (공자 · 孔子)', era:'BC 551~479 · 중국 춘추시대',
+        origin:'전쟁과 하극상이 끊이지 않던 춘추시대 노나라에서 태어난 공자는 어린 시절 가난 속에서도 예악(禮樂)을 깊이 배웠습니다. 혼란한 세상을 도덕으로 바로잡고자 14년간 천하를 주유하며 어진 정치를 설득했으나 뜻을 이루지 못하고 고향으로 돌아와 3,000명의 제자를 길러내며 동아시아 인문 윤리의 토대를 세웠습니다.',
+        core:'• 인(仁·사람을 사랑하는 따뜻한 마음)과 예(禮·인간관계의 조화로운 질서)\n• 효제충신(부모 공경·형제 우애·진심과 믿음)과 군자(君子)의 끊임없는 자기 수양',
+        same:'부모와 어른을 공경하고 가정의 화목을 중시하며, 일상 속 말과 행동의 예절을 통해 인격을 닦아 나간다는 점에서 재가불교의 생활 윤리와 매우 깊이 통합니다.',
+        diff:'유교가 혈연·가족 중심의 차등적 사랑과 현세의 사회적 질서(예법)에 초점을 맞춘다면, 불교는 가족을 넘어 모든 생명(동물·이웃·미운 사람까지)을 차별 없이 품는 평등한 자비와 생사 해탈을 지향합니다.',
+        tableGoal:'도덕적 완성(군자) · 대동사회', tableWay:'인(仁)과 예(禮)의 실천 · 수신제가',
+        q:'축의 시대 공자 논어 유교 철학', yt:'축의 시대 공자 유교 핵심 사상'
+      },
+      {
+        id:'ax3', name:'3. 도교 (노자 · 老子)', era:'BC 6세기경 · 중국 춘추시대',
+        origin:'주나라 왕실의 도서관장(수장실사)으로 일하던 노자는 나라가 쇠퇴하고 사람들이 인위적인 욕망과 권모술수에 빠지는 것을 보고 벼슬을 버린 채 푸른 소를 타고 서쪽 관문(함곡관)으로 떠났습니다. 이때 관문 수비대장 윤희가 간곡히 가르침을 청하자, 하룻밤 만에 단 5,000자의 『도덕경』을 남기고 홀연히 사라졌다고 전해집니다.',
+        core:'• 도(道·우주 자연의 근원 법칙)와 무위자연(無爲自然·억지 부리지 않고 자연의 흐름에 따름)\n• 상선약수(上善若水·최고의 선은 물과 같아 낮은 곳으로 흐르며 다투지 않고 만물을 살림)',
+        same:'억지 집착과 아집을 내려놓고 물처럼 부드럽고 유연하게 살며, 말로 다 설명할 수 없는 근원 진리(도 ↔ 공·진여)를 직관한다는 점에서 불교(특히 선불교)와 깊은 교감을 나눴습니다.',
+        diff:'도교가 세속의 인위적 제도를 떠나 대자연 속 은둔과 무위(하지 않음)의 평온을 중시한다면, 대승불교와 신뇨엔은 세상 한복판에 적극적으로 들어가 고통받는 이웃을 돕는 자비의 실천(보살행·이타행)을 강조합니다.',
+        tableGoal:'도(道)와의 합일 · 자연스러운 평온', tableWay:'무위자연 · 욕심 비우기 · 상선약수',
+        q:'노자 도덕경 상선약수 무위자연', yt:'축의 시대 노자 도덕경 핵심'
+      },
+      {
+        id:'ax4', name:'4. 그리스 철학 (소크라테스)', era:'BC 470~399 · 고대 아테네',
+        origin:'아테네의 석공 아들로 태어난 소크라테스는 델포이 신전에서 "소크라테스보다 지혜로운 자는 없다"는 신탁을 듣고, 그 뜻을 확인하려 정치가·시인·장인들을 찾아 대화했습니다. 그 결과 남들은 모르면서 안다고 착각하지만 자신은 "내가 모른다는 사실을 안다(무지의 지)"는 것을 깨달았고, 끝까지 진리와 양심을 지키다 독배를 마셨습니다.',
+        core:'• "너 자신을 알라" — 끊임없는 문답(산파술)을 통한 자기 성찰과 이성적 탐구\n• 지덕합일(참되게 알면 바르게 행한다)과 영혼의 선함을 돌보는 삶',
+        same:'외부의 맹목적 권위나 소문에 휩쓸리지 않고 스스로에게 질문을 던지며(자등명 ↔ 너 자신을 알라), 내면의 어리석음(무명 ↔ 무지)을 직시하는 성찰적 태도가 매우 닮아 있습니다.',
+        diff:'그리스 철학이 논리·이성·언어적 토론을 진리 탐구의 최고 도구로 삼는다면, 불교는 이성적 이해를 넘어 언어와 분별이 끊어진 깊은 체험(명상·삼밀·접심)과 조건 없는 자비로 나아갑니다.',
+        tableGoal:'진리 인식 · 선한 영혼(행복)', tableWay:'이성적 문답(산파술) · 자기 성찰',
+        q:'축의 시대 소크라테스 아테네 철학', yt:'축의 시대 소크라테스 너 자신을 알라'
+      },
+      {
+        id:'ax5', name:'5. 기독교 (예수 · 유대 예언자 계승)', era:'1세기 · 팔레스타인',
+        origin:'축의 시대 유대 예언자들의 유일신·정의 신앙을 계승하여, 로마 지배 아래 고통받던 갈릴래아의 목수 집안에서 태어난 예수는 30세에 요르단강에서 세례를 받고 공생애를 시작했습니다. 가난한 이·병든 이·소외된 세리와 죄인들의 친구가 되어 하나님 나라의 사랑을 전하다가, 인류의 죄를 대신 짊어지고 십자가에 못 박혀 돌아가셨습니다.',
+        core:'• 유일신 하나님(창조주)에 대한 절대적 믿음과 은총을 통한 구원\n• "네 이웃을 네 몸과 같이 사랑하라" — 원수까지 용서하는 무조건적 아가페 사랑',
+        same:'이웃의 아픔을 내 아픔처럼 끌어안는 깊은 사랑(아가페 ↔ 동체대비), 낮은 자를 섬기는 겸손, 용서와 평화의 실천은 불교의 보살 정신과 가장 아름답게 만나는 지점입니다.',
+        diff:'기독교는 우주 밖의 인격적 창조주(절대 타자)의 은총으로 구원받는 유신론인 반면, 불교는 창조주 없이 인연의 법칙(연기) 속에서 내 안의 본래 부처 성품(불성)을 스스로 깨우는 수행의 길입니다.',
+        tableGoal:'하나님 나라 · 영원한 구원', tableWay:'믿음 · 회개 · 이웃 사랑(아가페)',
+        q:'기독교 예수 아가페 사랑 축의 시대', yt:'불교와 기독교 비교 자비와 사랑'
+      },
+      {
+        id:'ax6', name:'6. 힌두교 (우파니샤드 철학)', era:'BC 8~5세기 · 인도',
+        origin:'고대 인도의 제사 의식(베다) 중심 사회에서, 숲속으로 들어가 스승 곁에 가까이 앉아(우파니샤드) 삶의 궁극적 의미를 탐구하던 현자(리시)들이 탄생시켰습니다. 겉치레 제사보다 내면의 진정한 자아를 깨닫는 것이 해탈의 길임을 밝히며 인도 철학의 거대한 뿌리를 형성했습니다.',
+        core:'• 범아일여(梵我一如) — 우주의 근원 실체(브라만)와 내 안의 영원한 참나(아트만)는 본래 하나\n• 업(카르마)과 윤회(삼사라)에서 벗어나 해탈(목샤)에 이르는 요가·명상 수행',
+        same:'업(카르마), 윤회, 해탈, 명상(선정), 진언(만트라) 등 불교와 많은 수행 언어와 문화적 토양을 공유하며, 겉치레 의식보다 내면의 깨달음을 중시합니다.',
+        diff:'힌두교가 영원불변하는 실체적 자아(아트만)와 신분 질서(카스트)를 인정한 반면, 부처님은 고정된 실체가 없다는 무아(無我)·연기법과 모든 인간·생명의 완전한 평등을 선포하며 새로운 길을 여셨습니다.',
+        tableGoal:'해탈(목샤) · 범아일여', tableWay:'요가 · 명상 · 업과 지혜의 길',
+        q:'우파니샤드 힌두교 범아일여 불교 비교', yt:'힌두교와 불교의 차이 우파니샤드'
+      }
+    ];
+
+    /* =====================================================================
+       7. 상태 관리 & 아코디언 / 즐겨찾기
+       ===================================================================== */
+    const ST = {
+      room: 'phil8',
+      qTab: 'similar',
+      query: '',
+      favOnly: false,
+      fontIdx: 0,
+      openIds: {},
+      favs: []
+    };
+
+    function escAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function toggleAcc(id, e) {
+      if (e && e.target && e.target.closest('.fav-btn')) return;
+      const wasOpen = !!ST.openIds[id];
+      ST.openIds = wasOpen ? {} : { [id]: true };
+      renderMain();
+    }
+
+    function toggleFavOnly() {
+      ST.favOnly = !ST.favOnly;
+      const b = document.getElementById('b-fav-only');
+      b.classList.toggle('active', ST.favOnly);
+      b.textContent = ST.favOnly ? '★ 철학 노트만 보기 중' : '★ 나의 철학 노트만 보기';
+      renderMain();
+    }
+
+    function loadFavs() {
+      try { const raw = localStorage.getItem('shinnyo_phil_favs'); ST.favs = raw ? JSON.parse(raw) : []; } catch { ST.favs = []; }
+    }
+    function saveFavs() {
+      try { localStorage.setItem('shinnyo_phil_favs', JSON.stringify(ST.favs)); } catch {}
+    }
+    function findById(id) {
+      return [...PHIL_8, ...QUANTUM_DATA.similar, ...QUANTUM_DATA.diff, ...QUANTUM_DATA.myths, ...NEURO_6, ...AXIAL_6].find(x => x.id === id);
+    }
+    function toggleFav(id, e) {
+      if (e) e.stopPropagation();
+      const i = ST.favs.indexOf(id);
+      if (i >= 0) { ST.favs.splice(i, 1); toast('철학 노트에서 해제되었습니다.'); }
+      else { ST.favs.push(id); toast('★ 나의 철학 노트에 저장되었습니다.'); }
+      saveFavs();
+      renderAll();
+    }
+
+    function goHome(e) {
+      try {
+        if (location.protocol === 'about:' || location.protocol === 'blob:' || location.protocol === 'data:' || location.href.includes('usercontent') || window.self !== window.top) {
+          e.preventDefault();
+          toast('깃허브 저장소에 index.html과 같은 폴더에 올리면 메인 평생교육원으로 바로 연결됩니다.');
+          return false;
+        }
+      } catch {
+        e.preventDefault();
+        toast('실제 웹 배포 환경에서 메인 평생교육원(index.html)으로 이동합니다.');
+        return false;
+      }
+      return true;
+    }
+
+    function selectRoom(r) {
+      ST.room = r;
+      ST.openIds = {};
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function onSearch(v) {
+      ST.query = v.trim().toLowerCase();
+      document.getElementById('s-clr').style.display = ST.query ? 'block' : 'none';
+      renderMain();
+    }
+    function clearSearch() {
+      ST.query = '';
+      document.getElementById('g-search').value = '';
+      document.getElementById('s-clr').style.display = 'none';
+      renderMain();
+    }
+    function cycleFont() {
+      const scales = [1, 1.12, 1.24], labels = ['글자 보통', '글자 크게', '글자 아주 크게'];
+      ST.fontIdx = (ST.fontIdx + 1) % 3;
+      document.documentElement.style.setProperty('--scale', scales[ST.fontIdx]);
+      document.getElementById('b-font').textContent = labels[ST.fontIdx];
+    }
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* =====================================================================
+       8. AI 신경망 보이스(Natural) 자동 선택 + 문장 호흡 끊어 읽기 TTS
+       ===================================================================== */
+    const TTS = { voices: [], selectedURI: '', rate: 0.93, queue: [], active: false, timer: null };
+
+    function scoreKoreanVoice(v) {
+      const n = (v.name || '').toLowerCase();
+      let sc = 0;
+      if ((v.lang || '').toLowerCase().startsWith('ko')) sc += 50;
+      if (n.includes('natural')) sc += 40;
+      if (n.includes('online')) sc += 30;
+      if (n.includes('sunhi') || n.includes('injoon')) sc += 28;
+      if (n.includes('google')) sc += 24;
+      if (n.includes('yuna') || n.includes('sora')) sc += 22;
+      if (n.includes('premium') || n.includes('enhanced') || n.includes('neural')) sc += 20;
+      if (n.includes('heami') || n.includes('desktop')) sc -= 10;
+      return sc;
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      const ko = all.filter(v => (v.lang || '').toLowerCase().includes('ko') || (v.name || '').includes('한국') || (v.name || '').toLowerCase().includes('korean'));
+      ko.sort((a, b) => scoreKoreanVoice(b) - scoreKoreanVoice(a));
+      TTS.voices = ko.length ? ko : all.slice(0, 5);
+      try {
+        const sUri = localStorage.getItem('shinnyo_tts_voice');
+        const sRate = localStorage.getItem('shinnyo_tts_rate');
+        if (sRate) { TTS.rate = parseFloat(sRate) || 0.93; const rs = document.getElementById('rate-sel'); if (rs) rs.value = String(TTS.rate); }
+        if (sUri && TTS.voices.some(v => v.voiceURI === sUri)) TTS.selectedURI = sUri;
+        else if (TTS.voices.length) TTS.selectedURI = TTS.voices[0].voiceURI;
+      } catch { if (TTS.voices.length) TTS.selectedURI = TTS.voices[0].voiceURI; }
+      const sel = document.getElementById('voice-sel');
+      if (sel) {
+        sel.innerHTML = TTS.voices.length
+          ? TTS.voices.map(v => `<option value="${escAttr(v.voiceURI)}" ${v.voiceURI===TTS.selectedURI?'selected':''}>${/natural|online|neural|google|yuna|sora/i.test(v.name)?'★ AI자연음 · ':''}${escAttr(v.name)}</option>`).join('')
+          : `<option value="">기본 한국어 음성</option>`;
+      }
+    }
+
+    function toggleVoicePanel() {
+      loadVoices();
+      const p = document.getElementById('voice-panel');
+      p.classList.toggle('open');
+      document.getElementById('b-vset').classList.toggle('active', p.classList.contains('open'));
+    }
+    function onVoiceChange(uri) { TTS.selectedURI = uri; try { localStorage.setItem('shinnyo_tts_voice', uri); } catch {} toast('보이스가 저장되었습니다.'); }
+    function onRateChange(val) { TTS.rate = parseFloat(val) || 0.93; try { localStorage.setItem('shinnyo_tts_rate', String(TTS.rate)); } catch {} toast(`낭독 속도 ${TTS.rate}x 설정됨`); }
+
+    function splitChunks(txt) {
+      const clean = (txt || '').replace(/[#*]/g, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const chunks = [];
+      clean.split(/(?<=[.!?。\n\/])\s+/).forEach(p => {
+        const s = p.trim(); if (!s) return;
+        if (s.length <= 95) chunks.push(s);
+        else {
+          let buf = '';
+          s.split(/(?<=,|，)\s+/).forEach(sub => {
+            if ((buf + ' ' + sub).length > 95 && buf) { chunks.push(buf.trim()); buf = sub; }
+            else buf = buf ? buf + ' ' + sub : sub;
+          });
+          if (buf.trim()) chunks.push(buf.trim());
+        }
+      });
+      return chunks;
+    }
+
+    function playNextChunk() {
+      if (!TTS.active || !TTS.queue.length) { stopTTS(); return; }
+      const u = new SpeechSynthesisUtterance(TTS.queue.shift());
+      u.lang = 'ko-KR'; u.rate = TTS.rate; u.pitch = 0.96;
+      const v = TTS.voices.find(x => x.voiceURI === TTS.selectedURI);
+      if (v) u.voice = v;
+      u.onend = () => { if (TTS.active) TTS.timer = setTimeout(playNextChunk, 240); };
+      u.onerror = () => { if (TTS.active) TTS.timer = setTimeout(playNextChunk, 120); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function speak(txt) {
+      if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 낭독을 지원하지 않습니다.'); return; }
+      if (!TTS.voices.length) loadVoices();
+      stopTTS();
+      TTS.queue = splitChunks(txt);
+      if (!TTS.queue.length) return;
+      TTS.active = true;
+      const v = TTS.voices.find(x => x.voiceURI === TTS.selectedURI);
+      const vn = v ? v.name.replace(/Microsoft |Google /g, '') : '기본 음성';
+      document.getElementById('tts-status').textContent = `[${vn} · ${TTS.rate}x] AI 강연자 해설 중...`;
+      document.getElementById('tts-bar').classList.add('active');
+      playNextChunk();
+    }
+    function stopTTS() {
+      TTS.active = false; TTS.queue = []; clearTimeout(TTS.timer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('tts-bar').classList.remove('active');
+    }
+
+    function speakById(id) {
+      const x = findById(id);
+      if (!x) return;
+      const parts = [
+        x.title || x.name,
+        x.sub || x.era || '',
+        x.core || '',
+        x.modern || '',
+        x.practice || '',
+        x.myth || '',
+        x.fact || '',
+        x.bud || '',
+        x.sci || '',
+        x.insight || '',
+        x.tip || '',
+        x.origin || '',
+        x.same ? '우리와 비슷한 점. ' + x.same : '',
+        x.diff ? '우리와 다른 점. ' + x.diff : ''
+      ].filter(Boolean).join('. ');
+      speak(parts);
+    }
+
+    /* =====================================================================
+       9. 화면 렌더링 (가로 타일 카드 + 선택 항목 전체폭 펼침)
+       ===================================================================== */
+    function filterItems(arr) {
+      return arr.filter(x => {
+        if (ST.favOnly && !ST.favs.includes(x.id)) return false;
+        if (ST.query) {
+          const blob = JSON.stringify(x).toLowerCase();
+          if (!blob.includes(ST.query)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderNavs() {
+      document.getElementById('fav-txt').textContent = `★ 철학 노트 ${ST.favs.length}편`;
+      document.getElementById('sidebar').innerHTML =
+        `<div class="side-title">불교 철학 · 현대과학 4대 전시실</div>` +
+        ROOMS.map(r => `<button type="button" class="side-btn ${ST.room === r.id ? 'active' : ''}" onclick="selectRoom('${r.id}')">
+          <span>${r.label}</span>
+          <span class="cnt-badge">${r.cnt}</span>
+        </button>`).join('');
+
+      document.getElementById('mob-tabs').innerHTML = ROOMS.map(r =>
+        `<button type="button" class="mtab ${ST.room === r.id ? 'active' : ''}" onclick="selectRoom('${r.id}')">${r.label}</button>`
+      ).join('');
+    }
+
+    function renderActionRow(item) {
+      return `
+        <div class="act-row">
+          <button type="button" class="btn-p" onclick="speakById('${item.id}')">강연 듣기</button>
+          <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(item.q || item.title || item.name)}" target="_blank" rel="noopener" class="btn-g">구글 도표·이미지 ↗</a>
+          <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(item.yt || item.q || item.title || item.name)}" target="_blank" rel="noopener" class="btn-o">관련 강의 ↗</a>
+        </div>`;
+    }
+
+    function emptyBox() {
+      return `<div style="background:var(--card); border:1px solid var(--border-strong); border-radius:12px; padding:32px 18px; text-align:center;">
+        <div class="serif" style="font-size:1rem; font-weight:700; color:var(--burgundy); margin-bottom:6px;">
+          ${ST.favOnly ? '이 전시실에는 아직 저장한 철학 노트(★)가 없습니다.' : '검색 조건에 맞는 항목이 없습니다.'}
+        </div>
+        <button type="button" class="btn-p" style="margin-top:8px;" onclick="ST.favOnly=false;clearSearch();renderAll();">전체 보기</button>
+      </div>`;
+    }
+
+    function compactLabel(title) {
+      return (title || '')
+        .replace(/^\d+\.\s*/, '')
+        .replace(/\s*\([^)]*\)/g, '')
+        .replace(/\s*—.*$/, '')
+        .trim();
+    }
+
+    function shortKeyword(kind, x) {
+      if (kind === 'phil8') return (x.sub || '').split('—').pop().trim();
+      if (kind === 'quantum') {
+        if (ST.qTab === 'myths') return '물리학 팩트체크 · 불교적 바른 이해';
+        const parts = (x.title || '').split('↔');
+        return parts.length > 1 ? parts[1].trim() : (x.tag || '');
+      }
+      if (kind === 'neuro') return (x.sub || '').split('·')[0].trim();
+      return x.tableGoal || x.era || '';
+    }
+
+    function renderDetailPanel(kind, x) {
+      const fav = ST.favs.includes(x.id);
+      const title = x.title || x.name;
+      const sub = x.sub || x.era || x.tag || '';
+      let bodyHtml = '';
+      if (kind === 'phil8') {
+        bodyHtml = `
+          <div class="blk"><div class="lbl burg">① 핵심 철학 원리</div>${x.core}</div>
+          <div class="blk-forest"><div class="lbl forest">② 현대적 의미와 통찰</div>${x.modern}</div>
+          <div class="blk-gold"><div class="lbl">오늘의 일상 실천</div>${x.practice}</div>`;
+      } else if (kind === 'quantum') {
+        bodyHtml = ST.qTab === 'myths'
+          ? `<div class="blk-burg"><div class="lbl burg">시중의 흔한 오해</div>${x.myth}</div>
+             <div class="blk-forest"><div class="lbl forest">물리학 팩트체크</div>${x.fact}</div>
+             <div class="blk-gold"><div class="lbl">불교의 바른 이해</div>${x.bud}</div>`
+          : `<div class="blk"><div class="lbl burg">불교 · 반야심경의 관점</div>${x.bud}</div>
+             <div class="blk-forest"><div class="lbl forest">현대 양자역학의 관점</div>${x.sci}</div>
+             <div class="blk-gold"><div class="lbl">현대인을 위한 종합 통찰</div>${x.insight}</div>`;
+      } else if (kind === 'neuro') {
+        bodyHtml = `
+          <div class="blk-forest"><div class="lbl forest">현대 뇌과학 · 임상 연구 결과</div>${x.sci}</div>
+          <div class="blk"><div class="lbl burg">불교 수행과의 만남</div>${x.bud}</div>
+          <div class="blk-gold"><div class="lbl">오늘 바로 해보는 5분 뇌 휴식</div>${x.tip}</div>`;
+      } else {
+        bodyHtml = `
+          <div class="blk"><div class="lbl burg">① 탄생 일화 · 역사적 배경</div>${x.origin}</div>
+          <div class="blk-gold"><div class="lbl">② 핵심 교리와 가르침</div>${x.core}</div>
+          <div class="blk-forest"><div class="lbl forest">우리(불교·신뇨엔)와 비슷한 점</div>${x.same}</div>
+          <div class="blk-burg"><div class="lbl burg">우리(불교·신뇨엔)와 다른 점</div>${x.diff}</div>`;
+      }
+      return `
+        <div class="detail-panel">
+          <div class="detail-top">
+            <div>
+              <h3 class="c-title serif" style="white-space:normal; font-size:1.06rem;">${title}</h3>
+              ${sub ? `<div class="detail-sub">${sub}</div>` : ''}
+            </div>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button type="button" class="fav-btn ${fav?'on':''}" onclick="toggleFav('${x.id}',event)" title="철학 노트에 담기">${fav?'★':'☆'}</button>
+              <button type="button" class="btn-o" onclick="toggleAcc('${x.id}')">닫기</button>
+            </div>
+          </div>
+          ${bodyHtml}
+          ${renderActionRow(x)}
+        </div>`;
+    }
+
+    function renderTileGrid(kind, list, cardToneClass) {
+      const activeItem = list.find(x => ST.openIds[x.id]);
+      const tone = cardToneClass || '';
+      const tiles = list.map((x, idx) => {
+        const fav = ST.favs.includes(x.id);
+        const open = !!ST.openIds[x.id];
+        const rawTitle = x.title || x.name || '';
+        const label = kind === 'quantum'
+          ? rawTitle.replace(/^오해\s*[①②③④]\s*/, '').split('↔')[0].split('=')[0].trim()
+          : compactLabel(rawTitle);
+        const badgeText = open
+          ? '펼쳐짐'
+          : (kind === 'quantum'
+              ? (ST.qTab === 'similar' ? `비슷한 점 ${idx + 1}` : ST.qTab === 'diff' ? `다른 점 ${idx + 1}` : `오해 ${idx + 1}`)
+              : String(idx + 1).padStart(2, '0'));
+        const kw = shortKeyword(kind, x);
+        return `
+          <article class="p-card ${tone} ${fav ? 'faved' : ''} ${open ? 'open' : ''}">
+            <div class="acc-head" role="button" tabindex="0" onclick="toggleAcc('${x.id}',event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAcc('${x.id}',event);}">
+              <div class="tile-top">
+                <span class="tile-num">${badgeText}</span>
+                <button type="button" class="fav-btn ${fav ? 'on' : ''}" onclick="toggleFav('${x.id}',event)" title="철학 노트에 담기">${fav ? '★' : '☆'}</button>
+              </div>
+              <div class="c-title serif">${label}</div>
+              ${kw ? `<div class="tile-kw">${kw}</div>` : ''}
+            </div>
+          </article>`;
+      }).join('');
+      return `<div class="grid">${tiles}${activeItem ? renderDetailPanel(kind, activeItem) : ''}</div>`;
+    }
+
+    function renderMain() {
+      const rm = ROOMS.find(x => x.id === ST.room) || ROOMS[0];
+      let content = '';
+
+      if (ST.room === 'phil8') {
+        const list = filterItems(PHIL_8);
+        content = list.length ? renderTileGrid('phil8', list, '') : emptyBox();
+      } else if (ST.room === 'quantum') {
+        const raw = QUANTUM_DATA[ST.qTab] || QUANTUM_DATA.similar;
+        const list = filterItems(raw);
+        const tone = ST.qTab === 'similar' ? 'forest-top' : ST.qTab === 'diff' ? 'gold-top' : '';
+        content = `
+          <div class="chips">
+            <button type="button" class="chip ${ST.qTab==='similar'?'active':''}" onclick="ST.qTab='similar';ST.openIds={};renderMain();">비슷한 점 (4)</button>
+            <button type="button" class="chip ${ST.qTab==='diff'?'active':''}" onclick="ST.qTab='diff';ST.openIds={};renderMain();">다른 점 (3)</button>
+            <button type="button" class="chip ${ST.qTab==='myths'?'active':''}" onclick="ST.qTab='myths';ST.openIds={};renderMain();">오해 팩트체크 (4)</button>
+          </div>
+          ${list.length ? renderTileGrid('quantum', list, tone) : emptyBox()}
+        `;
+      } else if (ST.room === 'neuro') {
+        const list = filterItems(NEURO_6);
+        content = list.length ? renderTileGrid('neuro', list, 'forest-top') : emptyBox();
+      } else {
+        const list = filterItems(AXIAL_6);
+        content = `
+          ${!ST.favOnly && !ST.query ? `
+            <div class="tbl-wrap">
+              <div class="lbl burg" style="margin-bottom:6px;">축의 시대 6대 종교 · 철학 비교표</div>
+              <table class="tbl">
+                <thead>
+                  <tr><th style="width:22%;">사상</th><th style="width:22%;">시대·지역</th><th style="width:26%;">궁극적 목표</th><th style="width:30%;">핵심 실천법</th></tr>
+                </thead>
+                <tbody>
+                  ${AXIAL_6.map(a => `<tr><td><strong>${a.name.replace(/^\d+\.\s*/, '')}</strong></td><td>${a.era}</td><td>${a.tableGoal}</td><td>${a.tableWay}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>` : ''}
+          ${list.length ? renderTileGrid('axial', list, 'gold-top') : emptyBox()}
+        `;
+      }
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <div style="font-size:.74rem; color:#F5E6C4; letter-spacing:.04em;">제5전시관 · 불교 철학 · 현대과학 · 세계 종교 비교관</div>
+          <h1 class="serif">${rm.label} ${ST.favOnly ? '(나의 철학 노트)' : ''}</h1>
+          <p>${rm.desc}</p>
+        </div>
+        ${content}
+      `;
+    }
+
+    function renderAll() {
+      renderNavs();
+      renderMain();
+    }
+
+    window.onload = () => {
+      document.getElementById('logo-slot').innerHTML = LOGO_SVG;
+      loadFavs();
+      loadVoices();
+      if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+      renderAll();
+    };
+  </script>
+</body>
+</html>

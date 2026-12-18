@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>세계 불교 성지 · 한·일 명사찰 순례 도록 — 신뇨엔 불교 평생교육원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       국립중앙박물관 & 교토 선(禪) 아카이브 디자인 시스템
+       제2전시관 · 세계 불교 성지 · 한·일 명사찰 순례 도록
+       ===================================================================== */
+    :root {
+      --bg: #F6F2EA;
+      --card: #FDFBF7;
+      --panel: #EFE9DE;
+      --subtle: #E6DDD0;
+      --burgundy: #5B1A1C;
+      --burgundy-soft: #F6EAEA;
+      --forest: #1B3A2F;
+      --forest-soft: #E8F0EC;
+      --gold: #B58E43;
+      --gold-soft: #FAF2E1;
+      --ink: #1E1B18;
+      --ink2: #4A433C;
+      --muted: #786F65;
+      --border: #DDD3C3;
+      --border-strong: #C9BBA5;
+      --shadow: 0 2px 14px rgba(30, 27, 24, 0.06);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: calc(16px * var(--scale)); scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E4DDD0;
+      color: var(--ink);
+      line-height: 1.75;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* 전체 쉘 */
+    .shell {
+      min-height: 100vh;
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--bg);
+      box-shadow: 0 0 40px rgba(30, 27, 24, 0.12);
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(246, 242, 234, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px 10px;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.75;
+    }
+    .h-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 2px 4px rgba(30,27,24,.2)); }
+    .brand-t { font-size: 1.02rem; font-weight: 700; color: var(--burgundy); line-height: 1.25; }
+    .brand-s { font-size: 0.7rem; color: var(--muted); }
+
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #FDFBF7;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(181, 142, 67, 0.5);
+      flex-shrink: 0;
+    }
+    .btn-home:hover { opacity: 0.9; }
+
+    /* 유틸리티 바 */
+    .util-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .util-btns { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .cbtn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      color: var(--ink2);
+      transition: 0.15s;
+    }
+    .cbtn.active { background: var(--forest); border-color: var(--forest); color: #FDFBF7; font-weight: 600; }
+    .cbtn.burg.active { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; }
+
+    /* 순례 스탬프북 진도율 */
+    .prog-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--ink2);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .prog-bar { width: 64px; height: 6px; background: var(--subtle); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--burgundy)); width: 0%; transition: width 0.3s ease; }
+
+    /* 검색창 */
+    .s-wrap { position: relative; }
+    .s-inp {
+      width: 100%;
+      padding: 8px 34px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 0.82rem;
+      color: var(--ink);
+      outline: none;
+      font-family: inherit;
+    }
+    .s-inp:focus { border-color: var(--burgundy); box-shadow: 0 0 0 2px rgba(91,26,28,.12); }
+    .s-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.82rem; color: var(--muted); pointer-events: none; }
+    .s-clr { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 0.8rem; padding: 2px 6px; display: none; }
+
+    /* 보이스 설정 & TTS 바 */
+    .voice-panel {
+      display: none;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 10px 14px;
+      font-size: 0.78rem;
+    }
+    .voice-panel.open { display: block; }
+    .v-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .v-sel {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.77rem;
+      max-width: 240px;
+    }
+    .tts-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--forest);
+      color: #FDFBF7;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+    }
+    .tts-bar.active { display: flex; }
+
+    /* 워크스페이스 */
+    .workspace { display: flex; min-height: calc(100vh - 160px); }
+    .sidebar {
+      display: none;
+      width: 256px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--border-strong);
+      padding: 16px 12px;
+      position: sticky;
+      top: 148px;
+      height: calc(100vh - 148px);
+      overflow-y: auto;
+    }
+    .side-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #8F6B24;
+      letter-spacing: 0.04em;
+      padding: 0 8px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 10px;
+    }
+    .side-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 11px;
+      border-radius: var(--r-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink2);
+      text-align: left;
+      margin-bottom: 5px;
+      transition: 0.15s;
+    }
+    .side-btn:hover { background: var(--subtle); }
+    .side-btn.active { background: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+    .cnt-badge {
+      font-size: 0.7rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(30,27,24,0.08);
+      color: var(--ink2);
+    }
+    .side-btn.active .cnt-badge { background: rgba(255,255,255,0.2); color: #FFF8E7; }
+
+    /* 모바일 상단 권역 탭 */
+    .mob-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 12px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border-strong);
+      -webkit-overflow-scrolling: touch;
+    }
+    .mob-tabs::-webkit-scrollbar { display: none; }
+    .mtab {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 0.77rem;
+      font-weight: 500;
+      color: var(--ink2);
+    }
+    .mtab.active { background: var(--burgundy); border-color: var(--burgundy); color: #FDFBF7; font-weight: 700; }
+
+    /* 메인 콘텐츠 */
+    .main { flex: 1; min-width: 0; padding: 16px 14px 28px; }
+
+    /* 배너 */
+    .hero {
+      background: linear-gradient(135deg, #270F11 0%, #5B1A1C 58%, #1B3A2F 100%);
+      color: #F6F2EA;
+      border-radius: var(--r-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(181, 142, 67, 0.65);
+      box-shadow: 0 4px 16px rgba(30, 27, 24, 0.14);
+    }
+    .hero h1 { font-size: 1.28rem; font-weight: 700; margin: 4px 0 6px; line-height: 1.35; }
+    .hero p { font-size: 0.83rem; color: rgba(246, 242, 234, 0.9); }
+
+    /* 성지 카드 그리드 */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    .site-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--burgundy);
+      border-radius: var(--r-md);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .site-card.stamped { border-top-color: var(--forest); background: #FCFDFB; }
+
+    /* 도판 비주얼 영역 */
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 174px;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      margin-bottom: 11px;
+      background: linear-gradient(135deg, #2B1416 0%, #3E1D1F 48%, #1B3A2F 100%);
+      border: 1px solid rgba(181, 142, 67, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-align: center;
+      padding: 14px;
+    }
+    .photo-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .p-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 2;
+      background: rgba(30,27,24,.88); color: #F5E6C4;
+      font-size: .68rem; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+      border: 1px solid rgba(181,142,67,.55);
+    }
+    .p-stamp-badge {
+      position: absolute; top: 8px; right: 8px; z-index: 2;
+      background: var(--forest); color: #FDFBF7;
+      font-size: .68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      border: 1px solid #C8E6D7;
+    }
+    .p-zoom {
+      position: absolute; bottom: 8px; right: 8px; z-index: 2;
+      background: rgba(91,26,28,.9); color: #FDFBF7;
+      font-size: .68rem; padding: 3px 8px; border-radius: 5px;
+    }
+
+    .s-title { font-size: 1.06rem; font-weight: 700; color: var(--burgundy); margin-bottom: 2px; line-height: 1.35; }
+    .s-sub { font-size: 0.78rem; font-weight: 600; color: var(--forest); margin-bottom: 9px; }
+
+    .info-block {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.72;
+    }
+    .treasure-block {
+      background: var(--gold-soft);
+      border: 1px solid rgba(181,142,67,.4);
+      border-left: 3px solid var(--gold);
+      border-radius: var(--r-sm);
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      font-size: 0.81rem;
+      color: var(--ink2);
+    }
+    .guide-block {
+      background: var(--forest-soft);
+      border: 1px solid rgba(27,58,47,.25);
+      border-left: 3px solid var(--forest);
+      border-radius: var(--r-sm);
+      padding: 8px 11px;
+      margin-bottom: 11px;
+      font-size: 0.81rem;
+      color: var(--ink2);
+    }
+    .lbl { font-size: 0.7rem; font-weight: 700; color: #8F6B24; margin-bottom: 2px; letter-spacing: 0.02em; }
+    .lbl.forest { color: var(--forest); }
+    .lbl.burg { color: var(--burgundy); }
+
+    /* 액션 버튼 그룹 */
+    .act-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .btn-p {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 11px; border-radius: var(--r-sm);
+      background: var(--burgundy); color: #FDFBF7; font-size: 0.76rem; font-weight: 600;
+    }
+    .btn-g {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 6px 11px; border-radius: var(--r-sm);
+      background: var(--forest); color: #FDFBF7; font-size: 0.76rem; font-weight: 600;
+    }
+    .btn-o {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 10px; border-radius: var(--r-sm);
+      background: var(--card); border: 1px solid var(--border-strong); color: var(--ink);
+      font-size: 0.76rem; font-weight: 500;
+    }
+    .btn-o:hover { border-color: var(--burgundy); color: var(--burgundy); }
+    .btn-stamp {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--forest);
+      background: var(--card);
+      color: var(--forest);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: 0.15s;
+    }
+    .btn-stamp.done { background: var(--forest); color: #FDFBF7; }
+
+    /* 라이트박스 모달 */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(30,27,24,.76); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 15px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--card); border-radius: var(--r-lg);
+      max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
+      padding: 18px; border: 1px solid var(--gold);
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: #1E1B18; color: #F6F2EA;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; z-index: 120;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (min-width: 900px) {
+      .sidebar { display: block; }
+      .mob-tabs { display: none; }
+      .main { padding: 24px 32px 40px; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+      .hero { padding: 24px 28px; }
+      .hero h1 { font-size: 1.48rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- 상단 헤더 -->
+    <header class="header">
+      <div class="h-top">
+        <div class="brand">
+          <div class="brand-logo" id="logo-slot"></div>
+          <div style="min-width:0;">
+            <div class="brand-t serif">세계 불교 성지 · 한·일 명사찰 순례 도록</div>
+            <div class="brand-s">신뇨엔 불교 평생교육원 · 제2전시관 (36대 성지 · 구글 실물 사진·지도·영상 & 스탬프북)</div>
+          </div>
+        </div>
+        <a href="index.html" class="btn-home" onclick="return goHome(event)">← 메인 평생교육원</a>
+      </div>
+
+      <div class="util-bar">
+        <div class="util-btns">
+          <button id="b-font" class="cbtn" onclick="cycleFont()">글자 보통</button>
+          <button id="b-stamp-only" class="cbtn" onclick="toggleStampOnly()">🪷 가본 절만 보기</button>
+          <button id="b-vset" class="cbtn" onclick="toggleVoicePanel()">🎙️ AI 보이스</button>
+        </div>
+        <div class="prog-wrap" onclick="toggleStampOnly()" title="나의 순례 스탬프북 진도율">
+          <span id="prog-txt">순례 0 / 36</span>
+          <div class="prog-bar"><div id="prog-fill" class="prog-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="s-wrap">
+        <span class="s-ico">🔍</span>
+        <input id="g-search" class="s-inp" type="text" placeholder="성지·사찰·국보 검색 (예: 룸비니, 쿠시나가라, 통도사, 석굴암, 다이고지, 고야산, 보로부두르)" oninput="onSearch(this.value)" />
+        <button id="s-clr" class="s-clr" onclick="clearSearch()">✕</button>
+      </div>
+    </header>
+
+    <div id="voice-panel" class="voice-panel">
+      <div class="v-row">
+        <strong style="color:var(--burgundy);">🎙️ AI 자연 음성 설정:</strong>
+        <select id="voice-sel" class="v-sel" onchange="onVoiceChange(this.value)"></select>
+        <select id="rate-sel" class="v-sel" onchange="onRateChange(this.value)">
+          <option value="0.82">느리게 (0.82x)</option>
+          <option value="0.93" selected>차분하게 (0.93x · 추천)</option>
+          <option value="1.05">보통 (1.05x)</option>
+          <option value="1.18">빠르게 (1.18x)</option>
+        </select>
+        <button class="btn-o" onclick="speak('나무아미타불. 세계 불교 성지 순례 도록입니다. 각 사찰의 창건 설화와 순례 포인트를 자연스러운 목소리로 안내해 드립니다.')">▶ 미리듣기</button>
+      </div>
+    </div>
+
+    <div id="tts-bar" class="tts-bar">
+      <span id="tts-status">🔊 자연스러운 호흡으로 순례 해설을 들려드리고 있습니다...</span>
+      <button onclick="stopTTS()" style="background:rgba(255,255,255,.24); color:#fff; padding:3px 10px; border-radius:999px; font-size:.74rem; font-weight:700;">정지</button>
+    </div>
+
+    <!-- 모바일 상단 권역 탭 -->
+    <div class="mob-tabs" id="mob-tabs"></div>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar"></aside>
+      <main class="main" id="app"></main>
+    </div>
+  </div>
+
+  <!-- 확대 라이트박스 모달 -->
+  <div id="lb-modal" class="modal-bg" onclick="if(event.target===this) closeLB();">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:9px;">
+        <span id="lb-cat" class="lbl burg" style="margin:0;"></span>
+        <button class="btn-o" onclick="closeLB()">닫기</button>
+      </div>
+      <div id="lb-media" style="background:#1E1B18; border-radius:10px; overflow:hidden; margin-bottom:12px; min-height:185px; display:flex; align-items:center; justify-content:center; padding:14px; color:#F5E6C4; text-align:center;"></div>
+      <h3 id="lb-title" class="serif" style="color:var(--burgundy); font-size:1.12rem; margin-bottom:3px;"></h3>
+      <div id="lb-sub" style="font-size:.8rem; color:var(--forest); font-weight:600; margin-bottom:9px;"></div>
+      <p id="lb-desc" style="font-size:.86rem; color:var(--ink); line-height:1.76; margin-bottom:12px; white-space:pre-line;"></p>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button id="lb-speak" class="btn-p">🔊 해설 듣기</button>
+        <a id="lb-img" href="#" target="_blank" rel="noopener" class="btn-g">🖼️ 구글 실물 이미지 ↗</a>
+        <a id="lb-map" href="#" target="_blank" rel="noopener" class="btn-o">📍 구글 지도 ↗</a>
+        <a id="lb-yt" href="#" target="_blank" rel="noopener" class="btn-o">▶️ 유튜브 영상 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+       1. 신뇨엔 황금 8살 법륜 SVG 로고
+       ===================================================================== */
+    const LOGO_SVG = `<svg viewBox="0 0 120 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C2"/><stop offset="50%" stop-color="#C89E4A"/><stop offset="100%" stop-color="#87601B"/></linearGradient></defs><circle cx="60" cy="60" r="57" fill="#270F11" stroke="url(#gR)" stroke-width="2.6"/><g fill="url(#gR)"><polygon points="60,5 65,18 60,22 55,18"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(45 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(90 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(135 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(180 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(225 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(270 60 60)"/><polygon points="60,5 65,18 60,22 55,18" transform="rotate(315 60 60)"/></g><g stroke="url(#gR)" stroke-width="3.6"><line x1="60" y1="22" x2="60" y2="98"/><line x1="22" y1="60" x2="98" y2="60"/><line x1="33" y1="33" x2="87" y2="87"/><line x1="87" y1="33" x2="33" y2="87"/></g><circle cx="60" cy="60" r="37" fill="none" stroke="url(#gR)" stroke-width="7"/><circle cx="60" cy="60" r="10" fill="url(#gR)"/><circle cx="60" cy="60" r="4" fill="#FFF8D6"/></svg>`;
+
+    /* =====================================================================
+       2. 권역 정의 및 36대 세계 불교 성지 · 한·일 명사찰 데이터
+       ===================================================================== */
+    const REGIONS = [
+      { id:'전체', ico:'🌍', label:'전체 36대 성지', desc:'인도 8대 성지부터 한국 삼보사찰, 일본 신뇨엔·다이고지·고야산, 동남아와 티베트까지 인류 불교 문명의 발자취를 한눈에 순례합니다.' },
+      { id:'인도·네팔', ico:'🌿', label:'인도·네팔 8대 성지', desc:'석가모니 부처님께서 태어나고 깨달으시며 45년간 법을 설하고 열반에 드신 불교의 근원 성지 8곳입니다.' },
+      { id:'한국 명사찰', ico:'🏯', label:'한국 명사찰 10선', desc:'불보·법보·승보 삼보사찰을 비롯해 신라와 고려의 찬란한 불교 예술이 살아 숨 쉬는 천년 고찰 10곳입니다.' },
+      { id:'일본 명사찰', ico:'🍁', label:'일본 명사찰 10선', desc:'신뇨엔 총본산 오야소노와 법맥의 모태 교토 다이고지, 고야산·도지·도다이지 등 일본 불교의 정수 10곳입니다.' },
+      { id:'동남아', ico:'✨', label:'동남아 황금 성지 4선', desc:'초기 상좌부 불교의 신심과 장엄한 황금 불탑·입체 만다라가 빛나는 동남아 대표 성지 4곳입니다.' },
+      { id:'중국·티베트', ico:'🏔️', label:'중국·티베트 4선', desc:'실크로드를 건너 동아시아로 전해진 불교의 관문과 히말라야 티베트 밀교의 심장부 4곳입니다.' }
+    ];
+
+    const SITES = [
+      /* --- 인도·네팔 8대 성지 (8곳) --- */
+      {
+        id:'p_lumbini', region:'인도·네팔', ico:'🌿',
+        name:'1. 네팔 룸비니 (Lumbini)',
+        sub:'부처님 탄생지 · 세계 4대 성지 · 유네스코 세계유산',
+        story:'기원전 6세기, 카필라국의 마야 부인이 친정으로 가던 중 룸비니 동산의 무우수(아소카 나무) 가지를 오른손으로 잡고 석가모니 부처님을 탄생시키신 거룩한 성지입니다. 기원전 249년 인도 아소카 왕이 이곳을 직접 순례하며 "석가모니 붓다께서 여기서 태어나셨다"고 새긴 석주를 세웠습니다.',
+        treasures:'마야데비 사원 내부 탄생 표지석(마커 스톤), 아소카 왕 석주, 마야 부인이 목욕하신 푸스카리니 연못, 세계 각국 평화 사원 단지(한국 대성석가사 포함)',
+        guide:'마야데비 사원 연못가 보리수 아래에서 합장하며, "천상천하 유아독존(모든 생명이 본래 가장 존귀하다)"의 탄생 게송을 되새겨 보십시오.',
+        imgQ:'Nepal Lumbini Maya Devi Temple Ashoka Pillar', mapQ:'Lumbini Maya Devi Temple Nepal', ytQ:'네팔 룸비니 부처님 탄생지 순례'
+      },
+      {
+        id:'p_bodhgaya', region:'인도·네팔', ico:'🌳',
+        name:'2. 인도 부다가야 마하보디 대탑',
+        sub:'부처님 성도지 · 불교 최고의 성지 · 유네스코 세계유산',
+        story:'6년간의 극심한 고행을 버리고 수자타가 올린 우유죽으로 기력을 회복한 35세의 싯다르타 태자가, 나이란자나 강가 보리수 나무 아래 금강좌에 앉아 49일간의 깊은 명상 끝에 새벽 샛별을 보고 위없는 깨달음(연기법·사성제)을 이루신 곳입니다.',
+        treasures:'높이 52m 마하보디 대탑, 부처님 성도 보리수의 후손 나무, 금강좌(바즈라사나), 성도 후 7주간 머무신 칠처성지',
+        guide:'보리수 나무 아래에서 눈을 감고 5분간 고요히 호흡하며, 내 안에도 본래 깨달음의 씨앗(불성)이 빛나고 있음을 관상해 보십시오.',
+        imgQ:'Bodh Gaya Mahabodhi Temple Bodhi Tree India', mapQ:'Mahabodhi Temple Bodh Gaya India', ytQ:'인도 부다가야 마하보디 대탑 성지순례'
+      },
+      {
+        id:'p_sarnath', region:'인도·네팔', ico:'☸️',
+        name:'3. 인도 사르나트 녹야원 (Sarnath)',
+        sub:'초전법륜지 · 최초의 설법 · 불교 승가 탄생지',
+        story:'부다가야에서 깨달음을 얻으신 부처님께서 약 250km를 걸어 옛 수행 도반 다섯 비구를 찾아가, 사슴이 뛰어노는 숲(녹야원)에서 인류 최초로 중도·사성제·팔정도의 진리의 수레바퀴를 굴리신(초전법륜) 성지입니다. 이로써 불·법·승 삼보가 완성되었습니다.',
+        treasures:'높이 43.6m 다메크 스투파(대탑), 사르나트 박물관의 국보 아소카 왕 사자주두(인도 국장), 초전법륜인 석가모니 좌상',
+        guide:'다메크 스투파를 시계 방향으로 천천히 돌며(탑돌이), 팔정도의 바른 말과 바른 행동으로 살아가기를 발원해 보십시오.',
+        imgQ:'Sarnath Dhamek Stupa Varanasi India', mapQ:'Dhamek Stupa Sarnath India', ytQ:'인도 사르나트 녹야원 초전법륜지'
+      },
+      {
+        id:'p_kushi', region:'인도·네팔', ico:'🛌',
+        name:'4. 인도 쿠시나가라 열반당 (Kushinagar)',
+        sub:'부처님 열반지 · 대반열반경 설법지 · 신뇨엔 근본 성지',
+        story:'80세의 부처님께서 45년간의 전법 여정을 마치시고 사라쌍수 아래 머리를 북쪽으로 두고 누우셔서, 최후의 유훈인 『대반열반경』("일체중생 실유불성 · 자등명 법등명")을 설하신 뒤 평온히 열반에 드신 성지입니다.',
+        treasures:'열반당 내 길이 6.1m 황금 대반열반상(와불), 부처님 다비식 터에 세워진 라마바르 스투파',
+        guide:'신뇨엔의 근본 경전 『대반열반경』이 설해진 곳입니다. 발치에 서면 평온하고 얼굴을 보면 미소 짓는 황금 와불 앞에서 깊은 감사의 합장을 올리십시오.',
+        imgQ:'Kushinagar Mahaparinirvana Temple Reclining Buddha', mapQ:'Mahaparinirvana Temple Kushinagar India', ytQ:'인도 쿠시나가라 열반당 와불 순례'
+      },
+      {
+        id:'p_rajgir', region:'인도·네팔', ico:'⛰️',
+        name:'5. 인도 라지기르 영축산 · 죽림정사',
+        sub:'법화경 · 반야심경 설법지 · 최초의 불교 사원',
+        story:'독수리 머리를 닮은 바위산 영축산(靈鷲山)은 부처님께서 수많은 제자들과 머물며 『법화경』, 『반야심경』, 『무량수경』 등 대승불교의 핵심 경전을 설하신 영산회상의 무대입니다. 산 아래에는 빔비사라 왕이 기증한 인류 최초의 절 죽림정사가 있습니다.',
+        treasures:'영축산 정상 부처님 향실 터, 아난과 마하가섭의 수행 동굴, 죽림정사 가란다 연못, 일본산 묘법사 세계평화탑',
+        guide:'영축산 돌계단을 천천히 오르며 2,500년 전 부처님께서 연꽃을 들어 마하가섭과 미소를 나누신(염화미소) 장엄한 순간을 떠올려 보십시오.',
+        imgQ:'Rajgir Vulture Peak Gridhakuta India', mapQ:'Vulture Peak Rajgir Bihar India', ytQ:'인도 라지기르 영축산 죽림정사'
+      },
+      {
+        id:'p_sravasti', region:'인도·네팔', ico:'🏛️',
+        name:'6. 인도 쉬라바스티 기원정사 (Jetavana)',
+        sub:'금강경 · 아미타경 설법지 · 24안거 수행처',
+        story:'부호 수닷타(급고독) 장자가 기타 태자의 정원 바닥에 황금을 깔아 사들여 부처님께 봉헌한 대사원입니다. 부처님께서 생애 중 가장 오랜 24번의 여름 안거를 보내시며 『금강경』과 『아미타경』을 설하셨습니다.',
+        treasures:'부처님께서 머무신 간다쿠티(향실) 터, 아난이 부처님을 그리워하며 부다가야 가지를 꺾어 심은 아난다 보리수',
+        guide:'기원정사 붉은 벽돌 터에 앉아 금강경 제1분의 "밥을 먹고 발을 씻고 자리에 앉으신" 부처님의 소박한 일상을 느껴 보십시오.',
+        imgQ:'Sravasti Jetavana Monastery Ananda Bodhi Tree', mapQ:'Jetavana Sravasti India', ytQ:'인도 쉬라바스티 기원정사 금강경'
+      },
+      {
+        id:'p_vaishali', region:'인도·네팔', ico:'🪷',
+        name:'7. 인도 바이샬리 (Vaishali)',
+        sub:'유마경 무대 · 최초 비구니 승가 탄생 · 제2결집지',
+        story:'재가 보살 유마 거사가 활약한 『유마경』의 배경 도시이자, 부처님의 양어머니 마하파자파티의 출가를 허락하여 인류 최초의 여성 수행 공동체(비구니 승가)가 탄생한 평등의 성지입니다. 부처님 열반 100년 후 제2차 경전 결집이 열렸습니다.',
+        treasures:'원형이 완벽히 보존된 사자 머리 아소카 왕 석주, 원숭이가 부처님께 꿀을 공양한 연못, 부처님 진신사리 출토 스투파',
+        guide:'유마 거사의 "마음이 맑아지면 지금 여기가 곧 불국토(심정즉불토정)" 말씀을 떠올리며 성별과 신분 차별 없는 평등한 자비를 새기십시오.',
+        imgQ:'Vaishali Ashoka Pillar Bihar India', mapQ:'Ashoka Pillar Vaishali India', ytQ:'인도 바이샬리 아소카 석주 순례'
+      },
+      {
+        id:'p_ajanta', region:'인도·네팔', ico:'🎨',
+        name:'8. 인도 아잔타 · 엘로라 석굴 & 상카시아',
+        sub:'고대 인도 불교 석굴 예술의 절정 · 도리천 하강지',
+        story:'인도 중부 말발굽 모양의 거대한 암벽을 파내어 기원전 2세기부터 800년간 조성한 30개 불교 석굴 아잔타와, 부처님께서 어머니 마야 부인께 설법하신 뒤 도리천에서 내려오신 상카시아(8대 성지)는 인도 불교 신앙과 예술의 극치를 보여줍니다.',
+        treasures:'아잔타 제1굴 연화수보살 벽화, 제26굴 거대 열반 와불 조각, 엘로라 제10굴 비슈와카르마 대불전',
+        guide:'어두운 바위 동굴 속에서 오직 횃불과 신심 하나로 수백 년간 불상과 벽화를 새긴 고대 수행자들의 정성을 음미해 보십시오.',
+        imgQ:'Ajanta Caves Buddhist paintings sculptures India', mapQ:'Ajanta Caves Maharashtra India', ytQ:'인도 아잔타 엘로라 석굴 불교 미술'
+      },
+
+      /* --- 한국 명사찰 10선 (10곳) --- */
+      {
+        id:'p_tongdo', region:'한국 명사찰', ico:'🏯',
+        name:'9. 양산 영축산 통도사 (通度寺)',
+        sub:'한국 삼보사찰 · 불보(佛寶) 사찰 · 유네스코 세계유산',
+        story:'646년 신라 자장율사가 당나라 오대산에서 모셔온 석가모니 부처님의 진신사리와 가사를 봉안하며 창건한 사찰입니다. 부처님의 진짜 사리가 모셔져 있기에 대웅전 안에 불상을 따로 모시지 않고 뒤편 금강계단 사리탑을 향해 예배합니다.',
+        treasures:'국보 대웅전 및 금강계단(진신사리탑), 통도사 성보박물관(국내 최대 불화 전문 박물관), 맑은 무풍한송 소나무 숲길',
+        guide:'대웅전 뒤편 창문 너머로 금강계단 사리탑을 바라보며, 형상을 넘어 지금 여기 살아 계신 부처님의 법신을 느껴 보십시오.',
+        imgQ:'양산 통도사 대웅전 금강계단 사리탑', mapQ:'양산 통도사', ytQ:'양산 통도사 금강계단 삼보사찰'
+      },
+      {
+        id:'p_haein', region:'한국 명사찰', ico:'📜',
+        name:'10. 합천 가야산 해인사 (海印寺)',
+        sub:'한국 삼보사찰 · 법보(法寶) 사찰 · 팔만대장경',
+        story:'802년 신라 순응·이정 스님이 창건했으며, 부처님의 가르침(법보)이 담긴 81,258장의 고려 팔만대장경 목판이 760여 년 동안 썩지도 뒤틀리지도 않고 완벽하게 보존된 가야산의 천년 대찰입니다.',
+        treasures:'유네스코 세계기록유산 팔만대장경, 유네스코 세계유산 장경판전, 홍류동 계곡 소리길, 희랑대사 건칠좌상',
+        guide:'장경판전의 아래쪽은 크고 위쪽은 작은 나무 살창이 만들어내는 자연 통풍의 지혜를 살피며, 한 글자마다 절을 올리며 경판을 새긴 선조들의 호국 평화 염원을 떠올려 보십시오.',
+        imgQ:'합천 해인사 장경판전 팔만대장경', mapQ:'합천 해인사', ytQ:'합천 해인사 팔만대장경 장경판전'
+      },
+      {
+        id:'p_songgwang', region:'한국 명사찰', ico:'🌲',
+        name:'11. 순천 조계산 송광사 (松廣寺)',
+        sub:'한국 삼보사찰 · 승보(僧寶) 사찰 · 16국사 배출',
+        story:'고려 시대 보조국사 지눌 스님이 정혜결사를 통해 한국 선불교의 중흥을 일으킨 도량으로, 16명의 국사를 배출해 스님의 보배(승보) 사찰이라 불립니다. 맑은 계곡 위를 가로지르는 무지개다리(우화각)가 세속과 수행처를 우아하게 나눕니다.',
+        treasures:'국보 국사전, 화엄전, 목조삼존불감, 비사리구시(4천 명분 밥을 담던 거대 나무통), 보조국사 감로탑',
+        guide:'일주문을 지나 계곡 위 우화각을 천천히 건너며, 무거운 세속의 걱정을 맑은 물에 띄워 보내는 마음으로 걸어 보십시오.',
+        imgQ:'순천 송광사 우화각 대웅보전', mapQ:'순천 송광사', ytQ:'순천 송광사 승보사찰 보조국사 지눌'
+      },
+      {
+        id:'p_bulguk', region:'한국 명사찰', ico:'🪨',
+        name:'12. 경주 토함산 불국사 · 석굴암',
+        sub:'통일신라 불교 예술의 절정 · 유네스코 세계유산',
+        story:'751년 신라 재상 김대성이 현생의 부모를 위해 불국사를, 전생의 부모를 위해 석굴암을 창건했습니다. 돌계단 아래는 사바세계, 청운교·백운교를 건너 위쪽은 부처님의 극락정토를 건축으로 완벽히 구현한 걸작입니다.',
+        treasures:'국보 다보탑 · 석가탑, 청운교 · 백운교, 금동비로자나불·아미타불, 토함산 석굴암 항마촉지인 본존불',
+        guide:'석굴암 본존불의 완벽한 황금 비례와 온화한 미소, 그리고 동해 바다에서 떠오르는 아침 햇살을 받는 신라 장인들의 지혜를 감상하십시오.',
+        imgQ:'경주 불국사 다보탑 석굴암 본존불', mapQ:'경주 불국사 석굴암', ytQ:'경주 불국사 석굴암 다큐멘터리'
+      },
+      {
+        id:'p_buseok', region:'한국 명사찰', ico:'🌅',
+        name:'13. 영주 봉황산 부석사 (浮石寺)',
+        sub:'한국 화엄종 근본 도량 · 무량수전 배흘림기둥',
+        story:'676년 신라 의상 대사가 당나라 유학을 마치고 돌아와 화엄 사상을 펼치기 위해 창건한 절입니다. 의상 대사를 사모한 선묘 낭자가 용이 되어 큰 바위(부석)를 공중에 띄워 도량을 지켰다는 아름다운 설화가 전해집니다.',
+        treasures:'국보 무량수전(현존 최고 목조 건축)과 소조아미타여래좌상, 무량수전 앞 석등, 조사당 벽화, 안양루 소백산 전망',
+        guide:'안양루 어두운 누각 아래를 통과해 무량수전 앞마당에 섰을 때 눈앞에 겹겹이 펼쳐지는 소백산맥의 파노라마는 한국 사찰 최고의 감동입니다.',
+        imgQ:'영주 부석사 무량수전 배흘림기둥 소백산', mapQ:'영주 부석사', ytQ:'영주 부석사 무량수전 의상대사'
+      },
+      {
+        id:'p_woljeong', region:'한국 명사찰', ico:'❄️',
+        name:'14. 평창 오대산 월정사 · 상원사',
+        sub:'문수보살 성지 · 적멸보궁 · 천년 전나무 숲길',
+        story:'643년 자장율사가 창건하고 오대산 중대에 석가모니 진신사리를 모신 적멸보궁을 세워 문수보살 신앙의 중심지가 된 명찰입니다. 조선 세조가 상원사 계곡에서 목욕하다 문수동자를 만나 피부병을 치유했다는 전설이 살아 있습니다.',
+        treasures:'국보 월정사 팔각구층석탑, 국보 상원사 동종(현존 한국 최고 범종), 상원사 목조문수동자좌상, 1km 천년 전나무 숲길',
+        guide:'천년 전나무 숲길을 천천히 걸으며 맑은 피톤치드 호흡 명상을 하고, 상원사 문수동자상 앞에서 순수한 지혜를 발원해 보십시오.',
+        imgQ:'평창 오대산 월정사 전나무 숲길 팔각구층석탑 상원사', mapQ:'평창 월정사', ytQ:'평창 오대산 월정사 전나무 숲길 상원사'
+      },
+      {
+        id:'p_hwaeom', region:'한국 명사찰', ico:'🌸',
+        name:'15. 구례 지리산 화엄사 (華嚴寺)',
+        sub:'지리산 대표 화엄 대찰 · 국보 각황전과 홍매화',
+        story:'544년 백제 성왕 때 인도 승려 연기조사가 창건하고 신라 의상 대사가 중창한 지리산 최고의 명찰입니다. 임진왜란 때 불탄 장육전을 숙종 대에 웅장한 2층 목조 법당인 각황전으로 복원했습니다.',
+        treasures:'국보 각황전 및 각황전 앞 거대 석등, 국보 사사자 삼층석탑(어머니를 공양하는 효심의 탑), 천연기념물 300년 흑매(홍매화)',
+        guide:'네 마리 사자가 어머니 석상을 떠받치고 있는 사사자 삼층석탑 앞에서 부모님의 은혜를 되새기며 합장해 보십시오.',
+        imgQ:'구례 화엄사 각황전 사사자 삼층석탑 홍매화', mapQ:'구례 화엄사', ytQ:'구례 지리산 화엄사 각황전 사사자삼층석탑'
+      },
+      {
+        id:'p_naksan', region:'한국 명사찰', ico:'🌊',
+        name:'16. 양양 오봉산 낙산사 · 홍련암',
+        sub:'한국 3대 관음성지 · 동해 절벽 위 해수관음상',
+        story:'671년 의상 대사가 동해 절벽 위에서 7일간 기도하다 파랑새를 따라 바위 굴(홍련암)에서 관세음보살을 친견하고 창건한 사찰입니다. 2005년 대형 산불의 아픔을 딛고 온 국민의 정성으로 복원되어 희망의 상징이 되었습니다.',
+        treasures:'동해 바다를 굽어보는 높이 16m 해수관음상, 파도 소리가 법당 마루 아래로 울리는 홍련암, 의상대 일출',
+        guide:'홍련암 법당 바닥의 작은 구멍으로 출렁이는 동해 파도를 바라보며, 관세음보살의 자비가 바다처럼 넓음을 느껴 보십시오.',
+        imgQ:'양양 낙산사 해수관음상 홍련암 의상대', mapQ:'양양 낙산사', ytQ:'양양 낙산사 홍련암 해수관음상'
+      },
+      {
+        id:'p_boriam', region:'한국 명사찰', ico:'🌅',
+        name:'17. 남해 보리암 · 여수 향일암',
+        sub:'남해안 2대 해안 관음성지 · 기암절벽 위 기도 도량',
+        story:'신라 원효 대사가 창건하고 조선 태조 이성계가 백일기도를 올린 남해 금산 보리암과, 해를 향해 열린 암자라는 뜻의 여수 돌산 향일암은 한려수도의 절경과 어우러진 한국 대표 관음 기도 도량입니다.',
+        treasures:'남해 보리암 해수관음보살상과 금산 38경, 여수 향일암 거북 등껍질 무늬 바위와 좁은 석문 통로',
+        guide:'향일암의 좁은 바위 틈(석문)을 고개 숙여 통과하며 내 안의 교만과 아상을 내려놓는 겸손의 수행을 체험해 보십시오.',
+        imgQ:'남해 보리암 여수 향일암 해수관음', mapQ:'남해 보리암', ytQ:'남해 보리암 여수 향일암 관음성지'
+      },
+      {
+        id:'p_jogyesa', region:'한국 명사찰', ico:'🏮',
+        name:'18. 서울 조계사 · 강남 봉은사',
+        sub:'한국 현대 도심 불교의 중심 · 연등회와 미륵대불',
+        story:'대한불교조계종 총본산인 종로 조계사는 한국 현대 불교의 심장부이며, 794년 창건되어 조선 시대 승과(스님 과거시험)를 치르며 서산·사명 대사를 배출한 강남 봉은사는 빌딩 숲속 천년 휴식처입니다.',
+        treasures:'조계사 대웅전 삼존불과 천연기념물 백송·회화나무, 봉은사 높이 23m 미륵대불과 추사 김정희 판전 현판',
+        guide:'부처님오신날 유네스코 인류무형문화유산 연등회 기간 조계사의 오색 연등과, 도심 속 봉은사 명상길을 거닐며 일상의 쉼표를 찍어 보십시오.',
+        imgQ:'서울 조계사 연등회 봉은사 미륵대불', mapQ:'서울 조계사', ytQ:'서울 조계사 봉은사 도심 사찰'
+      },
+
+      /* --- 일본 명사찰 10선 (10곳) --- */
+      {
+        id:'p_oyasono', region:'일본 명사찰', ico:'🪷',
+        name:'19. 도쿄 다치카와 신뇨엔 총본산 (오야소노)',
+        sub:'신뇨엔의 심장부 · 대반열반상 봉안 · 현대 재가불교 도량',
+        story:'이토 신조 개조가 진언종 다이고파의 정통 밀교 법맥을 계승한 뒤, 『대반열반경』의 가르침을 현대 재가불교로 꽃피운 신뇨엔의 총본산입니다. 개조가 직접 조각한 대반열반상(와불)과 흑청색 부동명왕 존상이 모셔져 있습니다.',
+        treasures:'발본당의 대반열반상(열반 와불), 진여삼매야당, 현대 불교 건축의 걸작 응현원(오겐인), 전 세계 신도 접심 도량',
+        guide:'대반열반상 앞에서 조용히 합장하며, 오늘 하루 환희·보시·봉사의 3대 이타 실천으로 주변을 따뜻하게 밝히기를 발원해 보십시오.',
+        imgQ:'Shinnyo-en Oyasono Tachikawa Tokyo Ogen-in', mapQ:'Shinnyo-en Tachikawa Tokyo', ytQ:'Shinnyo-en Oyasono Tachikawa temple'
+      },
+      {
+        id:'p_daigo', region:'일본 명사찰', ico:'🍁',
+        name:'20. 교토 다이고지 (醍醐寺 · 제호사)',
+        sub:'진언종 다이고파 총본산 · 신뇨엔 법맥의 모태 · 세계유산',
+        story:'874년 홍법대사 구카이의 손제자인 쇼보(이원대사)가 산 정상에 약사여래를 모시며 창건한 대찰입니다. 당산파 수험도의 본산이자, 이토 신조 개조가 삼보원류 전법관정을 정식 수여받은 신뇨엔 정통 밀교 법맥의 모태입니다.',
+        treasures:'교토 최고(最古) 목조 건축 국보 오중탑(951년), 도요토미 히데요시가 꽃놀이를 연 삼보원 국보 정원, 국보 금당, 영보관',
+        guide:'오중탑의 우아한 지붕선과 삼보원 연못 정원을 거닐며, 천 년의 정통 밀교가 현대 재가불교로 이어진 장엄한 인연을 느껴 보십시오.',
+        imgQ:'Kyoto Daigoji Temple Five Story Pagoda Sanboin', mapQ:'Daigoji Temple Kyoto Japan', ytQ:'교토 다이고지 오중탑 삼보원'
+      },
+      {
+        id:'p_koya', region:'일본 명사찰', ico:'⛰️',
+        name:'21. 와카야마 고야산 곤고부지 · 오쿠노인',
+        sub:'일본 진언종 총본산 · 홍법대사 구카이 개창 · 세계유산',
+        story:'816년 홍법대사 구카이가 해발 800m 산 위 여덟 봉우리(연꽃 모양) 안에 연 일본 밀교 최고의 성지입니다. 구카이가 영원한 선정(입정)에 들어 지금도 중생을 돕고 있다고 믿어지는 오쿠노인(어묘)이 있습니다.',
+        treasures:'단조가란 근본대탑(내부 16대보살 입체 만다라), 곤고부지 반류테이 석정원, 수령 500년 삼나무 숲 2km 오쿠노인 참배로',
+        guide:'수천 개의 석등과 거대한 삼나무가 늘어선 오쿠노인 숲길을 말없이 걸으며, "모든 소리와 빛이 대일여래의 설법"이라는 밀교의 고요함을 체감하십시오.',
+        imgQ:'Mount Koya Kongobuji Danjo Garan Okunoin Japan', mapQ:'Koyasan Kongobuji Wakayama Japan', ytQ:'일본 고야산 곤고부지 오쿠노인 진언종'
+      },
+      {
+        id:'p_toji', region:'일본 명사찰', ico:'🗼',
+        name:'22. 교토 도지 (東寺 · 교오고코쿠지)',
+        sub:'진언종 밀교 근본 도량 · 21존 입체 만다라 · 세계유산',
+        story:'794년 교토(헤이안쿄) 천도 당시 나라를 수호하기 위해 세워졌으며, 823년 사가 천황이 구카이에게 하사하여 일본 최초의 밀교 근본 도량이 되었습니다. 교토역에서 가장 먼저 보이는 교토의 상징입니다.',
+        treasures:'일본 최고 높이 55m 목조 국보 오중탑, 강당 내부 대일여래·오대명왕(부동명왕 포함) 21존 입체 만다라 국보 불상군',
+        guide:'강당 안에 들어가 21존의 불상·보살·명왕이 하나의 우주 만다라를 이룬 압도적인 공간에서 흑청색 부동명왕의 위엄을 감상하십시오.',
+        imgQ:'Kyoto Toji Temple Five Story Pagoda 3D Mandala', mapQ:'Toji Temple Kyoto Japan', ytQ:'교토 도지 오중탑 입체 만다라'
+      },
+      {
+        id:'p_todai', region:'일본 명사찰', ico:'🗿',
+        name:'23. 나라 도다이지 (東大寺 · 동대사)',
+        sub:'세계 최대 목조 대불전 · 화엄종 총본산 · 세계유산',
+        story:'8세기 쇼무 천황이 역병과 전란을 불력으로 극복하고 화엄경의 평화 세계를 구현하고자 창건한 대찰입니다. 백제계 도래인 기술자들의 큰 기여로 높이 15m의 거대한 청동 비로자나 대불(나라 대불)이 완성되었습니다.',
+        treasures:'세계 최대급 목조 건물 대불전, 높이 15m 청동 비로자나 대불, 남대문 국보 금강역사상, 정창원 보물창고',
+        guide:'대불전 안쪽 기둥에 뚫린 구멍(대불의 콧구멍 크기)과, 사슴들이 평화롭게 노니는 나라 공원의 조화를 함께 즐겨 보십시오.',
+        imgQ:'Nara Todaiji Temple Great Buddha Hall Japan', mapQ:'Todai-ji Temple Nara Japan', ytQ:'일본 나라 도다이지 대불전'
+      },
+      {
+        id:'p_horyu', region:'일본 명사찰', ico:'🏛️',
+        name:'24. 나라 호류지 (法隆寺 · 법륭사)',
+        sub:'세계 최고(最古) 목조 건축군 · 담징 금당벽화 · 세계유산',
+        story:'607년 쇼토쿠 태자가 창건한 일본 최초의 유네스코 세계유산이자, 1,400년 역사를 간직한 세계에서 가장 오래된 목조 불교 건축물입니다. 고구려 승려 담징이 그린 금당벽화와 백제관음상 등 고대 한반도와 일본 불교 교류의 산증인입니다.',
+        treasures:'세계 최고 목조 금당 및 오중탑, 국보 백제관음상(길이 2.1m 우아한 목조 입상), 몽전 구세관음상',
+        guide:'우아하고 날씬한 국보 백제관음상 앞에서 1,400년 전 바다를 건너 평화의 문화와 불교를 나눈 한·일 고대 교류의 숨결을 느껴 보십시오.',
+        imgQ:'Nara Horyuji Temple Kudara Kannon Five Story Pagoda', mapQ:'Horyu-ji Temple Nara Japan', ytQ:'일본 나라 호류지 법륭사 백제관음상'
+      },
+      {
+        id:'p_enryaku', region:'일본 명사찰', ico:'🔥',
+        name:'25. 교토 히에이산 엔랴쿠지 (延曆寺)',
+        sub:'일본 천태종 총본산 · 1,200년 불멸의 법등 · 세계유산',
+        story:'788년 전교대사 사이초가 교토 북동쪽 히에이산에 창건한 사찰입니다. 훗날 정토종(호넨), 정토진종(신란), 임제종(에이사이), 조동종(도겐), 일련종(니치렌)을 연 고승들이 모두 이곳에서 수행하여 "일본 불교의 어머니 산"이라 불립니다.',
+        treasures:'국보 근본중당, 1,200년간 단 한 번도 꺼지지 않고 타오르는 "불멸의 법등", 비와호가 내려다보이는 삼나무 숲길',
+        guide:'어두운 근본중당 안에서 1,200년째 꺼지지 않고 타오르는 세 개의 등불을 바라보며, 내 마음의 지혜 등불도 꺼뜨리지 않겠다고 다짐해 보십시오.',
+        imgQ:'Mount Hiei Enryakuji Temple Konpon Chudo Japan', mapQ:'Enryaku-ji Temple Shiga Japan', ytQ:'교토 히에이산 엔랴쿠지 불멸의 법등'
+      },
+      {
+        id:'p_kiyomizu', region:'일본 명사찰', ico:'🏯',
+        name:'26. 교토 기요미즈데라 (淸水寺 · 청수사)',
+        sub:'관세음보살 성지 · 못 없이 지은 절벽 무대 · 세계유산',
+        story:'778년 오토와산 맑은 폭포의 영험함을 따라 창건된 교토의 대표 사찰입니다. 높이 13m의 가파른 절벽 위에 단 하나의 못도 쓰지 않고 거대한 느티나무 기둥을 짜 맞추어 세운 본당 무대가 장관입니다.',
+        treasures:'국보 본당 목조 무대, 십일면천수관세음보살 비불, 세 줄기 맑은 물이 떨어지는 오토와 폭포, 붉은 삼중탑',
+        guide:'오토와 폭포의 세 줄기 물(건강·학업·인연) 중 한 가지를 선택해 감사히 마시며, 욕심을 줄이고 소박한 행복을 비는 마음을 배워 보십시오.',
+        imgQ:'Kyoto Kiyomizudera Temple wooden stage Otowa waterfall', mapQ:'Kiyomizu-dera Kyoto Japan', ytQ:'교토 기요미즈데라 청수사 여행'
+      },
+      {
+        id:'p_byodoin', region:'일본 명사찰', ico:'🕊️',
+        name:'27. 교토 우지 뵤도인 (平等院 · 평등원)',
+        sub:'지상 극락정토의 구현 · 10엔 동전 봉황당 · 세계유산',
+        story:'1052년 말법사상이 퍼져 불안하던 시대, 백성들이 살아서도 아미타불의 극락정토를 눈으로 볼 수 있도록 연못 가운데 극락 궁전을 지어놓은 사찰입니다. 건물 양쪽 날개가 봉황이 날개를 편 모양이라 봉황당이라 불리며 일본 10엔 동전에 새겨져 있습니다.',
+        treasures:'국보 봉황당, 불상 조각가 조초가 만든 국보 아미타여래좌상, 벽면의 52구 구름 위 공양보살상',
+        guide:'연못 수면에 데칼코마니처럼 비치는 봉황당의 황홀한 모습을 바라보며, 아미타경의 칠보 연못과 평화로운 극락을 마음속에 그려 보십시오.',
+        imgQ:'Uji Byodoin Temple Phoenix Hall Kyoto Japan', mapQ:'Byodoin Temple Uji Kyoto Japan', ytQ:'교토 우지 뵤도인 평등원 봉황당'
+      },
+      {
+        id:'p_sensoji', region:'일본 명사찰', ico:'🏮',
+        name:'28. 도쿄 아사쿠사 센소지 (淺草寺)',
+        sub:'도쿄 최고(最古) 사찰 · 1,400년 서민 관음 성지',
+        story:'628년 스미다강에서 그물을 던지던 두 어부 형제가 건져 올린 높이 5.5cm의 황금 관세음보살상을 모시며 시작된 도쿄에서 가장 오래된 사찰입니다. 거대한 붉은 제등이 걸린 가미나리몬(뇌문)과 나카미세 거리가 활기찹니다.',
+        treasures:'가미나리몬(뇌문) 대제등, 본당(관음당) 앞 대형 상향로, 오중탑, 에도 시대 서민 문화가 살아있는 나카미세 거리',
+        guide:'본당 앞 대형 향로에서 피어오르는 향 연기를 손으로 끌어당겨 머리나 아픈 곳에 쐬며 건강과 지혜를 비는 현지 참배 문화를 체험해 보십시오.',
+        imgQ:'Tokyo Asakusa Sensoji Temple Kaminarimon', mapQ:'Senso-ji Temple Tokyo Japan', ytQ:'도쿄 아사쿠사 센소지 가미나리몬'
+      },
+
+      /* --- 동남아 황금 성지 4선 (4곳) --- */
+      {
+        id:'p_watpho', region:'동남아', ico:'✨',
+        name:'29. 태국 방콕 왓 포 & 왓 프라깨우',
+        sub:'46m 황금 와불 & 왕실 에메랄드 불상 · 태국 불교의 심장',
+        story:'방콕 왕궁 옆 왓 포(열반사)에는 길이 46m, 높이 15m에 달하는 압도적인 황금 와불이 모셔져 있고, 왕궁 안 왓 프라깨우(에메랄드 사원)에는 하나의 거대한 녹색 옥(비취)을 깎아 만든 태국 최고의 성보 에메랄드 불상이 모셔져 있습니다.',
+        treasures:'왓 포 46m 황금 와불(발바닥 108가지 자개 길상 문양), 왓 프라깨우 에메랄드 불상(계절마다 국왕이 황금 가사를 갈아입힘)',
+        guide:'왓 포 와불의 108개 공양 발우에 동전을 하나씩 넣으며 울리는 맑은 쇳소리에 맞춰 108번뇌를 내려놓는 기도를 올려 보십시오.',
+        imgQ:'Bangkok Wat Pho Reclining Buddha Wat Phra Kaew Thailand', mapQ:'Wat Pho Bangkok Thailand', ytQ:'태국 방콕 왓포 황금와불 왓프라깨우'
+      },
+      {
+        id:'p_shwedagon', region:'동남아', ico:'🔔',
+        name:'30. 미얀마 양곤 쉐다곤 파고다',
+        sub:'높이 99m 순금 대탑 · 부처님 머리카락 8올 봉안',
+        story:'2,500여 년 전 부처님께 꿀과자를 공양한 미얀마 상인 형제가 부처님의 머리카락 8올을 받아 봉안하며 세웠다는 전설을 지닌 미얀마 최고의 성지입니다. 탑 전체가 순금판과 5천여 개의 다이아몬드·루비로 빛납니다.',
+        treasures:'높이 99m 황금 대탑, 꼭대기 76캐럿 다이아몬드 보주, 8요일 수호 불단(자신이 태어난 요일 불상에 물을 붓는 전통)',
+        guide:'해 질 녘 붉은 노을 아래 순금 대탑이 불타듯 빛날 때, 맨발로 대리석 바닥을 걸으며 평온히 기도하는 미얀마 사람들의 순수한 신심을 느껴 보십시오.',
+        imgQ:'Myanmar Yangon Shwedagon Pagoda sunset gold', mapQ:'Shwedagon Pagoda Yangon Myanmar', ytQ:'미얀마 양곤 쉐다곤 파고다 순례'
+      },
+      {
+        id:'p_kandy', region:'동남아', ico:'🦷',
+        name:'31. 스리랑카 캔디 불치사 (佛齒寺)',
+        sub:'부처님 치아 사리 봉안 · 상좌부 불교의 정신적 지주',
+        story:'기원전 3세기 인도 아소카 왕의 아들 마힌다 장로가 불교를 전한 스리랑카에서, 부처님의 왼쪽 송곳니 사리(불치)를 7중 황금 함 속에 소중히 모시고 있는 성지입니다. 매년 여름 100여 마리의 코끼리가 행진하는 장엄한 페라헤라 축제가 열립니다.',
+        treasures:'부처님 치아 사리 황금 사리함, 매일 3차례 북소리와 피리 소리로 열리는 공양 의식(테와와), 캔디 호수 풍광',
+        guide:'흰옷을 입고 보라색 연꽃을 두 손에 받쳐 든 스리랑카 신도들과 함께 경건히 줄을 서며 부처님의 가르침이 2,500년간 이어진 감동을 느껴 보십시오.',
+        imgQ:'Sri Lanka Kandy Temple of the Sacred Tooth Relic', mapQ:'Sri Dalada Maligawa Kandy Sri Lanka', ytQ:'스리랑카 캔디 불치사 부처님 치아사리'
+      },
+      {
+        id:'p_boro', region:'동남아', ico:'🏔️',
+        name:'32. 인도네시아 보로부두르 대불탑',
+        sub:'세계 최대 불교 석조 유적 · 화산석 200만 개 거대 만다라',
+        story:'9세기 자바섬 샤일렌드라 왕조가 75년에 걸쳐 화산석 200만 개를 접착제 없이 쌓아 만든 거대한 계단식 입체 만다라 사원입니다. 화산재에 묻혀 수백 년간 잠들어 있다가 19세기에 기적처럼 다시 세상에 드러났습니다.',
+        treasures:'총 길이 5km 부조 회랑(부처님 생애 & 화엄경 선재동자 53선지식 구법도), 최상층 72개 종형 돌 스투파와 504구 불상',
+        guide:'아래층 욕계(현실 세계)에서 중간 색계를 지나 꼭대기 무색계의 72개 스투파에 올라, 새벽 안개 너머로 떠오르는 일출 속에서 깨달음의 여정을 체험해 보십시오.',
+        imgQ:'Indonesia Borobudur Temple sunrise stupas Java', mapQ:'Borobudur Temple Indonesia', ytQ:'인도네시아 보로부두르 대불탑 다큐'
+      },
+
+      /* --- 중국·티베트 4선 (4곳) --- */
+      {
+        id:'p_jokhang', region:'중국·티베트', ico:'🏔️',
+        name:'33. 티베트 라싸 조캉 사원 · 포탈라궁',
+        sub:'히말라야 티베트 밀교의 심장 · 오체투지 순례 종착지',
+        story:'해발 3,650m 지붕 위 도시 라싸에 자리한 조캉 사원은 7세기 송첸감포 왕 때 당나라 문성공주가 모셔온 석가모니 12세 등신 황금불(조워 린포체)을 봉안한 티베트 최고의 성지이며, 인근 붉은 언덕 위에는 역대 달라이 라마의 겨울 궁전 포탈라궁이 우뚝 서 있습니다.',
+        treasures:'조캉 사원 석가모니 12세 등신불, 바코르 광장 오체투지 순례길, 해발 3,700m 절벽 위 13층 포탈라궁',
+        guide:'수천 km를 온몸으로 엎드려 절하며(오체투지) 찾아온 티베트 순례자들의 티 없이 맑은 눈빛과 "옴 마니 반메 훔" 진언 소리에 귀 기울여 보십시오.',
+        imgQ:'Tibet Lhasa Jokhang Temple Potala Palace', mapQ:'Jokhang Temple Lhasa Tibet', ytQ:'티베트 라싸 조캉사원 포탈라궁 오체투지'
+      },
+      {
+        id:'p_baima', region:'중국·티베트', ico:'🐴',
+        name:'34. 중국 낙양 백마사 (白馬寺)',
+        sub:'중국 최초의 불교 사찰 (서기 68년) · 동아시아 불교의 출발점',
+        story:'후한 명제가 황금빛 성인의 꿈을 꾼 뒤 서역으로 사신을 보내자, 인도 고승 가섭마등과 축법란이 흰 말(백마) 등에 불경과 불상을 싣고 낙양에 도착했습니다. 황제가 이들을 위해 세운 중국 최초의 사찰이 바로 백마사이며, 여기서 『사십이장경』이 처음 한문으로 번역되었습니다.',
+        treasures:'최초의 한문 불경 번역처 청량대, 가섭마등·축법란 두 인도 고승의 묘, 인도·태국·미얀마 양식 국제 불전 단지',
+        guide:'인도의 가르침이 흰 말을 타고 사막을 넘어 중국·한국·일본으로 전해진 위대한 첫 관문에서, 국경을 초월한 진리의 여정을 되새겨 보십시오.',
+        imgQ:'China Luoyang White Horse Temple Baima Si', mapQ:'White Horse Temple Luoyang China', ytQ:'중국 낙양 백마사 최초의 사찰'
+      },
+      {
+        id:'p_dunhuang', region:'중국·티베트', ico:'🎨',
+        name:'35. 중국 돈황 막고굴 (莫高窟)',
+        sub:'실크로드 천 년의 불교 석굴 미술관 · 왕오천축국전 발견지',
+        story:'366년 낙준 스님이 사막 명사산 절벽에 황금빛 천 불의 환영을 보고 첫 동굴을 판 이래, 1,000년에 걸쳐 700여 개의 석굴과 2,400여 구의 채색 불상, 4만 5천㎡의 찬란한 벽화가 조성된 인류 문화유산입니다.',
+        treasures:'신라 혜초 스님의 『왕오천축국전』과 세계 최고 목판 인쇄물 『금강경』이 발견된 제17굴 장경동, 높이 35m 북대불, 비천상 벽화',
+        guide:'거친 사막을 건너던 대상들과 구법승들이 목숨을 걸고 평안을 빌며 그려 넣은 화려한 비천상과 정토 변상도에서 불교 예술의 생명력을 감상하십시오.',
+        imgQ:'China Dunhuang Mogao Caves murals Buddha', mapQ:'Mogao Caves Dunhuang China', ytQ:'중국 돈황 막고굴 실크로드 불교'
+      },
+      {
+        id:'p_shaolin', region:'중국·티베트', ico:'🥋',
+        name:'36. 중국 숭산 소림사 · 산서성 오대산',
+        sub:'동아시아 선불교(달마 대사) 발상지 & 문수보살 성지',
+        story:'남인도에서 건너온 보리달마 대사가 9년간 바위 동굴(달마동)에서 벽을 마주 보고 좌선하며 동아시아 선종(禪宗)을 연 숭산 소림사와, 화엄경에 "문수보살이 상주한다"고 기록되어 신라 자장율사도 순례했던 산서성 오대산은 중국 불교 수행의 양대 축입니다.',
+        treasures:'소림사 역대 고승 사리탑 240여 기가 숲을 이룬 탑림(塔林), 달마동, 오대산 탑원사 대백탑과 불광사 당나라 목조 불전',
+        guide:'무술 영화로만 알려진 소림사가 실은 한국 조계종과 일본 선종의 뿌리인 "마음을 꿰뚫어 보는 선(禪)의 성지"임을 기억하며 고요히 숨을 고르십시오.',
+        imgQ:'China Shaolin Temple Pagoda Forest Mount Wutai', mapQ:'Shaolin Temple Henan China', ytQ:'중국 숭산 소림사 달마대사 탑림'
+      }
+    ];
+
+    /* =====================================================================
+       3. 상태 관리 & 스탬프북 / 내 폰 사진 저장
+       ===================================================================== */
+    const ST = {
+      region: '전체',
+      query: '',
+      stampOnly: false,
+      fontIdx: 0,
+      stamps: []
+    };
+
+    function loadStamps() {
+      try {
+        const raw = localStorage.getItem('shinnyo_pilgrimage_stamps');
+        ST.stamps = raw ? JSON.parse(raw) : [];
+      } catch { ST.stamps = []; }
+    }
+    function saveStamps() {
+      try { localStorage.setItem('shinnyo_pilgrimage_stamps', JSON.stringify(ST.stamps)); } catch {}
+    }
+    function toggleStamp(id, name) {
+      const i = ST.stamps.indexOf(id);
+      if (i >= 0) {
+        ST.stamps.splice(i, 1);
+        toast('순례 스탬프가 해제되었습니다.');
+      } else {
+        ST.stamps.push(id);
+        toast(`🪷 [${name.replace(/^\d+\.\s*/, '')}] 순례 스탬프를 찍었습니다!`);
+      }
+      saveStamps();
+      renderAll();
+    }
+    function toggleStampOnly() {
+      ST.stampOnly = !ST.stampOnly;
+      const b = document.getElementById('b-stamp-only');
+      b.classList.toggle('active', ST.stampOnly);
+      b.textContent = ST.stampOnly ? '🪷 가본 절만 보기 중' : '🪷 가본 절만 보기';
+      renderMain();
+    }
+
+    function getCustomImg(id) { try { return localStorage.getItem('shinnyo_img_' + id) || ''; } catch { return ''; } }
+    function uploadImg(id) {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          try {
+            localStorage.setItem('shinnyo_img_' + id, ev.target.result);
+            toast('내 폰 순례 사진이 저장되었습니다.');
+            renderMain();
+          } catch { toast('사진 용량이 너무 큽니다. 더 작은 사진을 선택해 주세요.'); }
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+    }
+    function resetImg(id) {
+      try { localStorage.removeItem('shinnyo_img_' + id); toast('기본 도판으로 복원되었습니다.'); renderMain(); } catch {}
+    }
+
+    function goHome(e) {
+      try {
+        if (location.protocol === 'about:' || location.protocol === 'blob:' || location.protocol === 'data:' || location.href.includes('usercontent') || window.self !== window.top) {
+          e.preventDefault();
+          toast('깃허브 저장소에 index.html과 같은 폴더에 올리면 메인 평생교육원으로 바로 연결됩니다.');
+          return false;
+        }
+      } catch {
+        e.preventDefault();
+        toast('실제 웹 배포 환경에서 메인 평생교육원(index.html)으로 이동합니다.');
+        return false;
+      }
+      return true;
+    }
+
+    function selectRegion(r) {
+      ST.region = r;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function onSearch(v) {
+      ST.query = v.trim().toLowerCase();
+      document.getElementById('s-clr').style.display = ST.query ? 'block' : 'none';
+      renderMain();
+    }
+    function clearSearch() {
+      ST.query = '';
+      document.getElementById('g-search').value = '';
+      document.getElementById('s-clr').style.display = 'none';
+      renderMain();
+    }
+
+    function cycleFont() {
+      const scales = [1, 1.12, 1.24], labels = ['글자 보통', '글자 크게', '글자 아주 크게'];
+      ST.fontIdx = (ST.fontIdx + 1) % 3;
+      document.documentElement.style.setProperty('--scale', scales[ST.fontIdx]);
+      document.getElementById('b-font').textContent = labels[ST.fontIdx];
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    /* =====================================================================
+       4. AI 신경망 보이스(Natural) 자동 선택 + 문장 호흡 끊어 읽기 TTS
+       ===================================================================== */
+    const TTS = { voices: [], selectedURI: '', rate: 0.93, queue: [], active: false, timer: null };
+
+    function scoreKoreanVoice(v) {
+      const n = (v.name || '').toLowerCase();
+      let sc = 0;
+      if ((v.lang || '').toLowerCase().startsWith('ko')) sc += 50;
+      if (n.includes('natural')) sc += 40;
+      if (n.includes('online')) sc += 30;
+      if (n.includes('sunhi') || n.includes('injoon')) sc += 28;
+      if (n.includes('google')) sc += 24;
+      if (n.includes('yuna') || n.includes('sora')) sc += 22;
+      if (n.includes('premium') || n.includes('enhanced') || n.includes('neural')) sc += 20;
+      if (n.includes('heami') || n.includes('desktop')) sc -= 10;
+      return sc;
+    }
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices() || [];
+      const ko = all.filter(v => (v.lang || '').toLowerCase().includes('ko') || (v.name || '').includes('한국') || (v.name || '').toLowerCase().includes('korean'));
+      ko.sort((a, b) => scoreKoreanVoice(b) - scoreKoreanVoice(a));
+      TTS.voices = ko.length ? ko : all.slice(0, 5);
+      try {
+        const sUri = localStorage.getItem('shinnyo_tts_voice');
+        const sRate = localStorage.getItem('shinnyo_tts_rate');
+        if (sRate) { TTS.rate = parseFloat(sRate) || 0.93; const rs = document.getElementById('rate-sel'); if (rs) rs.value = String(TTS.rate); }
+        if (sUri && TTS.voices.some(v => v.voiceURI === sUri)) TTS.selectedURI = sUri;
+        else if (TTS.voices.length) TTS.selectedURI = TTS.voices[0].voiceURI;
+      } catch { if (TTS.voices.length) TTS.selectedURI = TTS.voices[0].voiceURI; }
+      const sel = document.getElementById('voice-sel');
+      if (sel) {
+        sel.innerHTML = TTS.voices.length
+          ? TTS.voices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI===TTS.selectedURI?'selected':''}>${/natural|online|neural|google|yuna|sora/i.test(v.name)?'★ AI자연음 · ':''}${v.name}</option>`).join('')
+          : `<option value="">기본 한국어 음성</option>`;
+      }
+    }
+
+    function toggleVoicePanel() {
+      loadVoices();
+      const p = document.getElementById('voice-panel');
+      p.classList.toggle('open');
+      document.getElementById('b-vset').classList.toggle('active', p.classList.contains('open'));
+    }
+    function onVoiceChange(uri) { TTS.selectedURI = uri; try { localStorage.setItem('shinnyo_tts_voice', uri); } catch {} toast('보이스가 저장되었습니다.'); }
+    function onRateChange(val) { TTS.rate = parseFloat(val) || 0.93; try { localStorage.setItem('shinnyo_tts_rate', String(TTS.rate)); } catch {} toast(`낭독 속도 ${TTS.rate}x 설정됨`); }
+
+    function splitChunks(txt) {
+      const clean = (txt || '').replace(/[#*]/g, '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const chunks = [];
+      clean.split(/(?<=[.!?。\n\/])\s+/).forEach(p => {
+        const s = p.trim(); if (!s) return;
+        if (s.length <= 95) chunks.push(s);
+        else {
+          let buf = '';
+          s.split(/(?<=,|，)\s+/).forEach(sub => {
+            if ((buf + ' ' + sub).length > 95 && buf) { chunks.push(buf.trim()); buf = sub; }
+            else buf = buf ? buf + ' ' + sub : sub;
+          });
+          if (buf.trim()) chunks.push(buf.trim());
+        }
+      });
+      return chunks;
+    }
+
+    function playNextChunk() {
+      if (!TTS.active || !TTS.queue.length) { stopTTS(); return; }
+      const u = new SpeechSynthesisUtterance(TTS.queue.shift());
+      u.lang = 'ko-KR'; u.rate = TTS.rate; u.pitch = 0.96;
+      const v = TTS.voices.find(x => x.voiceURI === TTS.selectedURI);
+      if (v) u.voice = v;
+      u.onend = () => { if (TTS.active) TTS.timer = setTimeout(playNextChunk, 240); };
+      u.onerror = () => { if (TTS.active) TTS.timer = setTimeout(playNextChunk, 120); };
+      window.speechSynthesis.speak(u);
+    }
+
+    function speak(txt) {
+      if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 낭독을 지원하지 않습니다.'); return; }
+      if (!TTS.voices.length) loadVoices();
+      stopTTS();
+      TTS.queue = splitChunks(txt);
+      if (!TTS.queue.length) return;
+      TTS.active = true;
+      const v = TTS.voices.find(x => x.voiceURI === TTS.selectedURI);
+      const vn = v ? v.name.replace(/Microsoft |Google /g, '') : '기본 음성';
+      document.getElementById('tts-status').textContent = `🔊 [${vn} · ${TTS.rate}x] 자연스러운 호흡으로 순례 해설 중...`;
+      document.getElementById('tts-bar').classList.add('active');
+      playNextChunk();
+    }
+    function stopTTS() {
+      TTS.active = false; TTS.queue = []; clearTimeout(TTS.timer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('tts-bar').classList.remove('active');
+    }
+
+    function speakSite(idx) {
+      const s = SITES[idx];
+      if (!s) return;
+      speak(`${s.name}. ${s.sub}. ${s.story} 주요 성보. ${s.treasures}. 순례 가이드. ${s.guide}`);
+    }
+
+    /* 라이트박스 */
+    function openSiteLB(idx) {
+      const s = SITES[idx]; if (!s) return;
+      const custom = getCustomImg(s.id);
+      document.getElementById('lb-cat').textContent = `${s.region} · 순례 도록`;
+      document.getElementById('lb-title').textContent = s.name;
+      document.getElementById('lb-sub').textContent = s.sub;
+      document.getElementById('lb-desc').textContent = `${s.story}\n\n[필수 관람 성보]\n${s.treasures}\n\n[순례 명상 가이드]\n${s.guide}`;
+      document.getElementById('lb-img').href = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(s.imgQ);
+      document.getElementById('lb-map').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.mapQ);
+      document.getElementById('lb-yt').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(s.ytQ);
+      document.getElementById('lb-speak').onclick = () => speakSite(idx);
+      document.getElementById('lb-media').innerHTML = custom
+        ? `<img src="${custom}" style="max-height:310px; border-radius:8px;" />`
+        : `<div style="padding:18px;"><div style="font-size:3.2rem; margin-bottom:8px;">${s.ico}</div><div class="serif" style="font-size:1rem; font-weight:700;">${s.name}</div><div style="font-size:.76rem; opacity:.82; margin-top:5px;">아래 [🖼️ 구글 실물 이미지] 버튼으로 수십 장의 생생한 현장 사진을 바로 보시거나, 내가 찍은 순례 사진을 등록해 보관할 수 있습니다.</div></div>`;
+      document.getElementById('lb-modal').classList.add('open');
+    }
+    function closeLB() { document.getElementById('lb-modal').classList.remove('open'); }
+
+    /* =====================================================================
+       5. 화면 렌더링
+       ===================================================================== */
+    function renderProgress() {
+      const cnt = ST.stamps.length;
+      document.getElementById('prog-txt').textContent = `순례 ${cnt} / ${SITES.length}`;
+      document.getElementById('prog-fill').style.width = Math.round((cnt / SITES.length) * 100) + '%';
+    }
+
+    function renderNavs() {
+      document.getElementById('sidebar').innerHTML =
+        `<div class="side-title">🗺️ 권역별 성지 순례 (총 ${SITES.length}선)</div>` +
+        REGIONS.map(r => {
+          const cnt = r.id === '전체' ? SITES.length : SITES.filter(s => s.region === r.id).length;
+          return `<button class="side-btn ${ST.region === r.id ? 'active' : ''}" onclick="selectRegion('${r.id}')">
+            <span>${r.ico} ${r.label}</span>
+            <span class="cnt-badge">${cnt}</span>
+          </button>`;
+        }).join('');
+
+      document.getElementById('mob-tabs').innerHTML = REGIONS.map(r =>
+        `<button class="mtab ${ST.region === r.id ? 'active' : ''}" onclick="selectRegion('${r.id}')">${r.ico} ${r.label}</button>`
+      ).join('');
+    }
+
+    function renderMain() {
+      const regObj = REGIONS.find(r => r.id === ST.region) || REGIONS[0];
+      let list = SITES.map((s, idx) => ({ ...s, _idx: idx }));
+      if (ST.region !== '전체') list = list.filter(s => s.region === ST.region);
+      if (ST.stampOnly) list = list.filter(s => ST.stamps.includes(s.id));
+      if (ST.query) {
+        list = list.filter(s => (s.name + s.sub + s.region + s.story + s.treasures + s.guide).toLowerCase().includes(ST.query));
+      }
+
+      document.getElementById('app').innerHTML = `
+        <div class="hero">
+          <div style="font-size:.74rem; color:#F5E6C4; letter-spacing:.04em;">${regObj.ico} 제2전시관 · 세계 불교 성지 순례 도록</div>
+          <h1 class="serif">${regObj.label} ${ST.stampOnly ? '(내가 가본 절)' : ''}</h1>
+          <p>${regObj.desc}</p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:.8rem; color:var(--muted);">
+          <span>표시된 성지·사찰: <strong style="color:var(--burgundy);">${list.length}곳</strong></span>
+          <span>카드를 누르면 상세 도록이 확대됩니다</span>
+        </div>
+
+        ${list.length === 0 ? `
+          <div style="background:var(--card); border:1px solid var(--border-strong); border-radius:12px; padding:34px 18px; text-align:center;">
+            <div style="font-size:2.4rem; margin-bottom:8px;">🪷</div>
+            <div class="serif" style="font-size:1rem; font-weight:700; color:var(--burgundy); margin-bottom:6px;">
+              ${ST.stampOnly ? '아직 순례 스탬프를 찍은 사찰이 없습니다.' : '검색 조건에 맞는 사찰이 없습니다.'}
+            </div>
+            <p style="font-size:.82rem; color:var(--muted); margin-bottom:12px;">
+              ${ST.stampOnly ? '다녀오신 성지나 가고 싶은 사찰 카드 하단의 [순례 스탬프 찍기]를 눌러 나만의 순례 기록을 남겨보세요.' : '다른 검색어나 권역을 선택해 보시기 바랍니다.'}
+            </p>
+            <button class="btn-p" onclick="ST.stampOnly=false;clearSearch();selectRegion('전체');">전체 36대 성지 보기</button>
+          </div>
+        ` : `
+          <div class="grid">
+            ${list.map(s => {
+              const custom = getCustomImg(s.id);
+              const stamped = ST.stamps.includes(s.id);
+              return `
+                <article class="site-card ${stamped ? 'stamped' : ''}">
+                  <div>
+                    <div class="photo-box" onclick="openSiteLB(${s._idx})">
+                      ${custom ? `<img src="${custom}" alt="${s.name}" />` : `
+                        <div style="font-size:2.6rem; margin-bottom:6px;">${s.ico}</div>
+                        <div class="serif" style="color:#FFF4C2; font-size:.96rem; font-weight:700;">${s.name.replace(/^\d+\.\s*/, '')}</div>
+                        <div style="font-size:.72rem; color:rgba(246,242,234,.8); margin-top:4px;">구글 실물 사진 보기 ↗ · 내 순례 사진 등록 가능</div>
+                      `}
+                      <span class="p-badge">${s.region}</span>
+                      ${stamped ? `<span class="p-stamp-badge">✓ 순례 완료</span>` : ''}
+                      <span class="p-zoom">확대 🔍</span>
+                    </div>
+
+                    <h2 class="s-title serif">${s.name}</h2>
+                    <div class="s-sub">${s.sub}</div>
+
+                    <div class="info-block">
+                      <div class="lbl burg">① 창건 설화 · 역사적 의의</div>
+                      ${s.story}
+                    </div>
+
+                    <div class="treasure-block">
+                      <div class="lbl">② 꼭 봐야 할 국보 · 성보 포인트</div>
+                      ${s.treasures}
+                    </div>
+
+                    <div class="guide-block">
+                      <div class="lbl forest">③ 순례 명상 · 참배 가이드</div>
+                      ${s.guide}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="act-row">
+                      <a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(s.imgQ)}" target="_blank" rel="noopener" class="btn-g">🖼️ 구글 이미지 ↗</a>
+                      <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.mapQ)}" target="_blank" rel="noopener" class="btn-o">📍 지도 ↗</a>
+                      <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(s.ytQ)}" target="_blank" rel="noopener" class="btn-o">▶️ 영상 ↗</a>
+                      <button class="btn-o" onclick="speakSite(${s._idx})">🔊 해설</button>
+                      <button class="btn-o" onclick="uploadImg('${s.id}')">📷 내 사진</button>
+                      ${custom ? `<button class="btn-o" onclick="resetImg('${s.id}')">초기화</button>` : ''}
+                    </div>
+                    <button class="btn-stamp ${stamped ? 'done' : ''}" onclick="toggleStamp('${s.id}', '${s.name.replace(/'/g,"\\'")}')">
+                      ${stamped ? '✅ 순례 스탬프 완료 (해제)' : '☐ 순례 스탬프 찍기 (가본 절 기록)'}
+                    </button>
+                  </div>
+                </article>`;
+            }).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderNavs();
+      renderMain();
+    }
+
+    window.onload = () => {
+      document.getElementById('logo-slot').innerHTML = LOGO_SVG;
+      loadStamps();
+      loadVoices();
+      if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
+      renderAll();
+    };
+  </script>
+</body>
+</html>
